@@ -1,0 +1,496 @@
+import { enProjects } from './en.projects'
+
+/**
+ * English messages. This file defines the message schema — `uz` and `ru` are
+ * typed against it, so any missing key fails the type check.
+ */
+export const en = {
+  /** Project content, keyed by project id. */
+  projects: enProjects,
+
+  languages: {
+    label: 'Language',
+    uz: "O'zbekcha",
+    ru: 'Русский',
+    en: 'English',
+  },
+
+  a11y: {
+    skipToContent: 'Skip to content',
+    mainNav: 'Main',
+    footerNav: 'Footer',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    closeDialog: 'Close dialog',
+    dismissNotification: 'Dismiss notification',
+    homeLink: '{name} — home',
+    viewCaseStudy: '{name} — view case study',
+    startProjectFor: '{title} — start a project',
+    loading: 'Loading, {percent} percent',
+    stepOf: 'Step {current} of {total}',
+    filterByCategory: 'Filter projects by category',
+    filterSkills: 'Filter skills by category',
+    filterByStatus: 'Filter requests by status',
+    technologiesLabel: 'Technologies I work with',
+    atAGlance: 'At a glance',
+  },
+
+  nav: {
+    home: 'Home',
+    work: 'Work',
+    services: 'Services',
+    about: 'About',
+    contact: 'Contact',
+    startProject: 'Start a Project',
+  },
+
+  common: {
+    viewMyWork: 'View My Work',
+    startProject: 'Start a Project',
+    getQuote: 'Get a quote',
+    sayHello: 'Say hello',
+    backToHome: 'Back to home',
+    seeMyWork: 'See my work',
+    close: 'Close',
+    back: 'Back',
+    continue: 'Continue',
+    loading: 'Loading…',
+    optional: 'Optional',
+    downloadCv: 'Download CV',
+    email: 'Email',
+    viewAllWork: 'View all work',
+    cursorView: 'View',
+    cursorOpen: 'Open',
+    cursorNext: 'Next',
+  },
+
+  hero: {
+    headline: ['I BUILD DIGITAL', 'EXPERIENCES THAT', 'MOVE BUSINESSES FORWARD.'],
+    accentWords: ['EXPERIENCES'],
+    subtext:
+      'Freelance developer focused on modern web applications, interactive experiences and digital products.',
+    available: 'Available for new projects',
+    limited: 'Limited availability',
+    unavailable: 'Not taking new projects',
+  },
+
+  trust: {
+    yearsCoding: 'Years coding',
+    projectsBuilt: 'Projects built',
+    commitment: 'Commitment',
+    available: 'Available',
+    worldwide: 'Worldwide',
+  },
+
+  about: {
+    eyebrow: 'A little about me',
+    pageEyebrow: 'About',
+    statement: "I'm a developer who cares about how things feel, not only how they work.",
+    paragraphs: [
+      'I build web products end to end — the interface people touch and the backend that keeps it running. Most of my work sits somewhere between a fast marketing site and a full application, and the goal is always the same: something a business can actually rely on.',
+      'On the frontend I work with Vue and TypeScript, with a lot of attention on performance, motion and the small details that make an interface feel considered. On the backend I build REST APIs, data models and integrations that stay predictable as a product grows.',
+      'Lately a lot of that work involves interactive 3D and AI-powered features — not as decoration, but where they genuinely make a product clearer or faster to use.',
+    ],
+    timeline: {
+      '2022': {
+        title: 'Started coding',
+        description: 'First lines of HTML, CSS and JavaScript. Built everything the hard way.',
+      },
+      '2023': {
+        title: 'Frontend development',
+        description: 'Moved into Vue and TypeScript, and started caring about how interfaces feel.',
+      },
+      '2024': {
+        title: 'Backend development',
+        description: 'Node, Express and databases. Learned to build the half users never see.',
+      },
+      '2025': {
+        title: 'Freelancing and products',
+        description: 'Started shipping real projects for real clients, end to end.',
+      },
+      '2026': {
+        title: 'Advanced digital experiences',
+        description: 'Interactive 3D, AI integrations and products built to scale.',
+      },
+    },
+  },
+
+  skills: {
+    eyebrow: 'Capabilities',
+    title: 'The tools I build with.',
+    subtitle: 'Picked for what they let me ship, not for the logo.',
+    all: 'All',
+    categories: {
+      Frontend: 'Frontend',
+      Backend: 'Backend',
+      Database: 'Database',
+      Tools: 'Tools',
+      AI: 'AI',
+    },
+    items: {
+      vue: 'Fast, scalable interfaces that stay maintainable as features pile up.',
+      typescript: 'Typed code that catches breakage before your users ever see it.',
+      javascript: 'The foundation underneath everything — used deliberately, not by habit.',
+      tailwind: 'Consistent design systems that render identically on every screen size.',
+      threejs: 'Interactive 3D that loads fast and runs smoothly, even on phones.',
+      nodejs: 'Reliable backend systems built for real-world traffic.',
+      express: 'Clean REST APIs that other developers can pick up without a manual.',
+      'rest-api': 'Predictable endpoints, sane errors and documentation that matches reality.',
+      mongodb: 'Flexible data models for products whose shape is still moving.',
+      postgresql: 'Relational data you can trust when correctness actually matters.',
+      firebase: 'Auth, storage and realtime data without standing up infrastructure.',
+      git: 'Traceable history, clean branches and releases you can roll back.',
+      vite: 'Build tooling tuned so pages load in a fraction of a second.',
+      figma: 'Designs translated to pixel-accurate, responsive interfaces.',
+      'ai-apis': 'Assistants, search and automation wired into products that already exist.',
+      'ai-automation': 'Repetitive manual work replaced with something that runs itself.',
+    },
+  },
+
+  work: {
+    eyebrow: 'Selected work',
+    homeTitle: "A few things I've built.",
+    homeSubtitle: 'Real projects, shipped end to end.',
+    pageTitle: "Things I've designed, built and shipped.",
+    pageSubtitle:
+      'Each one is a real product with real constraints. Open any project for the full story.',
+    allWork: 'All work',
+    preparing: 'Projects are being prepared.',
+    emptyCategory: 'Nothing in this category yet.',
+    showAll: 'Show all work',
+  },
+
+  project: {
+    status: {
+      completed: 'Completed',
+      'in-progress': 'In Progress',
+      'coming-soon': 'Coming Soon',
+    },
+    category: {
+      'Web Application': 'Web Application',
+      Website: 'Website',
+      'Landing Page': 'Landing Page',
+      Backend: 'Backend',
+      'AI Integration': 'AI Integration',
+      '3D / Interactive': '3D / Interactive',
+    },
+    overview: 'Overview',
+    problem: 'The problem',
+    solution: 'The solution',
+    process: 'How I built it',
+    challenges: 'Challenges',
+    features: 'Key features',
+    architecture: 'Architecture',
+    role: 'My role',
+    technologies: 'Technologies',
+    outcome: 'Outcome',
+    nextProject: 'Next project',
+    allWorkLink: 'All work',
+    liveWebsite: 'Live website',
+    github: 'GitHub',
+    notFoundEyebrow: 'Not found',
+    notFoundTitle: "This project doesn't exist.",
+    backToWork: 'Back to all work',
+    noCaseStudy: 'A detailed write-up for this project is coming soon.',
+  },
+
+  services: {
+    eyebrow: 'Services',
+    title: 'What I can build for you.',
+    subtitle: 'Pick the outcome you need. The stack is my problem, not yours.',
+    pageTitle: 'Built around what your business needs to do.',
+    pageSubtitle: 'Every project starts with the outcome, then works backwards to the stack.',
+    empty: 'Services are being finalised.',
+    from: 'from',
+    items: {
+      'website-development': {
+        title: 'Website Development',
+        description:
+          'Modern, responsive websites that load fast, rank well and represent your business properly.',
+        deliverables: ['Responsive on every device', 'SEO foundations', 'CMS or editable content'],
+      },
+      'landing-pages': {
+        title: 'Landing Pages',
+        description:
+          'High-converting pages built around a single goal — get the visitor to take action.',
+        deliverables: ['Conversion-focused layout', 'Analytics wired in', 'A/B ready structure'],
+      },
+      'web-applications': {
+        title: 'Web Applications',
+        description:
+          'Full-featured applications with real users, real data and an interface that stays fast.',
+        deliverables: [
+          'Authentication & roles',
+          'Dashboards and data views',
+          'Scalable architecture',
+        ],
+      },
+      'backend-apis': {
+        title: 'Backend & APIs',
+        description:
+          'Reliable backend systems and REST APIs built for real-world products, not demos.',
+        deliverables: ['REST API design', 'Database modelling', 'Third-party integrations'],
+      },
+      'ai-integration': {
+        title: 'AI Integration',
+        description:
+          'AI features that remove manual work — assistants, smart search, content and automation.',
+        deliverables: ['LLM integration', 'Custom assistants', 'Workflow automation'],
+      },
+      '3d-interactive': {
+        title: '3D / Interactive Websites',
+        description:
+          'Interactive experiences that make people stop scrolling — built to stay performant.',
+        deliverables: ['Three.js scenes', 'Scroll-driven motion', 'Mobile-safe fallbacks'],
+      },
+    },
+  },
+
+  pricing: {
+    eyebrow: 'Pricing',
+    title: 'Clear starting points.',
+    note: 'Final price depends on project complexity.',
+    mostChosen: 'Most chosen',
+    letsDiscuss: "Let's discuss",
+    tiers: {
+      starter: {
+        name: 'Starter',
+        tagline: 'For small websites and personal brands.',
+        features: [
+          'Up to 4 pages',
+          'Responsive design',
+          'Contact form',
+          'Basic SEO setup',
+          'Deployment included',
+        ],
+      },
+      professional: {
+        name: 'Professional',
+        tagline: 'For businesses that need more than a brochure.',
+        features: [
+          'Everything in Starter',
+          'Custom design system',
+          'CMS or admin panel',
+          'API and database',
+          'Performance optimisation',
+          'Two rounds of revisions',
+        ],
+      },
+      custom: {
+        name: 'Custom',
+        tagline: 'For advanced applications and long-term work.',
+        features: [
+          'Full web application',
+          'AI or 3D features',
+          'Complex integrations',
+          'Ongoing support',
+          'Priority delivery',
+        ],
+      },
+    },
+  },
+
+  contact: {
+    eyebrow: 'Contact',
+    ctaEyebrow: "Let's work together",
+    ctaTitle: 'Your idea could be next.',
+    ctaSubtitle:
+      "Have a project in mind? Tell me what you're working on and I'll help turn the idea into something real.",
+    pageTitle: "Have an idea? Let's build it.",
+    pageSubtitle: "Tell me what you're working on and I'll help turn the idea into a real product.",
+    basedIn: 'Based in',
+    elsewhere: 'Elsewhere',
+    haveProject: 'Have a fully-formed project already?',
+    form: {
+      name: 'Name',
+      namePlaceholder: 'Your name',
+      email: 'Email',
+      emailPlaceholder: "you{'@'}company.com",
+      message: 'Message',
+      messagePlaceholder: 'What are you working on?',
+      send: 'Send message',
+      sent: "Thanks — I'll be in touch.",
+      successToast: "Message sent. I'll get back to you.",
+    },
+  },
+
+  request: {
+    steps: {
+      type: { title: 'What do you want to build?', subtitle: 'Pick the closest match.' },
+      budget: {
+        title: "What's your budget?",
+        subtitle: 'A range is fine — it helps me scope properly.',
+      },
+      deadline: {
+        title: 'When do you need it?',
+        subtitle: 'Honest timelines get honest estimates.',
+      },
+      details: {
+        title: 'Tell me about the project.',
+        subtitle: 'The more context, the better my answer.',
+      },
+      contact: {
+        title: 'How do I reach you?',
+        subtitle: "I'll reply personally, usually within a day.",
+      },
+    },
+    projectType: {
+      website: { label: 'Website', description: 'A site that represents your business.' },
+      'landing-page': {
+        label: 'Landing Page',
+        description: 'One page, one goal, built to convert.',
+      },
+      'web-app': { label: 'Web App', description: 'Accounts, data and real functionality.' },
+      backend: { label: 'Backend', description: 'APIs, databases and integrations.' },
+      'ai-integration': { label: 'AI Integration', description: 'Assistants and automation.' },
+      '3d-website': { label: '3D Website', description: 'Interactive, animated experiences.' },
+      other: { label: 'Something else', description: 'Tell me what you have in mind.' },
+    },
+    budget: {
+      'under-100': 'Under $100',
+      '100-250': '$100 – $250',
+      '250-500': '$250 – $500',
+      '500-1000': '$500 – $1000',
+      '1000-plus': '$1000+',
+    },
+    deadline: {
+      asap: 'ASAP',
+      '1-week': '1 week',
+      '2-4-weeks': '2 – 4 weeks',
+      '1-2-months': '1 – 2 months',
+      flexible: 'Flexible',
+    },
+    fields: {
+      description: 'Project description',
+      descriptionPlaceholder:
+        'What are you building, who is it for, and what does success look like?',
+      reference: 'Reference website',
+      referencePlaceholder: 'A site whose feel you like (optional)',
+      additional: 'Anything else',
+      additionalPlaceholder: 'Integrations, deadlines, existing code, constraints… (optional)',
+      name: 'Name',
+      namePlaceholder: 'Your name',
+      email: 'Email',
+      emailPlaceholder: "you{'@'}company.com",
+      messenger: 'Telegram / WhatsApp',
+      messengerPlaceholder: "{'@'}username (optional)",
+      company: 'Company',
+      companyPlaceholder: 'Optional',
+    },
+    submit: 'Send project request',
+    validation: {
+      projectType: 'Pick the option closest to what you need.',
+      budget: 'A rough range is enough to get started.',
+      deadline: 'Let me know roughly when you need this.',
+      description: 'A couple of sentences helps me give you a real answer.',
+      referenceUrl: 'That does not look like a web address.',
+      name: 'What should I call you?',
+      email: 'I need a valid email to reply to.',
+      message: 'A sentence or two is enough to start.',
+    },
+    success: {
+      title: 'Project request sent',
+      subtitle: "Thanks. I'll review your project and get back to you.",
+      toast: 'Project request sent.',
+      project: 'Project',
+      budget: 'Budget',
+      timeline: 'Timeline',
+      replyTo: 'Reply to',
+    },
+    genericError: 'Something went wrong.',
+  },
+
+  admin: {
+    eyebrow: 'Admin',
+    title: 'Project requests',
+    subtitle: '{count} total. Stored locally until the API is connected.',
+    all: 'All',
+    loading: 'Loading requests…',
+    empty: 'No requests yet. Submissions from the Start a Project form appear here.',
+    emptyStatus: 'Nothing with that status.',
+    unspecified: 'Unspecified',
+    detailTitle: 'Request detail',
+    status: {
+      new: 'New',
+      pending: 'Pending',
+      'in-progress': 'In progress',
+      completed: 'Completed',
+      cancelled: 'Cancelled',
+    },
+    fields: {
+      client: 'Client',
+      email: 'Email',
+      messenger: 'Messenger',
+      company: 'Company',
+      project: 'Project',
+      budget: 'Budget',
+      deadline: 'Deadline',
+      created: 'Created',
+      description: 'Description',
+      reference: 'Reference',
+      additional: 'Additional requirements',
+      status: 'Status',
+    },
+  },
+
+  publish: {
+    prompt: 'Add this project to your portfolio?',
+    promptBody:
+      'This request is complete. Fill in the public case study and it will appear in your Work section.',
+    title: 'Publish to portfolio',
+    subtitle: 'Everything here is shown publicly. Leave a field empty to hide it.',
+    later: 'Not now',
+    start: 'Add to portfolio',
+    submit: 'Publish project',
+    published: 'Published to your portfolio.',
+    alreadyPublished: 'Already in your portfolio',
+    unpublish: 'Remove from portfolio',
+    unpublished: 'Removed from your portfolio.',
+    localeNote: 'Written in {language}. It shows as typed in every language.',
+    sections: { basics: 'Basics', story: 'Case study', links: 'Links' },
+    fields: {
+      name: 'Project name',
+      namePlaceholder: 'e.g. Dental Booking',
+      slug: 'Link',
+      slugHint: 'Leave empty to build it from the name.',
+      category: 'Category',
+      year: 'Year',
+      technologies: 'Technologies',
+      technologiesHint: 'Comma separated.',
+      cover: 'Cover image URL',
+      coverHint: 'Leave empty to use a generated cover.',
+      live: 'Live website',
+      repo: 'Repository',
+      featured: 'Feature on the home page',
+      summary: 'Short summary',
+      summaryPlaceholder: 'One line for the project card.',
+      statement: 'Opening statement',
+      overview: 'Overview',
+      problem: 'The problem',
+      solution: 'The solution',
+      role: 'My role',
+      challenges: 'Challenges',
+      process: 'How I built it',
+      features: 'Key features',
+      results: 'Outcome',
+      resultsHint: `One per line, as "Label {'|'} Value".`,
+      architecture: 'Architecture',
+      listHint: 'One per line.',
+    },
+    validation: {
+      name: 'Give the project a name.',
+      summary: 'A one-line summary is needed for the card.',
+      slugTaken: 'A published project already uses that link.',
+    },
+  },
+  footer: {
+    rights: '© {year} {name}. All rights reserved.',
+    builtWith: 'Designed & built with Vue + TypeScript.',
+  },
+
+  notFound: {
+    eyebrow: '404',
+    title: 'Page not found',
+    subtitle: "That page doesn't exist. Head back home.",
+  },
+}

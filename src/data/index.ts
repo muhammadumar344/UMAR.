@@ -1,0 +1,7 @@
+export { profile } from './profile'
+export { socials } from './socials'
+export { skills, skillCategories } from './skills'
+export { services } from './services'
+export { pricingTiers } from './pricing'
+export { projects, marqueeTechnologies } from './projects'
+export { testimonials } from './testimonials'
