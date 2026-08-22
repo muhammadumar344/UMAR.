@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { navItems } from '@shared/config'
 import { socials } from '@data/socials'
@@ -18,7 +18,14 @@ const { t } = useI18n()
  * Fullscreen mobile overlay (spec 9). Items animate in sequentially — the
  * stagger is a per-item delay, skipped entirely under reduced motion.
  */
+const router = useRouter()
 const uiStore = useUiStore()
+
+/** Navigate then close, so the overlay never lingers over the new page. */
+const go = (to: string): void => {
+  void router.push(to)
+  uiStore.toggleMobileMenu(false)
+}
 const { isMobileMenuOpen } = storeToRefs(uiStore)
 const prefersReducedMotion = useReducedMotion()
 
@@ -45,12 +52,33 @@ const transitionName = computed(() => (prefersReducedMotion.value ? 'menu-instan
             class="menu-item"
             :style="{ transitionDelay: itemDelay(index) }"
           >
-            <RouterLink
-              :to="item.to"
-              class="block py-3 text-4xl font-semibold tracking-tight text-muted transition-colors duration-200 hover:text-ink"
-              active-class="text-ink"
-            >
-              {{ t(`nav.${item.key}`) }}
+            <RouterLink v-slot="{ isExactActive }" :to="item.to" custom>
+              <a
+                :href="item.to"
+                :aria-current="isExactActive ? 'page' : undefined"
+                class="group flex items-center gap-4 rounded-xl py-3 pr-3 pl-4 text-4xl font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] active:bg-white/[0.06]"
+                :class="isExactActive ? 'text-ink' : 'text-muted'"
+                @click.prevent="go(item.to)"
+              >
+                <!-- Active marker: a lit bar, so the current page is obvious. -->
+                <span
+                  class="h-7 w-[3px] shrink-0 rounded-full transition-all duration-300"
+                  :class="
+                    isExactActive
+                      ? 'bg-accent shadow-[0_0_10px_var(--color-accent)]'
+                      : 'bg-transparent'
+                  "
+                />
+
+                <span class="flex-1">{{ t(`nav.${item.key}`) }}</span>
+
+                <span
+                  class="font-mono text-xs tracking-widest transition-colors duration-200"
+                  :class="isExactActive ? 'text-accent' : 'text-faint'"
+                >
+                  {{ String(index + 1).padStart(2, '0') }}
+                </span>
+              </a>
             </RouterLink>
           </li>
         </ul>

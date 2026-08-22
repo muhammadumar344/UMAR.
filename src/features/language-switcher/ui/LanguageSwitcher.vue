@@ -53,7 +53,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handlePointerD
       v-for="code in LOCALES"
       :key="code"
       type="button"
-      class="rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200"
+      class="min-h-11 rounded-full border px-4 py-2 text-sm transition-all duration-200 active:scale-[0.97]"
       :class="
         locale === code
           ? 'border-accent bg-accent/10 text-accent'
@@ -70,7 +70,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handlePointerD
   <div v-else ref="container" v-bind="$attrs" class="relative">
     <button
       type="button"
-      class="flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-all duration-200 hover:border-line-strong hover:text-ink"
+      class="flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-all duration-200 hover:border-line-strong hover:text-ink active:bg-white/5"
       :aria-label="t('languages.label')"
       :aria-expanded="isOpen"
       aria-haspopup="listbox"
@@ -95,7 +95,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handlePointerD
         <li v-for="code in LOCALES" :key="code">
           <button
             type="button"
-            class="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-150"
+            class="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-150"
             :class="locale === code ? 'text-accent' : 'text-muted hover:bg-white/5 hover:text-ink'"
             role="option"
             :aria-selected="locale === code"

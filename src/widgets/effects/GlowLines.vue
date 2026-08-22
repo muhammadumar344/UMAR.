@@ -1,59 +1,65 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useGsap } from '@shared/lib/useGsap'
 import { useIsMobile } from '@shared/lib/useMediaQuery'
 
 /**
  * A neon-blue LED trail that runs the length of the page.
  *
- * Behaviour:
- *   - the trail starts at the very top of the document and stays anchored there
- *   - it snakes left and right down the page, crossing every section
- *   - it DRAWS as you scroll (stroke-dashoffset scrubbed against scroll
- *     progress), so the lit end travels down with you and reaches the footer
- *     exactly as the page bottoms out
- *   - a short, hot leading segment rides the front like the lit tip of an LED
- *     strip, and the whole trail breathes slowly so it reads as powered rather
- *     than painted on
+ * Coordinate system: the SVG viewBox matches the layer's pixel size exactly
+ * (`0 0 width height`), so nothing is scaled. That is deliberate — an earlier
+ * version stretched a normalised viewBox and needed `vector-effect` to keep the
+ * stroke even, but that moves dash calculations into screen space and silently
+ * breaks `stroke-dasharray`, leaving the trail invisible. Working in real pixels
+ * keeps the dash maths honest and the curve's wavelength constant on every page.
  *
- * Depth model (unchanged and load-bearing): this layer is absolutely positioned
- * inside the layout at `z-index: 0`, while the layout lifts its content to
- * `z-index: 1`. Every opaque surface — cards, the trust bar, the marquee, the
- * footer — therefore occludes the trail passing behind it.
+ * Behaviour: anchored at the top of the document, snaking left/right downward,
+ * and drawn by scroll. The lit end leads by one viewport so it rides the bottom
+ * of the screen — drawing only as far as `scrollY` would park it against the top
+ * edge and leave the screen you are looking at empty. It reaches the footer
+ * exactly as the page bottoms out.
  *
- * `pointer-events: none` + `aria-hidden`, and `useGsap` skips the setup entirely
- * under `prefers-reduced-motion` (resting opacity is 0, so nothing shows).
+ * Depth: absolute at `z-index: 0` inside the layout, whose content sits at
+ * `z-index: 1` — so cards and other opaque surfaces fully occlude it.
+ * Non-interactive, aria-hidden, and skipped under `prefers-reduced-motion`.
  */
 interface TrailConfig {
   id: string
-  d: string
+  /** Horizontal turning points, as a fraction of layer width. */
+  left: number
+  right: number
+  /** Distance in px for one full left-right-left cycle. */
+  wavelength: number
+  /** Fraction of a half-wave to offset the start by, so trails don't mirror. */
+  phase: number
   width: number
-  /** Length of the hot leading segment, as a share of the normalised path. */
+  /** Length of the hot leading segment, in px. */
   head: number
   opacity: number
   gradient: string
 }
 
-/**
- * Paths are authored in a 100 x 1000 box that is stretched to the full page
- * (`preserveAspectRatio="none"`), so x is effectively a percentage of the
- * viewport width and y a percentage of document height. Both start at y = 0.
- */
 const TRAILS: TrailConfig[] = [
   {
     id: 'led-main',
-    d: 'M 62 0 C 62 90, 18 150, 20 245 C 22 350, 82 380, 84 470 C 86 560, 16 600, 18 690 C 20 780, 78 810, 76 890 C 74 950, 50 975, 48 1000',
+    left: 0.17,
+    right: 0.83,
+    wavelength: 1150,
+    phase: 0,
     width: 2,
-    head: 5,
+    head: 130,
     opacity: 1,
     gradient: 'led-core',
   },
   {
     id: 'led-echo',
-    d: 'M 36 0 C 36 100, 80 170, 78 270 C 76 370, 24 420, 26 520 C 28 620, 84 660, 82 750 C 80 840, 34 870, 32 950 C 31 980, 38 992, 38 1000',
+    left: 0.32,
+    right: 0.7,
+    wavelength: 1500,
+    phase: 0.55,
     width: 1.2,
-    head: 4,
-    opacity: 0.45,
+    head: 100,
+    opacity: 0.4,
     gradient: 'led-echo',
   },
 ]
@@ -64,13 +70,84 @@ const isMobile = useIsMobile()
 const trails = computed(() => (isMobile.value ? TRAILS.slice(0, 1) : TRAILS))
 
 const root = ref<HTMLElement | null>(null)
+const size = ref({ width: 0, height: 0 })
+
+/**
+ * Builds a serpentine spanning exactly [0, height].
+ *
+ * The extent matters: the draw maths maps page pixels to path length, so a path
+ * running past the bottom would put the lit head below the viewport. The final
+ * segment is clamped, with its horizontal target interpolated so the curve eases
+ * out instead of swinging fully across in a short vertical distance.
+ */
+const buildPath = (config: TrailConfig, width: number, height: number): string => {
+  if (width <= 0 || height <= 0) return ''
+
+  const half = config.wavelength / 2
+  const leftX = width * config.left
+  const rightX = width * config.right
+
+  let fromX = leftX
+  let toX = rightX
+  let y = 0
+
+  // Shortening the first segment shifts every later turn — that is the phase.
+  let span = Math.max(half * (1 - config.phase), half * 0.2)
+
+  let d = `M ${fromX.toFixed(1)} 0`
+
+  while (y < height) {
+    const nextY = Math.min(y + span, height)
+    const reach = Math.min((nextY - y) / half, 1)
+    const targetX = fromX + (toX - fromX) * reach
+
+    const c1 = y + (nextY - y) * 0.42
+    const c2 = y + (nextY - y) * 0.58
+
+    d +=
+      ` C ${fromX.toFixed(1)} ${c1.toFixed(1)},` +
+      ` ${targetX.toFixed(1)} ${c2.toFixed(1)},` +
+      ` ${targetX.toFixed(1)} ${nextY.toFixed(1)}`
+
+    y = nextY
+    fromX = targetX
+    toX = toX === rightX ? leftX : rightX
+    span = half
+  }
+
+  return d
+}
+
+const paths = computed(() =>
+  trails.value.map((trail) => buildPath(trail, size.value.width, size.value.height)),
+)
+
+let observer: ResizeObserver | null = null
+
+const measure = (): void => {
+  const element = root.value
+  if (!element) return
+
+  size.value = { width: element.offsetWidth, height: element.offsetHeight }
+}
+
+onMounted(() => {
+  measure()
+
+  observer = new ResizeObserver(measure)
+  if (root.value) observer.observe(root.value)
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  observer = null
+})
 
 useGsap(root, ({ gsap, self, ScrollTrigger }) => {
   const bodies = self.selector?.('.led-body') as SVGPathElement[] | undefined
   const heads = self.selector?.('.led-head') as SVGPathElement[] | undefined
   if (!bodies || bodies.length === 0) return
 
-  // Fade the layer in once the page starts moving.
   gsap.fromTo(
     root.value,
     { autoAlpha: 0 },
@@ -82,14 +159,31 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
   )
 
   /**
-   * Scroll progress drives the draw. Paths carry `pathLength="1000"`, so the
-   * dash maths is in normalised units and identical for every path regardless
-   * of its real geometric length.
+   * `getTotalLength()` is comparatively expensive, so lengths are cached and
+   * only recomputed when the geometry actually changes.
    */
-  const drawn = { value: 0 }
+  const lengths = new Map<SVGPathElement, number>()
+  let cacheKey = ''
 
-  gsap.to(drawn, {
-    value: 1000,
+  const lengthOf = (path: SVGPathElement, key: string): number => {
+    if (cacheKey !== key) {
+      lengths.clear()
+      cacheKey = key
+    }
+
+    let length = lengths.get(path)
+    if (length === undefined) {
+      length = path.getTotalLength()
+      lengths.set(path, length)
+    }
+
+    return length
+  }
+
+  const progress = { value: 0 }
+
+  gsap.to(progress, {
+    value: 1,
     ease: 'none',
     scrollTrigger: {
       start: 0,
@@ -98,26 +192,36 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
       scrub: 0.55,
     },
     onUpdate: () => {
-      const length = drawn.value
+      const viewport = window.innerHeight
+      const page = Math.max(size.value.height, viewport)
+      const maxScroll = Math.max(page - viewport, 1)
+
+      // Lead by one viewport so the lit end rides the bottom of the screen.
+      const drawnPx = progress.value * maxScroll + viewport
+      const fraction = Math.min(drawnPx / page, 1)
+      const key = `${size.value.width}x${size.value.height}`
 
       bodies.forEach((path) => {
-        // Reveal [0, length] from the top.
-        path.style.strokeDashoffset = String(1000 - length)
+        const total = lengthOf(path, key)
+        path.style.strokeDasharray = `${total} ${total}`
+        path.style.strokeDashoffset = String(total * (1 - fraction))
       })
 
       heads?.forEach((path, index) => {
         const config = trails.value[index]
         if (!config) return
 
-        // Place the hot segment so it ends exactly at the drawn front.
-        path.style.strokeDashoffset = String(config.head - length)
+        const total = lengthOf(path, key)
+        path.style.strokeDasharray = `${config.head} ${total}`
+        // Ends exactly at the drawn front.
+        path.style.strokeDashoffset = String(config.head - total * fraction)
       })
     },
   })
 
   // Slow breathing pulse — the "powered" look, independent of scroll.
   gsap.to(self.selector?.('.led-glow') ?? [], {
-    opacity: 0.55,
+    opacity: 0.5,
     duration: 2.4,
     ease: 'sine.inOut',
     repeat: -1,
@@ -128,67 +232,54 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
 
 <template>
   <div ref="root" class="glow-lines" aria-hidden="true">
-    <svg
-      class="h-full w-full"
-      viewBox="0 0 100 1000"
-      preserveAspectRatio="none"
-      fill="none"
-      shape-rendering="geometricPrecision"
-    >
+    <!--
+      Always rendered, never behind a v-if: the GSAP setup runs on mount and
+      caches these path nodes. Gating the SVG on the measured size would leave
+      the selector empty at that moment and the whole animation inert.
+    -->
+    <svg class="h-full w-full" :viewBox="`0 0 ${size.width || 1} ${size.height || 1}`" fill="none">
       <defs>
         <!-- Neon blue, brightest where the trail is freshly lit. -->
         <linearGradient id="led-core" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7aa2ff" stop-opacity="0.55" />
+          <stop offset="0%" stop-color="#7aa2ff" stop-opacity="0.5" />
           <stop offset="45%" stop-color="#4d7cfe" stop-opacity="0.95" />
           <stop offset="100%" stop-color="#2fe0ff" stop-opacity="1" />
         </linearGradient>
 
         <linearGradient id="led-echo" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5" />
+          <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45" />
           <stop offset="60%" stop-color="#4d7cfe" stop-opacity="0.8" />
-          <stop offset="100%" stop-color="#2fe0ff" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#2fe0ff" stop-opacity="0.85" />
         </linearGradient>
       </defs>
 
-      <g v-for="trail in trails" :key="trail.id" :style="{ opacity: trail.opacity }">
+      <g v-for="(trail, index) in trails" :key="trail.id" :style="{ opacity: trail.opacity }">
         <!-- Wide soft bloom: the light this trail throws onto the section. -->
         <path
           class="led-body led-glow"
-          :d="trail.d"
+          :d="paths[index]"
           :stroke="`url(#${trail.gradient})`"
           :stroke-width="trail.width * 7"
           stroke-linecap="round"
-          opacity="0.2"
-          :path-length.camel="1000"
-          stroke-dasharray="1000 1000"
-          stroke-dashoffset="1000"
-          vector-effect="non-scaling-stroke"
+          opacity="0.18"
         />
 
         <!-- The LED strip itself. -->
         <path
           class="led-body"
-          :d="trail.d"
+          :d="paths[index]"
           :stroke="`url(#${trail.gradient})`"
           :stroke-width="trail.width"
           stroke-linecap="round"
-          :path-length.camel="1000"
-          stroke-dasharray="1000 1000"
-          stroke-dashoffset="1000"
-          vector-effect="non-scaling-stroke"
         />
 
         <!-- Hot leading segment: the lit tip travelling down with the scroll. -->
         <path
           class="led-head"
-          :d="trail.d"
+          :d="paths[index]"
           stroke="#d8ecff"
           :stroke-width="trail.width * 1.5"
           stroke-linecap="round"
-          :path-length.camel="1000"
-          :stroke-dasharray="`${trail.head} 1000`"
-          :stroke-dashoffset="trail.head"
-          vector-effect="non-scaling-stroke"
         />
       </g>
     </svg>
@@ -199,11 +290,6 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
 .glow-lines {
   position: absolute;
   inset: 0;
-  /*
-   * Above the page background, below every piece of content. The layouts raise
-   * their content to z-index 1, so opaque cards and sections fully hide the
-   * trail passing behind them.
-   */
   z-index: 0;
   pointer-events: none;
   opacity: 0; /* GSAP fades this in on first scroll */
@@ -219,9 +305,4 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
     filter: drop-shadow(0 0 7px rgb(120 220 255 / 0.95));
   }
 }
-
-/*
- * Reduced motion: `useGsap` never runs, so the container keeps its resting
- * opacity of 0 and nothing appears at all.
- */
 </style>

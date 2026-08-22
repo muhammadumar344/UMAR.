@@ -3,6 +3,7 @@ import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { computed } from 'vue'
 import { navItems } from '@shared/config'
 import { profile } from '@data/profile'
 import { useScrollPosition } from '@shared/lib/useScrollPosition'
@@ -19,6 +20,19 @@ const { t } = useI18n()
 const uiStore = useUiStore()
 const { isMobileMenuOpen } = storeToRefs(uiStore)
 const { isScrolled } = useScrollPosition(24)
+
+/**
+ * The current section's name, shown next to the logo on small screens where
+ * the nav links are hidden behind the hamburger — otherwise there is nothing
+ * on screen telling you which page you are on.
+ */
+const currentPageLabel = computed(() => {
+  const match = navItems.find((item) =>
+    item.to === '/' ? route.path === '/' : route.path.startsWith(item.to),
+  )
+
+  return match ? t(`nav.${match.key}`) : null
+})
 
 // Any route change closes the mobile overlay.
 watch(
@@ -40,13 +54,27 @@ watch(
       class="container-page flex h-18 items-center justify-between gap-6"
       :aria-label="t('a11y.mainNav')"
     >
-      <RouterLink
-        to="/"
-        class="text-lg font-semibold tracking-tight text-ink transition-opacity duration-200 hover:opacity-70"
-        :aria-label="t('a11y.homeLink', { name: profile.shortName })"
-      >
-        {{ profile.shortName.toUpperCase() }}<span class="text-accent">.</span>
-      </RouterLink>
+      <div class="flex min-w-0 items-center gap-3">
+        <RouterLink
+          to="/"
+          class="-my-2 shrink-0 py-2 text-lg font-semibold tracking-tight text-ink transition-opacity duration-200 hover:opacity-70"
+          :aria-label="t('a11y.homeLink', { name: profile.shortName })"
+        >
+          {{ profile.shortName.toUpperCase() }}<span class="text-accent">.</span>
+        </RouterLink>
+
+        <!-- Current page indicator: small screens only, where the links are hidden. -->
+        <Transition name="crumb">
+          <span
+            v-if="currentPageLabel && !isMobileMenuOpen"
+            :key="currentPageLabel"
+            class="flex min-w-0 items-center gap-2 lg:hidden"
+          >
+            <span class="h-3 w-px shrink-0 bg-line-strong" aria-hidden="true" />
+            <span class="truncate text-sm text-muted">{{ currentPageLabel }}</span>
+          </span>
+        </Transition>
+      </div>
 
       <!-- Desktop navigation -->
       <ul class="hidden items-center gap-1 lg:flex">
@@ -64,13 +92,20 @@ watch(
       <div class="flex items-center gap-2">
         <LanguageSwitcher class="hidden sm:block" />
 
-        <BaseButton to="/start-project" size="sm" arrow class="hidden sm:inline-flex">
-          {{ t('nav.startProject') }}
-        </BaseButton>
+        <!--
+          Wrapped rather than classed directly: BaseButton's own `inline-flex`
+          competes with a `hidden` utility on the same element, and which one
+          wins depends on stylesheet order. Hiding the wrapper is unambiguous.
+        -->
+        <span class="hidden sm:inline-flex">
+          <BaseButton to="/start-project" size="sm" arrow>
+            {{ t('nav.startProject') }}
+          </BaseButton>
+        </span>
 
         <button
           type="button"
-          class="-mr-2 rounded-lg p-2 text-ink transition-colors duration-200 hover:bg-white/5 lg:hidden"
+          class="-mr-3 rounded-lg p-3 text-ink transition-colors duration-200 hover:bg-white/5 active:bg-white/10 lg:hidden"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-menu"
           :aria-label="isMobileMenuOpen ? t('a11y.closeMenu') : t('a11y.openMenu')"
@@ -86,6 +121,20 @@ watch(
 </template>
 
 <style scoped>
+/* The page label cross-fades when the route changes. */
+.crumb-enter-active,
+.crumb-leave-active {
+  transition:
+    opacity 220ms var(--ease-out-soft),
+    transform 220ms var(--ease-out-soft);
+}
+
+.crumb-enter-from,
+.crumb-leave-to {
+  opacity: 0;
+  transform: translateX(-4px);
+}
+
 /* Underline grows from the centre on hover, and stays put on the active route. */
 .nav-link::after {
   content: '';

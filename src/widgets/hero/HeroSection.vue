@@ -5,6 +5,7 @@ import { storeToRefs } from 'pinia'
 import { profile } from '@data/profile'
 import { useSettingsStore } from '@shared/model/settings.store'
 import { useLocalizedList } from '@shared/lib'
+import { useIsMobile } from '@shared/lib/useMediaQuery'
 import { useGsap } from '@shared/lib/useGsap'
 import { EASE } from '@shared/lib/gsap'
 import { AnimatedHeading, BaseBadge, BaseButton } from '@shared/ui'
@@ -44,7 +45,14 @@ onMounted(() => {
   })
 })
 
-const show3d = computed(() => isMounted.value && is3dEnabled.value)
+/**
+ * Phones never run the WebGL scene: it is the single most expensive thing on
+ * the page and the CSS fallback reads just as well at that size. Larger screens
+ * still get the full 3D planet.
+ */
+const isMobile = useIsMobile()
+
+const show3d = computed(() => isMounted.value && is3dEnabled.value && !isMobile.value)
 
 const hero = ref<HTMLElement | null>(null)
 
