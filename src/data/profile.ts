@@ -11,7 +11,7 @@ export const profile: Profile = {
   name: 'Muhammad Umar',
   shortName: 'Umar',
   initials: 'UM',
-  email: 'Muhammadumar0002@icloud.com',
+  email: 'muhammadumar0002@icloud.com',
   location: 'Remote',
   timezone: 'UTC+5',
 
