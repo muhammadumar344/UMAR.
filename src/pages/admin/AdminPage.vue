@@ -3,19 +3,25 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useRequestStore } from '@features/project-request'
+import { requestService } from '@shared/api'
 import { PublishProjectModal } from '@features/portfolio-publish'
-import { portfolioService } from '@shared/api'
+import { isApiMissing, portfolioService, setAdminPassword } from '@shared/api'
 import type { ProjectRequest, RequestStatus } from '@shared/types'
 
 import { formatDate } from '@shared/lib/format'
 import type { BadgeTone } from '@shared/ui'
-import { BaseBadge, BaseButton, BaseModal, BaseSelect, SectionHeading } from '@shared/ui'
+import { BaseBadge, BaseButton, BaseInput, BaseModal, BaseSelect, SectionHeading } from '@shared/ui'
 
 /**
- * Request dashboard (spec 26). Reads from the same service layer as the public
- * form, so it keeps working unchanged once requests live in MongoDB.
+ * Request dashboard (spec 26).
  *
- * Access is gated by the router guard; there is no credential handling here.
+ * The password is never compared here — it is held in memory for the session and
+ * sent with each API call, and the Netlify Function checks it against
+ * ADMIN_PASSWORD server-side. A wrong password simply means the API returns 401
+ * and the list stays locked (spec 53: no credentials in the client).
+ *
+ * Running `vite dev` there is no API, so the local fallback unlocks immediately
+ * and reads from localStorage.
  */
 const { t } = useI18n()
 const requestStore = useRequestStore()
@@ -103,20 +109,105 @@ const changeStatus = async (id: string, status: string): Promise<void> => {
   }
 }
 
-onMounted(() => {
-  void requestStore.loadRequests()
-  void refreshPublished()
+// --- unlock ----------------------------------------------------------------
+
+/**
+ * Starts locked. A probe decides whether this origin actually has an API: plain
+ * `vite dev` does not, so the panel opens straight onto the localStorage data
+ * rather than asking for a password no server could check.
+ */
+const isUnlocked = ref(false)
+const needsPassword = ref(true)
+const password = ref('')
+const unlockError = ref('')
+const isUnlocking = ref(false)
+
+const load = async (): Promise<void> => {
+  await requestStore.loadRequests()
+  await refreshPublished()
+}
+
+const unlock = async (): Promise<void> => {
+  if (!password.value) return
+
+  isUnlocking.value = true
+  unlockError.value = ''
+
+  setAdminPassword(password.value)
+  const result = await requestService.getRequests()
+
+  isUnlocking.value = false
+
+  if (!result.ok) {
+    setAdminPassword('')
+    unlockError.value =
+      result.error.code === 'network' ? t('admin.unlock.offline') : t('admin.unlock.wrong')
+    return
+  }
+
+  password.value = ''
+  isUnlocked.value = true
+  await load()
+}
+
+const lock = (): void => {
+  setAdminPassword('')
+  isUnlocked.value = false
+  items.value = []
+}
+
+onMounted(async () => {
+  // An unauthenticated GET tells us whether a function is there at all.
+  await requestService.getRequests()
+
+  if (isApiMissing()) {
+    needsPassword.value = false
+    isUnlocked.value = true
+    await load()
+  }
 })
 </script>
 
 <template>
   <section class="pt-32 pb-24">
-    <div class="container-page">
+    <!-- Locked: nothing is fetched until the server accepts the password. -->
+    <div v-if="!isUnlocked" class="container-page">
+      <div class="mx-auto max-w-md">
+        <SectionHeading
+          :level="1"
+          :eyebrow="t('admin.eyebrow')"
+          :title="t('admin.unlock.title')"
+          :subtitle="t('admin.unlock.subtitle')"
+        />
+
+        <form class="mt-10 flex flex-col gap-5" @submit.prevent="unlock">
+          <BaseInput
+            v-model="password"
+            :label="t('admin.unlock.password')"
+            type="password"
+            autocomplete="current-password"
+            :error="unlockError"
+          />
+
+          <BaseButton type="submit" size="lg" :loading="isUnlocking" arrow block>
+            {{ t('admin.unlock.submit') }}
+          </BaseButton>
+        </form>
+      </div>
+    </div>
+
+    <div v-else class="container-page">
       <SectionHeading
         :eyebrow="t('admin.eyebrow')"
         :title="t('admin.title')"
         :subtitle="t('admin.subtitle', { count: items.length })"
       />
+
+      <div v-if="needsPassword" class="mt-6">
+        <BaseButton variant="ghost" size="sm" icon-left="x" @click="lock">
+          {{ t('admin.unlock.lock') }}
+        </BaseButton>
+      </div>
 
       <!-- Status filter -->
       <div class="mt-10 flex flex-wrap gap-2">

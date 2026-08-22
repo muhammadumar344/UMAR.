@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useRequestStore, TOTAL_STEPS } from '../model/request.store'
@@ -8,6 +8,7 @@ import { budgetValues, deadlineValues, projectTypeValues } from '@shared/config'
 import type { BudgetRange, DeadlineRange, ProjectType } from '@shared/types'
 import { useUiStore } from '@shared/model/ui.store'
 import { useReducedMotion } from '@shared/lib/useReducedMotion'
+import { gsap, registerGsap } from '@shared/lib/gsap'
 import { BaseButton, BaseInput, BaseTextarea } from '@shared/ui'
 import OptionGrid from './OptionGrid.vue'
 
@@ -51,9 +52,31 @@ const deadlineOptions = computed(() =>
 /** Validation returns i18n keys; resolve them at render time. */
 const errorText = (key: string | undefined): string | undefined => (key ? t(key) : undefined)
 
-const transitionName = computed(() => {
-  if (prefersReducedMotion.value) return 'step-instant'
-  return direction.value === 1 ? 'step-next' : 'step-back'
+/**
+ * Steps are animated with GSAP on change rather than with
+ * `<Transition mode="out-in">`.
+ *
+ * That mode parks the pending "enter" in the transition's internal state while
+ * the old step leaves, and any re-render of the surrounding tree during that
+ * window discards it. The symptom here was ugly and easy to miss: the step
+ * heading advanced while the old step's options stayed on screen, so the form
+ * could not be completed at all.
+ */
+const stepPanel = ref<HTMLElement | null>(null)
+
+watch(step, () => {
+  if (prefersReducedMotion.value) return
+
+  const element = stepPanel.value
+  if (!element) return
+
+  registerGsap()
+
+  gsap.fromTo(
+    element,
+    { autoAlpha: 0, x: direction.value * 28 },
+    { autoAlpha: 1, x: 0, duration: 0.3, ease: 'power2.out' },
+  )
 })
 
 const goNext = async (): Promise<void> => {
@@ -139,7 +162,7 @@ const selectDeadline = (value: string): void => {
       </div>
 
       <div class="relative mt-10 overflow-hidden">
-        <Transition :name="transitionName" mode="out-in">
+        <div ref="stepPanel">
           <!-- Step 1: project type -->
           <div v-if="step === 1" key="1">
             <OptionGrid
@@ -247,7 +270,7 @@ const selectDeadline = (value: string): void => {
               />
             </div>
           </div>
-        </Transition>
+        </div>
       </div>
 
       <!-- Actions -->

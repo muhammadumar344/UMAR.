@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import tseslint from 'typescript-eslint'
 import pluginVue from 'eslint-plugin-vue'
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import skipFormatting from '@vue/eslint-config-prettier/skip-formatting'
@@ -9,8 +10,16 @@ export default defineConfigWithVueTs(
     files: ['**/*.{ts,mts,tsx,vue}'],
   },
   {
+    // Netlify Functions run on the server under their own tsconfig, so they are
+    // outside the app's type-aware project. Linted without type information.
+    name: 'app/netlify-functions',
+    files: ['netlify/**/*.mts'],
+    languageOptions: { parserOptions: { project: false, projectService: false } },
+    ...tseslint.configs.disableTypeChecked,
+  },
+  {
     name: 'app/files-to-ignore',
-    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**'],
+    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/.netlify/**'],
   },
   js.configs.recommended,
   pluginVue.configs['flat/recommended'],

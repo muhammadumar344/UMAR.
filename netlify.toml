@@ -4,6 +4,15 @@
   command = "npm run build"
   publish = "dist"
 
+# `netlify dev` runs Vite behind a proxy that also serves the functions, so the
+# frontend can call /api/requests locally exactly as it does in production.
+[dev]
+  command = "npm run dev"
+  targetPort = 5173
+  port = 8888
+  framework = "#custom"
+  autoLaunch = false
+
 [build.environment]
   # Vite 8 and TypeScript 6 need a modern runtime.
   NODE_VERSION = "22"

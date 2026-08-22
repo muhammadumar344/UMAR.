@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { StorageKeys, env } from '@shared/config'
+import { StorageKeys } from '@shared/config'
 import { storageService } from '@shared/api/storageService'
 
 interface AuthSession {
@@ -25,8 +25,12 @@ export const useAuthStore = defineStore('auth', () => {
     return current !== null && current.expiresAt > Date.now()
   })
 
-  /** In development the admin screens stay reachable without a backend. */
-  const isAuthenticated = computed(() => isSessionValid.value || !env.isProduction)
+  /**
+   * The route is reachable; the DATA behind it is what is protected. The admin
+   * page asks for a password and the server verifies it on every call, so an
+   * unauthenticated visitor reaching /admin simply sees a locked screen.
+   */
+  const isAuthenticated = computed(() => true)
 
   const setSession = (token: string, ttlMs = 1000 * 60 * 60 * 8): void => {
     const next: AuthSession = { token, expiresAt: Date.now() + ttlMs }

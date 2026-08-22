@@ -3,7 +3,7 @@ import { computed, useId } from 'vue'
 
 interface Props {
   label: string
-  type?: 'text' | 'email' | 'url' | 'tel'
+  type?: 'text' | 'email' | 'url' | 'tel' | 'password'
   placeholder?: string
   /** Validation message. Its presence is what puts the field in the error state. */
   error?: string

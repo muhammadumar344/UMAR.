@@ -1,5 +1,5 @@
 export { site, currentYear } from './site'
-export { env } from './env'
+export { env, apiUrl } from './env'
 export { StorageKeys, STORAGE_VERSION } from './storage'
 export type { StorageKey } from './storage'
 export { navItems } from './navigation'

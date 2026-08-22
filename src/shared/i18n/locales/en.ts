@@ -403,12 +403,21 @@ export const en = {
   admin: {
     eyebrow: 'Admin',
     title: 'Project requests',
-    subtitle: '{count} total. Stored locally until the API is connected.',
+    subtitle: '{count} request(s) received.',
     all: 'All',
     loading: 'Loading requests…',
     empty: 'No requests yet. Submissions from the Start a Project form appear here.',
     emptyStatus: 'Nothing with that status.',
     unspecified: 'Unspecified',
+    unlock: {
+      title: 'Admin access',
+      subtitle: 'Enter the admin password to see incoming project requests.',
+      password: 'Password',
+      submit: 'Unlock',
+      wrong: 'Incorrect password.',
+      offline: 'Could not reach the server.',
+      lock: 'Lock',
+    },
     detailTitle: 'Request detail',
     status: {
       new: 'New',

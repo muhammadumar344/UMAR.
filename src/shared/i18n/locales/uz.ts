@@ -423,12 +423,21 @@ export const uz: MessageSchema = {
   admin: {
     eyebrow: 'Admin',
     title: 'Loyiha so‘rovlari',
-    subtitle: 'Jami {count} ta. API ulanmaguncha lokal saqlanadi.',
+    subtitle: 'Jami {count} ta so‘rov.',
     all: 'Hammasi',
     loading: 'So‘rovlar yuklanmoqda…',
     empty: 'Hozircha so‘rov yo‘q. Formadan kelgan so‘rovlar shu yerda chiqadi.',
     emptyStatus: 'Bu holatda so‘rov yo‘q.',
     unspecified: 'Ko‘rsatilmagan',
+    unlock: {
+      title: 'Admin kirish',
+      subtitle: 'Kelgan loyiha so‘rovlarini ko‘rish uchun admin parolini kiriting.',
+      password: 'Parol',
+      submit: 'Kirish',
+      wrong: 'Parol noto‘g‘ri.',
+      offline: 'Serverga ulanib bo‘lmadi.',
+      lock: 'Chiqish',
+    },
     detailTitle: 'So‘rov tafsiloti',
     status: {
       new: 'Yangi',
