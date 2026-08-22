@@ -1,0 +1,9 @@
+# SPA fallback.
+#
+# Vue Router uses history mode, so /work, /services, /work/levelup and friends
+# have no matching file on disk — without this Netlify returns 404 on a direct
+# visit or a refresh. Static files (assets, favicon, robots.txt) still win over
+# this rule, so only unmatched paths fall through to the app shell.
+#
+# 200 (rewrite), not 301/302: the URL must stay intact for the router to read it.
+/*    /index.html   200
