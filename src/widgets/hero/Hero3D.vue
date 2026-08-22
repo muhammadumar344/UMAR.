@@ -66,7 +66,9 @@ onMounted(() => {
     powerPreference: 'high-performance',
   })
   renderer.setSize(width, height)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lowPower ? 1.25 : 1.75))
+  // Capped well below the display's true ratio: on a 2x screen this halves the
+  // number of shaded pixels for a difference nobody notices on a dark scene.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lowPower ? 1.25 : 1.5))
   host.appendChild(renderer.domElement)
 
   const group = new THREE.Group()
@@ -112,7 +114,7 @@ onMounted(() => {
   // --- Star field --------------------------------------------------------------
   // Generated in a unit shell and scaled at runtime to cover the full hero, so
   // the stars orbit across the whole section rather than only around the planet.
-  const particleCount = lowPower ? 340 : 900
+  const particleCount = lowPower ? 280 : 620
   const positions = new Float32Array(particleCount * 3)
 
   for (let i = 0; i < particleCount; i += 1) {
