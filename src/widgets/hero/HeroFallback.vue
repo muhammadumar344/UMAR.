@@ -1,12 +1,22 @@
 <script setup lang="ts">
 /**
- * The hero visual for phones and for anyone without WebGL.
+ * The hero visual for anyone not running the 3D scene.
+ *
+ * Two variants:
+ *   - 'planet'  — orbit rings, satellites and a lit core. Used on larger screens
+ *                 when WebGL is unavailable.
+ *   - 'ambient' — aurora wash and stars only, no planet. Used on phones, where
+ *                 the copy should carry the hero on its own.
  *
  * Deliberately CSS-only: no canvas, no JS loop, no `three` download. Everything
- * animated here is transform/opacity on a handful of elements, so it stays
- * smooth on cheap hardware — which is the whole point of not running the 3D
- * scene on a phone.
+ * animated is transform/opacity on a handful of elements, so it stays smooth on
+ * cheap hardware.
  */
+interface Props {
+  variant?: 'planet' | 'ambient'
+}
+
+withDefaults(defineProps<Props>(), { variant: 'planet' })
 </script>
 
 <template>
@@ -15,7 +25,7 @@
     <div class="aurora aurora-a" />
     <div class="aurora aurora-b" />
 
-    <div class="absolute inset-0 grid place-items-center">
+    <div v-if="variant === 'planet'" class="absolute inset-0 grid place-items-center">
       <div class="orbit-stage relative grid place-items-center">
         <!-- Orbit rings. The tilt makes them read as orbits, not flat circles. -->
         <span class="ring ring-outer" />
@@ -46,7 +56,7 @@
     />
 
     <!-- Grid floor, masked to a soft circle -->
-    <div class="grid-floor" />
+    <div v-if="variant === 'planet'" class="grid-floor" />
   </div>
 </template>
 

@@ -216,8 +216,10 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
         path.style.strokeDashoffset = String(total * (1 - fraction))
       })
 
-      heads?.forEach((path, index) => {
-        const config = trails.value[index]
+      heads?.forEach((path) => {
+        // Each trail renders more than one head layer, so the element's index in
+        // the selector result is not its trail index.
+        const config = trails.value[Number(path.dataset['trail'] ?? -1)]
         if (!config) return
 
         const total = lengthOf(path, key)
@@ -264,6 +266,12 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
         </linearGradient>
       </defs>
 
+      <!--
+        Every path starts `stroke-dasharray="0 100000"` — drawing nothing.
+        Without a resting state in the markup the browser paints each path in
+        full until GSAP's first onUpdate runs, which showed up on phones as a
+        pale line down the page before the first scroll.
+      -->
       <g v-for="(trail, index) in trails" :key="trail.id" :style="{ opacity: trail.opacity }">
         <!--
           The glow is three stacked strokes rather than a blur filter: a wide
@@ -276,6 +284,7 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
           :stroke="`url(#${trail.gradient})`"
           :stroke-width="trail.width * 9"
           stroke-linecap="round"
+          stroke-dasharray="0 100000"
           opacity="0.1"
         />
 
@@ -285,6 +294,7 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
           :stroke="`url(#${trail.gradient})`"
           :stroke-width="trail.width * 4"
           stroke-linecap="round"
+          stroke-dasharray="0 100000"
           opacity="0.22"
         />
 
@@ -295,24 +305,29 @@ useGsap(root, ({ gsap, self, ScrollTrigger }) => {
           :stroke="`url(#${trail.gradient})`"
           :stroke-width="trail.width"
           stroke-linecap="round"
+          stroke-dasharray="0 100000"
         />
 
         <!-- Hot leading segment: the lit tip travelling down with the scroll. -->
         <path
           class="led-head"
+          :data-trail="index"
           :d="paths[index]"
           stroke="#9fd4ff"
           :stroke-width="trail.width * 5"
           stroke-linecap="round"
+          stroke-dasharray="0 100000"
           opacity="0.3"
         />
 
         <path
           class="led-head"
+          :data-trail="index"
           :d="paths[index]"
           stroke="#eaf6ff"
           :stroke-width="trail.width * 1.6"
           stroke-linecap="round"
+          stroke-dasharray="0 100000"
         />
       </g>
     </svg>

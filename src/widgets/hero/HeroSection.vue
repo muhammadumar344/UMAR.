@@ -128,15 +128,18 @@ const accentWords = computed(() => localizedList('hero.accentWords'))
     />
 
     <!--
-      Full-bleed 3D layer: the star field spans the entire hero, with the planet
-      offset to the right in 3D space so it never sits behind the headline.
+      Full-bleed visual layer. With WebGL the star field spans the whole hero and
+      the planet is offset right in 3D space so it never sits behind the
+      headline. Without it, phones get the ambient variant (no planet at all —
+      the copy carries the hero) and larger screens get the CSS planet.
     -->
-    <div v-if="show3d" class="hero-visual pointer-events-none absolute inset-0">
-      <Hero3D />
+    <div class="hero-visual pointer-events-none absolute inset-0">
+      <Hero3D v-if="show3d" />
+      <HeroFallback v-else :variant="isMobile ? 'ambient' : 'planet'" />
     </div>
 
     <div
-      class="container-page relative grid min-h-dvh items-center gap-12 pt-32 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-0"
+      class="container-page relative grid min-h-dvh items-center gap-12 pt-28 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-0"
     >
       <!-- Copy -->
       <div class="hero-copy flex flex-col items-start">
@@ -168,12 +171,11 @@ const accentWords = computed(() => localizedList('hero.accentWords'))
       </div>
 
       <!--
-        Reserves the visual's space in the grid, and carries the CSS fallback
-        when WebGL is unavailable. The live canvas is the full-bleed layer above.
+        Desktop-only spacer: keeps the copy out of the right half where the
+        planet sits. Phones have no planet, so the copy uses the full width and
+        starts higher up the screen.
       -->
-      <div class="relative order-first h-[46vh] min-h-[280px] lg:order-none lg:h-[78vh]">
-        <HeroFallback v-if="!show3d" />
-      </div>
+      <div class="hidden lg:block lg:h-[78vh]" aria-hidden="true" />
     </div>
   </section>
 </template>
