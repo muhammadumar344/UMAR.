@@ -119,8 +119,16 @@ const accentWords = computed(() => localizedList('hero.accentWords'))
       "
     />
 
+    <!--
+      Full-bleed 3D layer: the star field spans the entire hero, with the planet
+      offset to the right in 3D space so it never sits behind the headline.
+    -->
+    <div v-if="show3d" class="hero-visual pointer-events-none absolute inset-0">
+      <Hero3D />
+    </div>
+
     <div
-      class="container-page grid min-h-dvh items-center gap-12 pt-32 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-0"
+      class="container-page relative grid min-h-dvh items-center gap-12 pt-32 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-0"
     >
       <!-- Copy -->
       <div class="hero-copy flex flex-col items-start">
@@ -151,12 +159,12 @@ const accentWords = computed(() => localizedList('hero.accentWords'))
         </div>
       </div>
 
-      <!-- Visual: WebGL when supported, CSS otherwise -->
-      <div
-        class="hero-visual relative order-first h-[46vh] min-h-[280px] lg:order-none lg:h-[78vh]"
-      >
+      <!--
+        Reserves the visual's space in the grid, and carries the CSS fallback
+        when WebGL is unavailable. The live canvas is the full-bleed layer above.
+      -->
+      <div class="relative order-first h-[46vh] min-h-[280px] lg:order-none lg:h-[78vh]">
         <HeroFallback v-if="!show3d" />
-        <Hero3D v-else />
       </div>
     </div>
   </section>

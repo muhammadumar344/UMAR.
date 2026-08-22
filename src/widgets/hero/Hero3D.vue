@@ -109,13 +109,14 @@ onMounted(() => {
   group.add(ring)
   disposables.push(ringGeometry, ringMaterial)
 
-  // --- Particle field ---------------------------------------------------------
-  const particleCount = lowPower ? 260 : 700
+  // --- Star field --------------------------------------------------------------
+  // Generated in a unit shell and scaled at runtime to cover the full hero, so
+  // the stars orbit across the whole section rather than only around the planet.
+  const particleCount = lowPower ? 340 : 900
   const positions = new Float32Array(particleCount * 3)
 
   for (let i = 0; i < particleCount; i += 1) {
-    // Spherical shell distribution keeps particles off the centre.
-    const radius = 3.2 + Math.random() * 3.4
+    const radius = 1 + Math.random() * 1.4
     const theta = Math.random() * Math.PI * 2
     const phi = Math.acos(Math.random() * 2 - 1)
 
@@ -129,9 +130,9 @@ onMounted(() => {
 
   const particleMaterial = new THREE.PointsMaterial({
     color: 0xffffff,
-    size: 0.028,
+    size: 0.02,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.55,
     sizeAttenuation: true,
   })
 
@@ -149,6 +150,31 @@ onMounted(() => {
   scene.add(rimLight)
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.35))
+
+  /**
+   * Places the planet and sizes the star field for the current viewport.
+   *
+   * The canvas is full-bleed across the hero, so on wide screens the planet is
+   * pushed to the right to sit clear of the headline; on narrow screens the copy
+   * sits below it, so it stays centred. The stars are scaled uniformly (never
+   * non-uniformly, which would shear them as they rotate) to a radius that
+   * covers whichever viewport dimension is larger.
+   */
+  const layoutScene = (): void => {
+    if (!camera) return
+
+    const halfHeight = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
+    const halfWidth = halfHeight * camera.aspect
+    const isWide = camera.aspect > 1
+
+    group.position.x = isWide ? halfWidth * 0.5 : 0
+    group.position.y = isWide ? 0 : halfHeight * 0.18
+
+    // A little larger than the viewport so the field never shows an edge.
+    particles.scale.setScalar(Math.max(halfWidth, halfHeight) / 1.75)
+  }
+
+  layoutScene()
 
   // --- Render loop ------------------------------------------------------------
   // THREE.Clock is deprecated in favour of Timer, which also pauses with the page.
@@ -190,6 +216,7 @@ onMounted(() => {
     camera.aspect = nextWidth / nextHeight
     camera.updateProjectionMatrix()
     renderer.setSize(nextWidth, nextHeight)
+    layoutScene()
   })
   resizeObserver.observe(host)
 

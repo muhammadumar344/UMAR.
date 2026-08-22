@@ -7,7 +7,7 @@ import { useUiStore } from '@shared/model/ui.store'
 import { registerGsap, ScrollTrigger } from '@shared/lib/gsap'
 import { scheduleScrollTriggerRefresh } from '@shared/lib/useGsap'
 import ToastHost from '@shared/ui/ToastHost.vue'
-import { CursorFollower, GlowLines, NoiseOverlay } from '@widgets/effects'
+import { CursorFollower, NoiseOverlay } from '@widgets/effects'
 import { LoadingScreen } from '@widgets/loading-screen'
 import DefaultLayout from './layouts/DefaultLayout.vue'
 import BlankLayout from './layouts/BlankLayout.vue'
@@ -53,7 +53,6 @@ watch(isAppLoading, (loading) => {
     <RouterPage />
   </DefaultLayout>
 
-  <GlowLines />
   <NoiseOverlay />
   <CursorFollower />
   <ToastHost />
