@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O‘ttiz ikki — stomatologiya klinikasi (konsept)</title>
+    <meta
+      name="description"
+      content="Og‘riyotgan tishni bosing: qaysi davolash kerakligini va taxminan qancha turishini ko‘ring. Konsept sayt."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7c4bf" />
+    <link rel="icon" href="./icon.svg" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#booking">Qabulga yozilishga o‘tish</a>
+
+    <header class="top">
+      <a class="brand" href="#start" aria-label="O‘ttiz ikki, bosh sahifa">
+        <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+          <path
+            d="M17 5.6C13.700 3.400 8 3 5.600 7.400 3.400 11.600 5.400 16 7 20c1.500 3.800 1.400 9.600 4.300 9.600 2.800 0 2.700-8.600 5.700-8.600s2.900 8.600 5.700 8.600c2.900 0 2.800-5.800 4.300-9.600 1.600-4 3.600-8.400 1.400-12.600C26 3 20.300 3.400 17 5.600Z"
+          />
+        </svg>
+        O‘ttiz ikki
+      </a>
+      <nav aria-label="Asosiy">
+        <a href="#prices">Narxlar</a>
+        <a href="#visit">Birinchi qabul</a>
+      </nav>
+      <a class="button" href="#booking">Qabulga yozilish</a>
+    </header>
+
+    <main>
+      <section id="start" class="hero" aria-labelledby="hero-title">
+        <div class="intro">
+          <h1 id="hero-title">Qaysi tishingiz bezovta qilyapti?</h1>
+          <p>
+            Tishni bosing va nima bo‘layotganini ayting. Qanday davolanishini va taxminan qancha
+            turishini shu yerning o‘zida ko‘rasiz.
+          </p>
+        </div>
+
+        <div class="mouth">
+          <svg
+            id="chart"
+            viewBox="0 0 640 700"
+            role="radiogroup"
+            aria-label="Tishlar xaritasi"
+          ></svg>
+          <div class="reading" id="reading" aria-live="polite"></div>
+        </div>
+
+        <div class="advice" id="advice"></div>
+      </section>
+
+      <section id="prices" class="prices" aria-labelledby="prices-title">
+        <h2 id="prices-title">Narxlar ochiq</h2>
+        <p class="lead">
+          Aniq summa ko‘rikdan keyin yozma beriladi. Siz rozi bo‘lmaguningizcha davolash
+          boshlanmaydi.
+        </p>
+        <div id="price-list"></div>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-title">
+        <h2 id="visit-title">Birinchi qabul 40 daqiqa</h2>
+        <ol class="minutes">
+          <li style="--from: 0; --to: 5">
+            <span>0–5</span>
+            <h3>Suhbat</h3>
+            <p>Nima bezovta qilishini, allergiya va dorilarni so‘raymiz.</p>
+          </li>
+          <li style="--from: 5; --to: 15">
+            <span>5–15</span>
+            <h3>Ko‘rik</h3>
+            <p>32 ta tishning har biri ko‘riladi va xaritaga yoziladi.</p>
+          </li>
+          <li style="--from: 15; --to: 20">
+            <span>15–20</span>
+            <h3>Rentgen</h3>
+            <p>Surat ekranda darrov chiqadi, uni birga ko‘ramiz.</p>
+          </li>
+          <li style="--from: 20; --to: 40">
+            <span>20–40</span>
+            <h3>Reja va narx</h3>
+            <p>
+              Nima shoshilinch, nima kutadi, har biri qancha turadi. Qog‘ozga chiqarib beramiz, uyda
+              o‘ylab ko‘rasiz.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="booking" class="booking" aria-labelledby="booking-title">
+        <div class="booking-text">
+          <h2 id="booking-title">Qabulga yozilish</h2>
+          <p>Kun va soatni tanlang. Tasdiqlash uchun bir marta qo‘ng‘iroq qilamiz.</p>
+          <dl>
+            <div>
+              <dt>Dushanba – shanba</dt>
+              <dd>09:00 – 19:00</dd>
+            </div>
+            <div>
+              <dt>Yakshanba</dt>
+              <dd>Dam olamiz</dd>
+            </div>
+          </dl>
+        </div>
+        <form id="form" novalidate></form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        O‘ttiz ikki — o‘ylab topilgan klinika. Bu sahifa konsept: yozilgan ma’lumot hech qayerga
+        yuborilmaydi.
+      </p>
+      <a href="/work/ottiz-ikki">Loyiha haqida</a>
+    </footer>
+  </body>
+</html>

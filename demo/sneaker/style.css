@@ -1,0 +1,572 @@
+/* The colourway owns the page: --stage and --ink are set from script. */
+:root {
+  --stage: #d3203f;
+  --ink: #fff;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  --apart: 0;
+
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--stage);
+  transition:
+    background-color 0.5s,
+    color 0.3s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+fieldset,
+ul {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+h1,
+h2,
+.brand,
+.wordmark {
+  font-family: 'Unbounded Variable', sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.4vw, 4.25rem);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem var(--edge);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand path {
+  fill: currentColor;
+}
+
+.to-order {
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- The shoe stays put while the page moves over it ---------- */
+
+.show {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  font-size: 24vw;
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+  opacity: calc(0.16 * (1 - var(--apart)));
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.stage canvas:focus-visible {
+  outline-offset: -6px;
+}
+
+.no-webgl canvas {
+  display: none;
+}
+
+.no-webgl {
+  background: url('./poster.webp') center / contain no-repeat;
+}
+
+.choose,
+.layers {
+  position: relative;
+  pointer-events: none;
+}
+
+.choose {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  height: 100svh;
+  margin-top: -100svh;
+  padding: 0 var(--edge) clamp(1.5rem, 5svh, 3.5rem);
+}
+
+.pitch p {
+  max-width: 22rem;
+  margin-top: 1rem;
+}
+
+.pitch .price {
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.paint {
+  display: grid;
+  gap: 1.25rem;
+  width: min(23rem, 100%);
+  pointer-events: auto;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.way,
+.part,
+.swatch,
+.size {
+  position: relative;
+  cursor: pointer;
+}
+
+.paint input,
+.size input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.ways legend {
+  grid-column: 1 / -1;
+}
+
+.way span {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+}
+
+.way i {
+  width: 3rem;
+  height: 1.9rem;
+  border-radius: 0.3rem;
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.way:hover span,
+.part:hover span {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.way input:checked + span,
+.part input:checked + span {
+  background: var(--ink);
+  color: var(--stage);
+}
+
+.way input:checked + span i {
+  box-shadow: 0 0 0 1.5px var(--stage);
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.part span {
+  display: block;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+}
+
+.swatches > div {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.swatch span {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.swatch input:checked + span {
+  box-shadow:
+    0 0 0 3px var(--stage),
+    0 0 0 6px var(--ink);
+}
+
+/* ---------- Layers ---------- */
+
+.layers {
+  height: 190svh;
+}
+
+.layers-text {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(5.5rem, 13svh, 8rem) var(--edge) 0;
+}
+
+.layers-text p {
+  max-width: 20rem;
+  margin-top: 1rem;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.labels svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.labels path {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.labels p {
+  position: absolute;
+  top: 0;
+  width: min(15rem, 30vw);
+}
+
+.labels strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.labels .left {
+  left: max(var(--edge), 13vw);
+  text-align: right;
+}
+
+.labels .right {
+  right: max(var(--edge), 13vw);
+}
+
+/* ---------- Order ---------- */
+
+.order {
+  position: relative;
+  padding: clamp(4rem, 9vw, 8rem) var(--edge);
+  background: var(--ink);
+  color: var(--stage);
+  transition:
+    background-color 0.5s,
+    color 0.3s;
+}
+
+.order :focus-visible,
+.order input:focus-visible + span {
+  outline-color: var(--stage);
+}
+
+#order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 3rem clamp(2rem, 7vw, 7rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.measure label {
+  display: block;
+  font-weight: 600;
+}
+
+.measure input {
+  width: 7.5rem;
+  margin: 0.4rem 0 0.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font:
+    600 3rem/1.2 'Onest Variable',
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.measure input::placeholder {
+  color: inherit;
+  opacity: 0.35;
+}
+
+.measure p {
+  max-width: 24rem;
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.size span {
+  display: grid;
+  place-items: center;
+  min-height: 3.75rem;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.size:hover span {
+  background: color-mix(in srgb, var(--stage) 12%, transparent);
+}
+
+.size input:checked + span {
+  background: var(--stage);
+  color: var(--ink);
+}
+
+.error:not(:empty) {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.checkout {
+  grid-column: 2;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+#choice {
+  font-size: 1.25rem;
+}
+
+.checkout button {
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--stage);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.checkout button:hover {
+  background: color-mix(in srgb, var(--stage) 85%, #000);
+}
+
+#added:empty {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+  padding: 1.75rem var(--edge);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 56rem) {
+  .wordmark {
+    top: 27%;
+  }
+
+  .stage canvas,
+  .labels {
+    top: 3.5rem;
+    bottom: auto;
+    height: calc(58svh - 3.5rem);
+  }
+
+  .choose {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .pitch p:not(.price) {
+    display: none;
+  }
+
+  .pitch {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .pitch h1 {
+    font-size: 1.6rem;
+  }
+
+  .pitch .price {
+    margin: 0;
+    font-size: 1.0625rem;
+    white-space: nowrap;
+  }
+
+  .paint {
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .part span {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .layers-text {
+    height: 100svh;
+    justify-content: flex-end;
+    padding-block: 0 2.5rem;
+  }
+
+  .labels p {
+    width: auto;
+  }
+
+  .labels span {
+    display: none;
+  }
+
+  .labels strong {
+    font-size: 0.9375rem;
+  }
+
+  .labels .left {
+    left: var(--edge);
+    text-align: left;
+  }
+
+  .labels .right {
+    right: var(--edge);
+  }
+
+  #order-form {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  :root,
+  .order {
+    transition: none;
+  }
+}

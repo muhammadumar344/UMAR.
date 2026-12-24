@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qadam Bir — krossovkani o‘zingiz bo‘yang (konsept)</title>
+    <meta
+      name="description"
+      content="3D krossovka: aylantiring, har bir qismini bo‘yang, ichida nima borligini ko‘ring. Konsept sayt."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#d3203f" />
+    <link rel="icon" href="./icon.svg" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#start">
+        <svg viewBox="0 0 30 24" width="30" height="24" aria-hidden="true">
+          <path d="M0 24v-8h10V8h10V0h10v24Z" />
+        </svg>
+        Qadam
+      </a>
+      <a class="to-order" href="#order">O‘lcham tanlash</a>
+    </header>
+
+    <main>
+      <div class="show" id="start">
+        <div class="stage" id="stage">
+          <p class="wordmark" aria-hidden="true">Qadam</p>
+          <canvas
+            id="shoe"
+            tabindex="0"
+            role="img"
+            aria-label="Krossovkaning 3D ko‘rinishi. Aylantirish uchun suring yoki chap va o‘ng strelkalarni bosing."
+          ></canvas>
+          <div class="labels" id="labels" aria-hidden="true"></div>
+        </div>
+
+        <section class="choose" aria-labelledby="title">
+          <div class="pitch">
+            <h1 id="title">Qadam Bir</h1>
+            <p>Suring, aylantiring, har bir qismini o‘zingiz bo‘yang.</p>
+            <p class="price">890 000 so‘m</p>
+          </div>
+
+          <form class="paint" id="paint"></form>
+        </section>
+
+        <section class="layers" aria-labelledby="layers-title">
+          <div class="layers-text">
+            <h2 id="layers-title">Olti qatlam</h2>
+            <p>Yelim emas, tikuv. Eskirgan qatlamni almashtirsa bo‘ladi.</p>
+          </div>
+          <ul class="visually-hidden" id="layer-list"></ul>
+        </section>
+      </div>
+
+      <section class="order" id="order" aria-labelledby="order-title">
+        <h2 id="order-title">O‘lchamingiz</h2>
+        <form id="order-form" novalidate></form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Qadam — o‘ylab topilgan brend. Bu sahifa konsept, bu yerda hech narsa sotilmaydi.</p>
+      <a href="/work/qadam">Loyiha haqida</a>
+    </footer>
+  </body>
+</html>

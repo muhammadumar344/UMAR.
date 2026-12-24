@@ -1,0 +1,779 @@
+/*
+ * Pink gum, white enamel, dark wine, and the blue of articulating paper, the
+ * strip a dentist has you bite on. Blue always means "marked by you".
+ */
+:root {
+  --gum: #f7c4bf;
+  --gum-deep: #ea938f;
+  --gum-pale: #fdf0ee;
+  --enamel: #fffefc;
+  --wine: #4a1026;
+  --wine-soft: #7a4155;
+  --mark: #2136d9;
+  --mark-deep: #1727a6;
+
+  --edge: clamp(1.25rem, 4.5vw, 4.5rem);
+  --gap-section: clamp(4.5rem, 10vw, 9rem);
+
+  font-family: 'Rubik Variable', system-ui, sans-serif;
+  color: var(--wine);
+  background: var(--enamel);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+h1,
+h2 {
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5.25rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: absolute;
+  left: var(--edge);
+  top: -4rem;
+  z-index: 5;
+  padding: 0.6rem 1rem;
+  background: var(--enamel);
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 1.1rem 1.1rem 1.5rem 1.5rem;
+  background: var(--mark);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: var(--mark-deep);
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1.25rem var(--edge);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand path {
+  fill: var(--wine);
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.top nav a {
+  text-decoration: none;
+}
+
+.top nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 78svh));
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 2rem;
+  min-height: 100svh;
+  padding: clamp(6.5rem, 14svh, 9rem) var(--edge) 3rem;
+  background: var(--gum);
+}
+
+.intro p {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.mouth {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  container-type: inline-size;
+}
+
+.mouth svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cavity {
+  fill: var(--wine);
+}
+
+.tongue {
+  fill: #a83b52;
+}
+
+.gum {
+  fill: none;
+  stroke: var(--gum-deep);
+  stroke-width: 82;
+  stroke-linecap: round;
+}
+
+.tooth {
+  cursor: pointer;
+  outline: none;
+}
+
+.enamel {
+  fill: #ecdeda;
+  transition: fill 0.15s;
+}
+
+.shine {
+  fill: var(--enamel);
+  transition: fill 0.15s;
+}
+
+.groove {
+  fill: none;
+  stroke: #d9c3c0;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.tooth:hover .shine {
+  fill: #d5daff;
+}
+
+.tooth:focus-visible .enamel {
+  stroke: var(--mark);
+  stroke-width: 5;
+}
+
+.tooth[aria-checked='true'] .enamel {
+  fill: var(--mark-deep);
+}
+
+.tooth[aria-checked='true'] .shine {
+  fill: var(--mark);
+}
+
+.tooth[aria-checked='true'] .groove {
+  stroke: #8f9bff;
+}
+
+/* Sits in the open mouth, above the tongue. */
+.reading {
+  position: absolute;
+  inset: 24% 25% auto;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(0.8125rem, 3.3cqw, 1.25rem);
+  line-height: 1.3;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.reading strong {
+  display: block;
+  font-size: 3.6em;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+/* ---------- Advice ---------- */
+
+.advice {
+  max-width: 38rem;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip,
+.day,
+.slot {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input,
+.day input,
+.slot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.chip span {
+  display: block;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--gum-pale);
+}
+
+.chip:hover span {
+  background: var(--enamel);
+}
+
+.chip input:checked + span,
+.day input:checked + span,
+.slot input:checked + span {
+  background: var(--mark);
+  color: #fff;
+}
+
+.chip input:focus-visible + span,
+.day input:focus-visible + span,
+.slot input:focus-visible + span {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+.result {
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border-radius: 1.5rem 1.5rem 2.5rem 2.5rem;
+  background: var(--enamel);
+}
+
+.result h2 {
+  font-size: 1.75rem;
+}
+
+.result p {
+  margin-top: 0.6rem;
+}
+
+.result .price {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.result .button {
+  margin-top: 1.25rem;
+}
+
+.small {
+  font-size: 0.9375rem;
+  color: var(--wine-soft);
+}
+
+/* ---------- Prices ---------- */
+
+.prices {
+  padding: var(--gap-section) var(--edge);
+}
+
+.lead {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+#price-list {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+tbody th,
+tbody td {
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--gum);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+tbody td {
+  color: var(--wine-soft);
+  white-space: nowrap;
+}
+
+tbody td:last-child {
+  color: var(--wine);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 60rem) {
+  /* The caption sits beside its rows, so the eye runs down one price column. */
+  table {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+  }
+
+  tbody {
+    display: block;
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 9rem 12rem;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 1px solid var(--gum);
+  }
+
+  caption {
+    padding-top: 0.75rem;
+  }
+}
+
+/* ---------- First visit: a strip drawn to scale ---------- */
+
+.visit {
+  padding: var(--gap-section) var(--edge);
+  background: var(--wine);
+  color: #fff;
+}
+
+.minutes {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  list-style: none;
+}
+
+.minutes li {
+  grid-column: calc(var(--from) + 1) / calc(var(--to) + 1);
+}
+
+.minutes li::before {
+  content: '';
+  display: block;
+  height: 4.5rem;
+  margin-right: 4px;
+  border-radius: 0.9rem 0.9rem 1.6rem 1.6rem;
+  background: var(--gum);
+}
+
+.minutes li:last-child::before {
+  background: var(--enamel);
+}
+
+.minutes span {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.minutes h3 {
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.minutes p {
+  margin-top: 0.4rem;
+  padding-right: 1.25rem;
+  color: var(--gum);
+}
+
+@media (max-width: 75rem) {
+  /* Five minutes is too narrow a column for words, so the strip stands up. */
+  .minutes {
+    display: block;
+  }
+
+  .minutes li {
+    position: relative;
+    min-height: calc((var(--to) - var(--from)) * 0.7rem);
+    padding: 0 0 1.75rem 5rem;
+  }
+
+  .minutes li::before {
+    position: absolute;
+    inset: 0 auto 4px 0;
+    width: 3.25rem;
+    height: auto;
+    margin: 0;
+  }
+
+  .minutes span {
+    margin-top: 0;
+  }
+
+  .minutes p {
+    max-width: 32rem;
+  }
+}
+
+/* ---------- Booking ---------- */
+
+.booking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding: var(--gap-section) var(--edge);
+  background: var(--gum);
+}
+
+.booking-text > p {
+  max-width: 26rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+dl {
+  max-width: 22rem;
+  margin-top: 2rem;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+form {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 2rem 2rem 3.5rem 3.5rem;
+  background: var(--enamel);
+}
+
+.reason {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.day span {
+  display: grid;
+  place-items: center;
+  padding: 0.6rem 0 0.75rem;
+  border-radius: 0.8rem 0.8rem 1.3rem 1.3rem;
+  background: var(--gum-pale);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.day small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.day:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.day input:disabled + span {
+  background: none;
+  color: #a98792;
+  text-decoration: line-through;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.slot span {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.8rem;
+  background: var(--gum-pale);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot:hover span,
+.day:not(:has(input:disabled)):hover span {
+  background: var(--gum);
+}
+
+.slot:hover input:checked + span,
+.day:hover input:checked + span {
+  background: var(--mark);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid #c98f95;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: var(--wine);
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: #9b7480;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #b3122e;
+}
+
+.error {
+  color: #a30f29;
+  font-size: 0.9375rem;
+}
+
+.error:not(:empty) {
+  margin-top: 0.4rem;
+}
+
+form .button {
+  justify-self: start;
+}
+
+.confirmed {
+  display: grid;
+  gap: 0.75rem;
+  outline: none;
+}
+
+.confirmed h3 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.confirmed .when {
+  color: var(--mark);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding: 2rem var(--edge);
+}
+
+.foot p {
+  max-width: 44rem;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 56rem) {
+  .top nav {
+    display: none;
+  }
+
+  .hero,
+  .booking {
+    display: block;
+  }
+
+  .hero {
+    padding-top: 6.5rem;
+  }
+
+  .mouth {
+    max-width: 30rem;
+    margin: 2rem auto;
+  }
+
+  form {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .brand {
+    font-size: 1.2rem;
+  }
+
+  .top .button {
+    padding-inline: 1rem;
+  }
+
+  .days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--gum);
+  }
+
+  tbody th {
+    grid-column: 1 / -1;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

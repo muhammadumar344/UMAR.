@@ -26,6 +26,14 @@ export default defineConfig({
     reportCompressedSize: false,
     chunkSizeWarningLimit: 700,
     rollupOptions: {
+      // Each concept site in demo/ is its own page with its own styles. They
+      // share the build and nothing else with the portfolio.
+      input: {
+        main: resolvePath('./index.html'),
+        dental: resolvePath('./demo/dental/index.html'),
+        sneaker: resolvePath('./demo/sneaker/index.html'),
+        restaurant: resolvePath('./demo/restaurant/index.html'),
+      },
       output: {
         // Keep the heavy visual libraries out of the initial bundle so the
         // first paint never waits on WebGL or animation code (spec 38).

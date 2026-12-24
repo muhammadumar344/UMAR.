@@ -1,0 +1,703 @@
+/*
+ * The page is a glass of tea. --tea and --ink follow the hour (see schedule.ts);
+ * everything that is not tea is porcelain, cobalt and a thin gold line.
+ */
+:root {
+  --tea: #e2e29e;
+  --ink: #26200f;
+  --porcelain: #fcfcf7;
+  --cobalt: #1f3f97;
+  --cobalt-deep: #162e70;
+  --gold: #c9972e;
+  --bark: #26200f;
+  --edge: clamp(1.25rem, 4.5vw, 4.5rem);
+  --gap-section: clamp(4rem, 9vw, 8rem);
+
+  font-family: 'Commissioner Variable', system-ui, sans-serif;
+  color: var(--bark);
+  background: var(--porcelain);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: 'Piazzolla Variable', serif;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.9rem, 7.2vw, 7rem);
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.75rem);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  top: -4rem;
+  left: var(--edge);
+  z-index: 5;
+  padding: 0.6rem 1rem;
+  background: var(--porcelain);
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.price {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The day ---------- */
+
+.day {
+  padding: 0 var(--edge) var(--gap-section);
+  background: var(--tea);
+  color: var(--ink);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.day :focus-visible {
+  outline-color: var(--ink);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+
+.brand {
+  font-size: 1.625rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+nav a {
+  text-underline-offset: 0.3em;
+}
+
+.now {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  min-height: min(56svh, 38rem);
+}
+
+.clock {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.now h1 {
+  margin-top: 0.75rem;
+}
+
+.detail {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.pot {
+  display: block;
+  width: 100%;
+  max-height: 56svh;
+}
+
+.tea {
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+
+/* ---------- Slider ---------- */
+
+.slider {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+}
+
+.tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.4rem 0 0.75rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tabs strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.tabs button[aria-pressed='true'] strong {
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.tabs span {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+}
+
+/* The track shows the whole day's tea, from first pour to last. */
+input[type='range']::-webkit-slider-runnable-track {
+  height: 1rem;
+  border: 3px solid var(--porcelain);
+  border-radius: 1rem;
+  background: linear-gradient(
+    90deg,
+    #e2e29e,
+    #decb62 25%,
+    #e0a83e 50%,
+    #d68c2e 65%,
+    #8e3618 69%,
+    #581812 88%,
+    #2c0e10
+  );
+}
+
+input[type='range']::-moz-range-track {
+  height: 1rem;
+  border: 3px solid var(--porcelain);
+  border-radius: 1rem;
+  background: linear-gradient(
+    90deg,
+    #e2e29e,
+    #decb62 25%,
+    #e0a83e 50%,
+    #d68c2e 65%,
+    #8e3618 69%,
+    #581812 88%,
+    #2c0e10
+  );
+}
+
+/* A cup seen from above. */
+input[type='range']::-webkit-slider-thumb {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.05rem;
+  appearance: none;
+  border: 5px solid var(--porcelain);
+  border-radius: 50%;
+  background: var(--tea);
+  box-shadow:
+    0 0 0 3px var(--cobalt),
+    inset 0 0 0 2px var(--gold);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 5px solid var(--porcelain);
+  border-radius: 50%;
+  background: var(--tea);
+  box-shadow:
+    0 0 0 3px var(--cobalt),
+    inset 0 0 0 2px var(--gold);
+}
+
+.back {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+/* ---------- Dishes ---------- */
+
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.dishes svg {
+  display: block;
+  width: 100%;
+}
+
+.dishes h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+}
+
+.dishes p {
+  margin-top: 0.4rem;
+}
+
+/* ---------- Teas ---------- */
+
+.teas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding: var(--gap-section) var(--edge);
+}
+
+.teas li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1.5rem;
+  padding: 1.1rem 0;
+}
+
+.teas li + li {
+  border-top: 2px solid var(--gold);
+}
+
+.teas h3 {
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+
+.teas li p:not(.price) {
+  grid-row: 2;
+}
+
+.teas .price {
+  align-self: baseline;
+}
+
+/* ---------- Booking ---------- */
+
+.booking {
+  padding: var(--gap-section) var(--edge);
+  background: var(--cobalt);
+  color: var(--porcelain);
+}
+
+.booking :focus-visible {
+  outline-color: var(--gold);
+}
+
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 1.75rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.when {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.when label,
+.who label,
+.guests span {
+  display: block;
+  font-weight: 600;
+}
+
+select,
+.who input {
+  display: block;
+  min-height: 3rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  background: var(--porcelain);
+  color: var(--bark);
+  font-weight: 400;
+}
+
+.who input {
+  width: 100%;
+}
+
+.who input::placeholder {
+  color: #6f6a5a;
+}
+
+[aria-invalid='true']:is(input) {
+  border-color: #ffb09a;
+}
+
+.guests div {
+  display: flex;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.guests button {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--porcelain);
+  color: var(--cobalt);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.guests button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.guests output {
+  min-width: 3.5rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan {
+  grid-row: 2 / 4;
+  width: 100%;
+  height: auto;
+}
+
+.yard {
+  fill: #cfd9a4;
+}
+
+.hall {
+  fill: #f0e6cc;
+}
+
+.glass {
+  stroke: #7fb6d9;
+  stroke-width: 7;
+}
+
+.door {
+  stroke: var(--porcelain);
+  stroke-width: 14;
+}
+
+.crown {
+  fill: #7f9b4a;
+}
+
+.trunk {
+  fill: #5d4323;
+}
+
+.plan text {
+  fill: var(--bark);
+  font-size: 19px;
+}
+
+.table {
+  cursor: pointer;
+}
+
+.table .seat {
+  fill: #a8703a;
+}
+
+.table .top {
+  fill: var(--porcelain);
+}
+
+.table .id {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.table:not(.free) {
+  cursor: not-allowed;
+}
+
+.table:not(.free) .seat {
+  fill: #b9b39c;
+}
+
+.table:not(.free) .top {
+  fill: #d8d3bf;
+}
+
+.plan .table:not(.free) .id {
+  fill: #77705a;
+}
+
+.table.free:not(.picked):hover .top {
+  fill: #ffe7a8;
+}
+
+.table.picked .top {
+  fill: var(--cobalt);
+}
+
+.plan .table.picked .id {
+  fill: #fff;
+}
+
+.tables legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.tables label {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.4rem 0.4rem 0;
+}
+
+.tables input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tables span {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.4rem;
+  background: var(--cobalt-deep);
+}
+
+.tables label:hover span {
+  background: #0f2358;
+}
+
+.tables input:checked + span {
+  background: var(--porcelain);
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.tables input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.who {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.who button,
+.plain {
+  justify-self: start;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #f0bd4d;
+  color: var(--bark);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.who button:hover,
+.plain:hover {
+  background: #ffd272;
+}
+
+.error {
+  display: block;
+  margin-top: 0.4rem;
+  color: #ffd0c2;
+  font-weight: 500;
+}
+
+.done {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 46rem;
+  margin-top: 2.5rem;
+  outline: none;
+}
+
+.done h3 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  overflow-wrap: anywhere;
+}
+
+.done-when {
+  font-size: 1.375rem;
+}
+
+.plain {
+  margin-top: 0.75rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+  padding: 1.75rem var(--edge);
+}
+
+footer p {
+  max-width: 44rem;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 56rem) {
+  .now {
+    grid-template-columns: 1fr;
+  }
+
+  .pot {
+    max-width: 26rem;
+    max-height: 38svh;
+    margin-inline: auto;
+  }
+
+  .teas,
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 36rem) {
+  .brand {
+    font-size: 1.375rem;
+  }
+
+  nav a:first-child {
+    display: none;
+  }
+
+  .tabs strong {
+    font-size: 1rem;
+  }
+
+  .tabs span {
+    font-size: 0.875rem;
+  }
+
+  .dishes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .dishes li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    column-gap: 1.1rem;
+    align-content: center;
+  }
+
+  .dishes svg {
+    grid-row: 1 / 5;
+    align-self: center;
+  }
+
+  .dishes h2 {
+    margin: 0;
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
