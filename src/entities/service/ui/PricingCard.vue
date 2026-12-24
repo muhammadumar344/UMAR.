@@ -34,7 +34,7 @@ const price = computed(() =>
         : 'border-line bg-surface hover:border-line-strong'
     "
   >
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <h3 class="font-mono text-xs tracking-[0.2em] text-faint uppercase">{{ name }}</h3>
       <BaseBadge v-if="tier.highlighted" tone="accent" size="sm">
         {{ t('pricing.mostChosen') }}
