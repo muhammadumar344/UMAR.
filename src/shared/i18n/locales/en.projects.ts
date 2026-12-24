@@ -1,5 +1,59 @@
 /** English project content, keyed by project id. The other locales are typed against it. */
 export const enProjects = {
+  karvon: {
+    summary:
+      'A site for a five-day trip from Samarkand to Khiva, where cities are built from grains of sand and the wind carries them to the next stop.',
+    statement:
+      'Every city is made of 170 thousand grains of sand. Scroll, and the wind rises and takes it away.',
+    overview:
+      'Karvon (“caravan” in Uzbek) is an invented five-day trip. The Registan, the yurts by Lake Aydarkul, the Kalan minaret and Kalta Minor stand in a 3D scene made of sand. Scroll and a building falls apart into grains, the caravan sets off, the sky goes from dawn to night, and the next city rises.',
+    problem:
+      'Most travel sites look alike: a beautiful photo, a price and a “Learn more” button. The road itself, the distances and the night in the desert stay out of sight.',
+    solution:
+      'The page itself became the road: the further you scroll, the more kilometres the camel at the bottom walks. You choose the date by the Moon, not by a calendar. The second night is spent in a yurt, so every date shows the Moon you would sleep under.',
+    role: 'Design, 3D models, animation and development.',
+    process: [
+      'I modelled the monuments in code, worked out their light and shadow in advance, and turned each one into 170 thousand points. Phones load a lighter version with 72 thousand.',
+      'The graphics card draws the sand, the camels, the stars and the Moon. On a slow computer the scene notices and makes itself lighter.',
+      'The phase, rise and set of the Moon are calculated for Lake Aydarkul. I checked the maths against the solar and lunar eclipses of 2027.',
+    ],
+    challenges: [
+      'A wall made of points had to look solid while it stands and scatter like sand when it flies.',
+      'The sky has a different colour at every stop, so the text, the menu and the buttons switch to a colour that stays readable.',
+      'The building and the text must not cover each other, on a low laptop screen or on a small phone.',
+    ],
+    features: [
+      'Cities that fall apart and rise again as you scroll',
+      'A route line that shows where the caravan is and how many kilometres are behind',
+      'Departure dates chosen by the phase of the Moon',
+      'A packing list that changes with the date',
+      'A booking form that is a single sentence',
+      'A flat version for browsers without 3D',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'Travel',
+      },
+      {
+        label: 'Scope',
+        value: 'Design, 3D and code',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture:
+      'Vue, TypeScript, Three.js and GLSL. The cities are stored in compressed files, about 1 MB each on a computer and half that on a phone, and load one after another.',
+    captions: [
+      'Bukhara: the name of the city stands in the sky, with the Kalan minaret in front of it.',
+      'The wind is up: the Registan turns to sand and flies away.',
+      'You choose a date by the Moon, and the Moon of that night hangs above.',
+      'The booking form is a single sentence, and camels show the places that are left.',
+      'On a phone: the start of the road, the night in a yurt, and Khiva.',
+    ],
+  },
   chiroq: {
     summary:
       'A site for a new building where you choose a flat by its dark window, not from a list.',

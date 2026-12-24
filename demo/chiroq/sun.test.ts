@@ -82,7 +82,7 @@ void test('each side has one unbroken stretch of sun inside the daylight hours',
     for (const side of ['F', 'S'] as const) {
       const spans = sunlitSpans(side, day)
       assert.equal(spans.length, 1)
-      assert.ok(spans[0].from >= light.from && spans[0].to <= light.to)
+      assert.ok(spans.every(({ from, to }) => from >= light.from && to <= light.to))
     }
   }
 })

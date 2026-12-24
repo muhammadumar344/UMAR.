@@ -2,6 +2,60 @@ import type { MessageSchema } from '../types'
 
 /** Uzbek project content, keyed by project id. */
 export const uzProjects: MessageSchema['projects'] = {
+  karvon: {
+    summary:
+      'Samarqanddan Xivagacha besh kunlik sayohat sayti: shaharlar qum donalaridan quriladi va shamol ularni keyingi bekatga olib ketadi.',
+    statement:
+      'Har bir shahar 170 ming qum donasidan yig‘ilgan. Sahifani sursangiz, shamol turadi va shahar uchib ketadi.',
+    overview:
+      'Karvon o‘ylab topilgan besh kunlik sayohat. Registon, Aydarko‘ldagi o‘tovlar, Minorai Kalon va Kalta Minor qum donalaridan yig‘ilgan 3D sahnada turadi. Sahifani sursangiz, bino qumga aylanadi, karvon yo‘lga chiqadi, osmon tongdan tungacha o‘zgaradi va keyingi shahar quriladi.',
+    problem:
+      'Sayohat saytlarining ko‘pi bir xil: chiroyli surat, narx va “Batafsil” tugmasi. Yo‘lning o‘zi, masofa va cho‘l kechasi ko‘rinmay qoladi.',
+    solution:
+      'Sahifaning o‘zi yo‘lga aylandi: qancha sursangiz, pastdagi tuya shuncha kilometr yuradi. Sana esa taqvimdan emas, oydan tanlanadi. Ikkinchi tun o‘tovda o‘tadi, shuning uchun har sananing yonida o‘sha kechadagi oy turibdi.',
+    role: 'Dizayn, 3D modellar, animatsiya va dasturlash.',
+    process: [
+      'Obidalarni kod bilan modelladim, yorug‘lik va soyasini oldindan hisoblab, har birini 170 ming nuqtaga aylantirdim. Telefonga 72 ming nuqtali yengil nusxasi yuklanadi.',
+      'Qum, tuyalar, yulduzlar va oyni videokarta chizadi. Kompyuter kuchsiz bo‘lsa, sahna buni sezib, o‘zini yengillashtiradi.',
+      'Oyning fazasi, chiqishi va botishi Aydarko‘l uchun hisoblanadi. Hisobni 2027-yilgi quyosh va oy tutilishlari bilan solishtirib tekshirdim.',
+    ],
+    challenges: [
+      'Nuqtalardan yig‘ilgan devor joyida haqiqiy devordek zich turishi, uchganda esa qumdek sochilishi kerak edi.',
+      'Har bekatda osmon boshqa rangda. Matn, menyu va tugmalar har safar o‘qiladigan rangga o‘tadi.',
+      'Past bo‘yli noutbukda ham, kichik telefonda ham bino bilan matn bir-birini to‘smasligi kerak edi.',
+    ],
+    features: [
+      'Sahifa surilganda qumga aylanib, qayta quriladigan shaharlar',
+      'Karvon qayerdaligini va kilometrni ko‘rsatadigan yo‘l chizig‘i',
+      'Jo‘nash sanasini oy fazasiga qarab tanlash',
+      'Sana almashsa o‘zgaradigan narsalar ro‘yxati',
+      'Bitta gapdan iborat yozilish formasi',
+      '3D ishlamaydigan brauzer uchun yassi ko‘rinish',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Sayohat',
+      },
+      {
+        label: 'Hajm',
+        value: 'Dizayn, 3D va dasturlash',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture:
+      'Vue, TypeScript, Three.js va GLSL. Shaharlar siqilgan fayllarda turadi, har biri kompyuterda 1 MB, telefonda yarim MB atrofida, navbat bilan yuklanadi.',
+    captions: [
+      'Buxoro: shaharning nomi osmonda turadi, Minorai Kalon uning oldida.',
+      'Shamol turdi: Registon qumga aylanib uchib ketyapti.',
+      'Sana oyga qarab tanlanadi, tepada o‘sha kechadagi oyning o‘zi turibdi.',
+      'Yozilish formasi bitta gapdan iborat, bo‘sh joylar esa tuyalar bilan ko‘rsatilgan.',
+      'Telefonda: yo‘lning boshi, o‘tovdagi tun va Xiva.',
+    ],
+  },
   chiroq: {
     summary: 'Kvartira ro‘yxatdan emas, uyning qorong‘i derazasidan tanlanadigan yangi uy sayti.',
     statement:

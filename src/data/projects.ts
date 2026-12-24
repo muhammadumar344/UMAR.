@@ -19,6 +19,25 @@ const gallery = (slug: string, count: number): ProjectImage[] =>
  */
 export const projects: Project[] = [
   {
+    id: 'karvon',
+    slug: 'karvon',
+    name: 'Karvon',
+    category: '3D / Interactive',
+    year: '2026',
+    status: 'completed',
+    technologies: ['Vue', 'TypeScript', 'Three.js', 'GLSL', 'Vite'],
+    featured: true,
+    hasCaseStudy: true,
+    cover: {
+      src: '/projects/karvon/cover.webp',
+      alt: 'Karvon',
+    },
+    gallery: gallery('karvon', 5),
+    liveUrl: '/demo/karvon/',
+    concept: true,
+    source: 'static',
+  },
+  {
     id: 'chiroq',
     slug: 'chiroq',
     name: 'Chiroq',
