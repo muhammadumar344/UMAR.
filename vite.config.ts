@@ -35,6 +35,7 @@ export default defineConfig({
         restaurant: resolvePath('./demo/restaurant/index.html'),
         chiroq: resolvePath('./demo/chiroq/index.html'),
         karvon: resolvePath('./demo/karvon/index.html'),
+        peshtaxta: resolvePath('./demo/peshtaxta/index.html'),
       },
       output: {
         // Keep the heavy visual libraries out of the initial bundle so the

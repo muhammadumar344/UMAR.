@@ -54,6 +54,60 @@ export const enProjects = {
       'On a phone: the start of the road, the night in a yurt, and Khiva.',
     ],
   },
+  peshtaxta: {
+    summary:
+      'A dashboard for a shop owner where every product stands on the shelf at the time it will be sold, so you see at a glance what runs out and when.',
+    statement:
+      'The shelf itself is the timeline. The red line is now, and to the right of it stands what will sell today and tomorrow.',
+    overview:
+      'Peshtaxta (“shop counter” in Uzbek) is a dashboard for an invented corner shop. It has no tables and none of the usual charts: twelve products stand on shelves in the order they will be sold. A sold piece becomes a white silhouette, and where something will run out a red outline stays in its place. The night is a pink column where you choose what to buy at the market in the morning.',
+    problem:
+      'Shop software usually shows what has been sold. The owner cares about other things: what time the bread will run out, and how much money to take to the market tomorrow.',
+    solution:
+      'From eight weeks of sales the page predicts when each product will go and sets the shelf accordingly. At the bottom there is one slider: choose how much money you take to the market, and the list is put together so that this money earns the most.',
+    role: 'Idea, design, 3D pictures, calculations and development.',
+    process: [
+      'I modelled the twelve products in code, rendered them with realistic light and designed the packaging too.',
+      'I compared the forecast with the simplest method, repeating yesterday: over 28 days of the sample shop it was 30% less wrong.',
+      'The shelf is drawn on canvas. When the day plays, hundreds of products move at once and the motion stays smooth.',
+    ],
+    challenges: [
+      'A forecast is never exact, so the page also shows a low and a high number, and works out profit with probabilities.',
+      'On a phone the shelf had to stay a shelf while the buttons stay easy to tap.',
+      'A shelf you pull with a mouse also had to work from the keyboard and with a screen reader.',
+    ],
+    features: [
+      'A shelf arranged by time of sale',
+      'Playing the day from start to finish',
+      'The most profitable shopping list for the money you choose',
+      'An explanation of “why this many” for every product',
+      'A market list you tick off on your phone',
+      'A chart that shows how wrong the forecast has been',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'Retail',
+      },
+      {
+        label: 'Scope',
+        value: 'Design, 3D and code',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture:
+      'Vue, TypeScript and Canvas. The forecast and the order are kept apart from the interface and covered by 24 tests. All shelf pictures sit in one file of about 240 KB.',
+    captions: [
+      'With less money the list gets shorter, and red outlines show what will be missing tomorrow.',
+      'The rice card: the last eight Fridays explain why 10 kg is the right amount.',
+      'The market list: whatever you have bought turns into a white silhouette.',
+      'How wrong the forecast is, in soʻm, next to simply repeating yesterday.',
+      'On a phone: the shelf, the bread card and the market list.',
+    ],
+  },
   chiroq: {
     summary:
       'A site for a new building where you choose a flat by its dark window, not from a list.',

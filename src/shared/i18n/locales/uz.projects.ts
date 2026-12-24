@@ -56,6 +56,60 @@ export const uzProjects: MessageSchema['projects'] = {
       'Telefonda: yo‘lning boshi, o‘tovdagi tun va Xiva.',
     ],
   },
+  peshtaxta: {
+    summary:
+      'Do‘kon egasi uchun panel: har bir mahsulot javonda o‘zi sotiladigan vaqtda turadi, shuning uchun nima qachon tugashi bir qarashda ko‘rinadi.',
+    statement:
+      'Javonning o‘zi vaqt chizig‘i. Qizil chiziq hozirgi payt, undan o‘ngda bugun va ertaga sotiladigan mahsulotlar turibdi.',
+    overview:
+      'Peshtaxta o‘ylab topilgan mahalla do‘koni uchun qilingan panel. Unda jadval ham, odatdagi grafiklar ham yo‘q: o‘n ikkita mahsulot javonga sotilish vaqtiga qarab terilgan. Sotilgani oq soyaga aylanadi, yetmay qoladiganining o‘rnida qizil chiziq qoladi. Kecha o‘rnida pushti ustun turadi: ertalab bozordan nima olish shu yerda tanlanadi.',
+    problem:
+      'Do‘kon dasturlari odatda nima sotilganini ko‘rsatadi. Do‘konchiga esa boshqa savollar muhim: non soat nechada tugaydi va ertaga bozorga qancha pul olib borish kerak.',
+    solution:
+      'Dastur sakkiz haftalik savdoga qarab har bir mahsulot qachon ketishini taxmin qiladi va javonni shunga qarab teradi. Pastda bitta surgich bor: bozorga olib boradigan pulingizni tanlaysiz, ro‘yxat shu pul eng ko‘p foyda keltiradigan qilib tuziladi.',
+    role: 'G‘oya, dizayn, 3D rasmlar, hisob va dasturlash.',
+    process: [
+      'O‘n ikkita mahsulotni kod bilan modelladim va haqiqiy yorug‘likdagidek qilib chizdirdim, qadoqlarini ham o‘zim o‘ylab topdim.',
+      'Bashoratni eng oddiy yo‘l, ya’ni kechagi savdoni takrorlash bilan solishtirdim: namuna do‘konning 28 kunida u 30% kam adashdi.',
+      'Javon canvas’da chiziladi. Kunni o‘ynatganda yuzlab mahsulot birdan siljiydi, harakat esa silliq qoladi.',
+    ],
+    challenges: [
+      'Bashorat hech qachon aniq bo‘lmaydi. Shuning uchun eng kam va eng ko‘p son ham ko‘rsatiladi, foyda esa ehtimollar bilan hisoblanadi.',
+      'Telefonda ham javon javonligicha qolishi, tugmalar esa barmoqqa qulay bo‘lishi kerak edi.',
+      'Sichqoncha bilan tortiladigan javon klaviatura va ekran o‘qigich bilan ham ishlashi kerak edi.',
+    ],
+    features: [
+      'Sotilish vaqtiga qarab terilgan javon',
+      'Kunni boshidan oxirigacha o‘ynatib ko‘rish',
+      'Tanlangan pulga eng foydali bozor ro‘yxati',
+      'Har bir mahsulotda “nega shuncha” degan izoh',
+      'Bozorda telefonda belgilab boriladigan ro‘yxat',
+      'Bashorat qanchalik adashganini ko‘rsatadigan grafik',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Savdo',
+      },
+      {
+        label: 'Hajm',
+        value: 'Dizayn, 3D va dasturlash',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture:
+      'Vue, TypeScript va Canvas. Bashorat va buyurtma hisobi interfeysdan alohida turadi va 24 ta test bilan tekshiriladi. Javondagi hamma rasm bitta faylda, hajmi 240 KB atrofida.',
+    captions: [
+      'Pul kam bo‘lsa, ro‘yxat qisqaradi va ertaga nima yetmasligi qizil chiziq bilan ko‘rinadi.',
+      'Guruch oynasi: nega 10 kg olish kerakligi so‘nggi sakkiz juma bilan ko‘rsatilgan.',
+      'Bozor ro‘yxati: olingan mahsulot oq soyaga aylanadi.',
+      'Bashorat qancha adashgani so‘mda ko‘rsatilgan, kechagi savdoni takrorlash bilan yonma-yon.',
+      'Telefonda: javon, non oynasi va bozor ro‘yxati.',
+    ],
+  },
   chiroq: {
     summary: 'Kvartira ro‘yxatdan emas, uyning qorong‘i derazasidan tanlanadigan yangi uy sayti.',
     statement:
