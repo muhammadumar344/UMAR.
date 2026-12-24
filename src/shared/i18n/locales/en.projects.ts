@@ -1,5 +1,58 @@
 /** English project content, keyed by project id. The other locales are typed against it. */
 export const enProjects = {
+  chiroq: {
+    summary:
+      'A site for a new building where you choose a flat by its dark window, not from a list.',
+    statement:
+      'In the evening one look at a building tells you which flats are free: their windows are dark. The site starts from there.',
+    overview:
+      'Chiroq (“lamp” in Uzbek) is a site for an invented eleven-storey building. Lights are on in the flats that are sold, and the free ones are dark. Press a window and its lamp comes on, the camera flies up to it, and the light turns into the floor plan. Scroll and the morning comes: you see which room the sun reaches, and at what hour.',
+    problem:
+      'On most sites for new buildings a flat is a row in a table. It has a size and a price, but you cannot tell where it is in the building or whether it gets any sun.',
+    solution:
+      'The building itself became the menu. The shape of a window tells you the room: a wide one is the living room, two slits are a bedroom, a round one is the kitchen. Instalments speak the same language: every month one more window lights up.',
+    role: 'Design, 3D scene, calculations and development.',
+    process: [
+      'I modelled the building, the people and the furniture in 3D and ray-traced every picture. The site itself carries no heavy 3D, only finished images.',
+      'The building is drawn twice: with every lamp on and with every lamp off. The site cuts the window it needs out of the lit picture, so each of the 37 flats can light up on its own.',
+      'The position of the sun is calculated for Tashkent, for any hour of 21 June and 21 December.',
+    ],
+    challenges: [
+      'The picture must not blur when the camera flies up to a window, so a copy of the building that is twice as sharp loads in the background.',
+      'Choosing a window had to work the same with a mouse, a finger and a keyboard, and every flat needed a link of its own.',
+      'The building, the text and the numbers all had to fit on a phone.',
+    ],
+    features: [
+      'Choose a flat by pressing its window',
+      'Furnished 3D plan with the size of every room',
+      'Sun clock: when light reaches each side in summer and in winter',
+      'Instalment calculator by first payment and term',
+      'List you can narrow by rooms and sort',
+      'Form to book a viewing',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'Selling new homes',
+      },
+      {
+        label: 'Scope',
+        value: 'Design, 3D and code',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture:
+      'Vue, TypeScript and Canvas. The pictures are ray-traced in advance with Three.js, so the page stays light on an ordinary phone.',
+    captions: [
+      'The lamp is on: light from the window becomes the floor plan.',
+      'By day the sun clock runs: it shows when light falls on each wall.',
+      'Instalments: every month one more window lights up.',
+      'On a phone: the building at night, by day, and an open flat.',
+    ],
+  },
   tezyurar: {
     summary:
       'A delivery app where your address is a landmark and the colour of your gate. 13 screens and a complete Figma file.',

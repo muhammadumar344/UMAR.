@@ -33,6 +33,7 @@ export default defineConfig({
         dental: resolvePath('./demo/dental/index.html'),
         sneaker: resolvePath('./demo/sneaker/index.html'),
         restaurant: resolvePath('./demo/restaurant/index.html'),
+        chiroq: resolvePath('./demo/chiroq/index.html'),
       },
       output: {
         // Keep the heavy visual libraries out of the initial bundle so the

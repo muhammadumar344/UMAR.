@@ -2,6 +2,58 @@ import type { MessageSchema } from '../types'
 
 /** Uzbek project content, keyed by project id. */
 export const uzProjects: MessageSchema['projects'] = {
+  chiroq: {
+    summary: 'Kvartira ro‘yxatdan emas, uyning qorong‘i derazasidan tanlanadigan yangi uy sayti.',
+    statement:
+      'Kechqurun uyga qarasangiz, qaysi kvartira bo‘shligi darrov bilinadi: derazasi qorong‘i. Sayt shu oddiy narsadan boshlanadi.',
+    overview:
+      'Chiroq o‘ylab topilgan o‘n bir qavatli uyning sayti. Sotilgan kvartiralarda chiroq yonib turadi, bo‘shlarining derazasi qorong‘i. Derazani bossangiz chirog‘i yonadi, kamera yaqinlashadi va yorug‘lik kvartira rejasiga aylanadi. Sahifani sursangiz tong otadi: quyosh qaysi xonaga soat nechada kirishi ko‘rinadi.',
+    problem:
+      'Yangi uylar saytida kvartira jadvaldagi qator bo‘lib qoladi: maydoni va narxi bor, lekin u uyning qayerida va quyosh tushadimi, noma’lum.',
+    solution:
+      'Uyning o‘zi menyuga aylandi. Deraza shakli xonani bildiradi: keng deraza mehmonxona, ikki tirqish yotoqxona, yumalog‘i oshxona. Bo‘lib to‘lash ham shu tilda tushuntiriladi: har oy uyda bitta deraza yonadi.',
+    role: 'Dizayn, 3D sahna, hisob-kitob va dasturlash.',
+    process: [
+      'Uyni, odamlarni va mebelni 3D’da yasab, har bir suratni yorug‘lik nurlarini hisoblab chizdirdim. Saytning o‘zida og‘ir 3D yo‘q, faqat tayyor suratlar.',
+      'Uy ikki marta chizilgan: hamma chiroq yoniq va hammasi o‘chiq holda. Sayt kerakli derazani yoniq suratdan kesib oladi, shuning uchun 37 kvartiraning har biri alohida yonadi.',
+      'Quyoshning osmondagi o‘rni Toshkent uchun hisoblanadi: 21-iyun va 21-dekabrning istalgan soati.',
+    ],
+    challenges: [
+      'Kamera derazaga yaqinlashganda surat xiralashmasligi kerak edi. Buning uchun fonda uyning ikki barobar aniq nusxasi yuklanadi.',
+      'Derazani sichqoncha, barmoq va klaviatura bilan bir xil tanlash mumkin bo‘lishi, har bir kvartiraning o‘z havolasi bo‘lishi kerak edi.',
+      'Telefon ekraniga uy ham, matn ham, hisob-kitob ham sig‘ishi kerak edi.',
+    ],
+    features: [
+      'Derazani bosib kvartira tanlash',
+      'Mebelli 3D reja va har bir xonaning maydoni',
+      'Quyosh soati: yozda va qishda nur qaysi xonaga qachon tushadi',
+      'Boshlang‘ich to‘lov va muddat bo‘yicha bo‘lib to‘lash hisobi',
+      'Xona soni bo‘yicha saralanadigan ro‘yxat',
+      'Ko‘rishga yozilish formasi',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Yangi uylar savdosi',
+      },
+      {
+        label: 'Hajm',
+        value: 'Dizayn, 3D va dasturlash',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture:
+      'Vue, TypeScript va Canvas. Suratlar Three.js’da oldindan chizib qo‘yilgan, shuning uchun sahifa oddiy telefonda ham yengil ishlaydi.',
+    captions: [
+      'Chiroq yondi: derazadan tushgan yorug‘lik kvartira rejasiga aylanadi.',
+      'Kunduzi quyosh soati ishlaydi: nur qaysi devorga qachon tushishi ko‘rinadi.',
+      'Bo‘lib to‘lash: har oy uyda bitta deraza yonadi.',
+      'Telefonda: tungi uy, kunduz va ochilgan kvartira.',
+    ],
+  },
   tezyurar: {
     summary:
       'Manzil o‘rniga mo‘ljal va darvoza rangi bilan ishlaydigan yetkazib berish ilovasi. 13 ta ekran va to‘liq Figma fayli.',
