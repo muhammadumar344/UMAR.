@@ -40,7 +40,7 @@ const setCanonical = (href: string): void => {
 export const applyHead = ({ title, description, image, path }: HeadOptions): void => {
   document.title = title
 
-  const shareImage = image ?? site.ogImage
+  const shareImage = new URL(image ?? site.ogImage, site.url).href
   const canonical = `${site.url}${path ?? window.location.pathname}`
 
   setMeta('meta[name="description"]', 'name', 'description', description)

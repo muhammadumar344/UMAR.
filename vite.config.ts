@@ -1,13 +1,20 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 
 const resolvePath = (path: string): string => fileURLToPath(new URL(path, import.meta.url))
 
+/** Link previews need a full address. Netlify gives the build the site's own as URL. */
+const shareImage = (): Plugin => ({
+  name: 'share-image',
+  transformIndexHtml: (html) =>
+    html.replaceAll('content="/og-image', `content="${process.env.URL ?? ''}/og-image`),
+})
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), tailwindcss()],
+  plugins: [vue(), tailwindcss(), shareImage()],
   resolve: {
     alias: {
       '@': resolvePath('./src'),

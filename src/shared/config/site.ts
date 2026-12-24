@@ -6,12 +6,11 @@ export const site = {
   shortName: `${profile.shortName}.`,
   description:
     'Freelance developer building modern websites, web applications, AI-powered products and interactive digital experiences.',
-  // TODO(umar): set to the real domain — canonical + og:url are built from this.
-  url: 'https://example.com',
+  // The address the site is opened from: canonical + og:url are right on any domain.
+  url: window.location.origin,
   locale: 'en',
-  // TODO(umar): replace with a 1200x630 PNG before launch — some platforms
-  // (Slack, Twitter, Discord) will not render an SVG link preview.
-  ogImage: '/og-image.svg',
+  // 1200x630. The build writes its full address into index.html (see vite.config.ts).
+  ogImage: '/og-image.jpg',
   themeColor: '#050505',
 } as const
 

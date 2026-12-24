@@ -8,8 +8,8 @@ export const socials: SocialLink[] = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: '@umar',
-    url: 'https://github.com/',
+    handle: '@muhammadumar344',
+    url: 'https://github.com/muhammadumar344',
     icon: 'github',
   },
   {
@@ -24,7 +24,7 @@ export const socials: SocialLink[] = [
     label: 'Telegram',
     handle: '@umar',
     url: 'https://t.me/',
-    icon: 'send',
+    icon: 'telegram',
   },
   {
     id: 'instagram',
