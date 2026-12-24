@@ -164,54 +164,56 @@ export const uzProjects: MessageSchema['projects'] = {
   },
   tezyurar: {
     summary:
-      'Manzil o‘rniga mo‘ljal va darvoza rangi bilan ishlaydigan yetkazib berish ilovasi. 13 ta ekran va to‘liq Figma fayli.',
+      'Yetkazib berish ilovasi: uyingizni xaritada belgilamaysiz, so‘z bilan aytasiz. Kuryer mahalladan darvozangizni shu so‘zlar bo‘yicha topadi va uni o‘zingiz haydaysiz.',
     statement:
-      'Mahallada kuryerga hech kim uy raqamini aytmaydi. «Katta chinor yonida, ko‘k darvoza» deydi. Ilova shundan boshlanadi.',
+      'Mahallada kuryerga hech kim uy raqamini aytmaydi. “Katta chinor yonida, ko‘k darvoza” deydi. Ilova shundan boshlanadi.',
     overview:
-      'Tezyurar mahalla ichidagi yetkazib berish uchun o‘ylangan ilova dizayni. Ko‘cha nomini yozish shart emas: avval darvozangiz rangini, keyin eng yaqin mo‘ljalni tanlaysiz. Kuryer ham yo‘lni xuddi shu so‘zlar bilan oladi.',
+      'Tezyurar mahalla ichidagi yetkazib berish uchun o‘ylangan ilova. Avval Figma’da 13 ta ekran chizdim, keyin g‘oyani jonli namunaga aylantirdim. Unda ekran ikkiga bo‘lingan: bir tomonda siz buyurtma berasiz, ikkinchi tomonda kuryer Sardor sizni eshitadi. Aytgan so‘zlaringiz uning darvozasiga uchib o‘tadi. Buyurtma berilgach darvoza ochiladi va Sardorni kechki mahalla bo‘ylab o‘zingiz haydaysiz.',
     problem:
-      'Yetkazib berish ilovalari aniq manzil so‘raydi. Hovlili uylar ko‘chasida esa raqam ko‘pincha ko‘rinmaydi, xaritadagi nuqta ham qo‘shni uyga tushib qoladi. Oxiri kuryer baribir qo‘ng‘iroq qilib, «qayerdasiz?» deb so‘raydi.',
+      'Yetkazib berish ilovalari aniq manzil so‘raydi. Hovlili uylar ko‘chasida esa raqam ko‘pincha ko‘rinmaydi, xaritadagi nuqta ham qo‘shni uyga tushib qoladi. Oxiri kuryer baribir qo‘ng‘iroq qilib, “qayerdasiz?” deb so‘raydi.',
     solution:
-      'Manzil odamlar shundoq ham aytadigan ikki narsaga aylandi: mo‘ljal va darvoza rangi. Tanlangan rang butun ilovaning rangi bo‘ladi, kuryer ekranida esa qidirish kerak bo‘lgan darvozaning o‘zi turadi. Bitta qaror ham qulaylik berdi, ham ko‘rinish.',
-    role: 'Hammasi: g‘oya, ekranlar, yozuv va ranglar tizimi, 3D mahalla va taomlar.',
+      'Manzil odamlar shundoq ham aytadigan ikki narsaga aylandi: mo‘ljal va darvoza rangi. Tanlangan rang butun ilovaning rangi bo‘ladi. Kuryer xaritaga emas, ko‘chaning o‘ziga qaraydi: chorrahada aytilgan mo‘ljalni, berk ko‘chada esa aytilgan darvozani topadi.',
+    role: 'Hammasi: g‘oya, Figma’dagi ekranlar, 3D mahalla va taomlar, film va dasturlash.',
     process: [
-      'Bitta savoldan boshladim: kuryer uyni aslida nimasidan taniydi? Javob «darvozasidan» bo‘ldi va qolgan hamma narsa shunga qurildi.',
-      'Mahalla, darvoza va taomlarni tayyor rasmlardan olmadim, o‘zim 3D qilib yasadim. Shuning uchun yorug‘lik va burchak hamma ekranda bir xil.',
-      'Asosiy rangni Figma’dagi bitta o‘zgaruvchiga uladim. Darvoza rangi almashsa, hamma ekran birga almashadi.',
+      'Bitta savoldan boshladim: kuryer uyni aslida nimasidan taniydi? Javob “darvozasidan” bo‘ldi va qolgan hamma narsa shunga qurildi.',
+      'Butun mahallani o‘zim 3D qilib yasadim: ko‘chalar, chorraha, choyxona, darvozalar. Kuryerning yo‘li shu mahallada olingan film, uning 800 ga yaqin kadri haqiqiy yorug‘lik qoidalari bo‘yicha chizilgan.',
+      'Filmda osmon bo‘sh qoldirilgan. Shuning uchun “Chinordan chapga” degan yozuv uylar va daraxtlarning orqasida turadi, kuryer esa mijoz tanlagan rangda alohida chiziladi.',
     ],
     challenges: [
       'Bitta ko‘rinish to‘rt rangda ishlashi kerak edi: ko‘k, yashil, anor va tilla. Tilla rangda yozuv to‘q bo‘ladi, chunki oq yozuv o‘qilmasdi.',
-      'Kuzatuv ekrani chiroyli bo‘lishi bilan birga bitta savolga bir soniyada javob berishi shart: necha daqiqa qoldi?',
-      'Yozuv to‘g‘ridan-to‘g‘ri rasm ustida turadi. Shuning uchun har bir manzara yozuv tushadigan joyi sokin qilib yasaldi.',
+      'Uchta yo‘l va to‘rtta darvoza bor, sahifa esa telefonda ham tez ochilishi kerak. Shuning uchun filmning faqat tanlangan yo‘lga tegishli qismi yuklanadi.',
+      'Kuryerni barmoq, sichqoncha va klaviatura bilan bir xil haydash mumkin. Kompyuterida harakatni o‘chirib qo‘ygan odam esa film o‘rniga to‘xtagan kadrlarni ko‘radi.',
     ],
     features: [
-      'Darvoza rangini tanlash, to‘rt xil ko‘rinish',
-      'Mo‘ljal bo‘yicha manzil',
-      'Taom sahifasi va porsiyalar',
-      '3D mahallada kuryerni kuzatish',
-      'Qulflangan ekranda jonli xabar',
-      'Kuryer uchun alohida ekran',
+      'Manzil ikki narsadan: mo‘ljal va darvoza rangi',
+      'Aytilgan so‘zlar kuryer tomonga uchib o‘tadi',
+      'To‘rt xil 3D taom va savat',
+      'Kuryerni bosib turib haydash, uch xil yo‘l',
+      'Tepadan kuzatish: yo‘l va qolgan daqiqalar',
+      'Figma’da 13 ta ekran',
     ],
     results: [
       {
-        label: 'Ekranlar',
-        value: '13 ta',
+        label: 'Yo‘nalish',
+        value: 'Yetkazib berish',
       },
       {
-        label: 'Figma',
-        value: 'Komponentlar, o‘zgaruvchilar',
+        label: 'Hajm',
+        value: 'Dizayn, 3D film va dasturlash',
       },
       {
         label: 'Holat',
         value: 'Tayyor konsept',
       },
     ],
-    architecture: '',
+    architecture:
+      'Vue, TypeScript va WebGL. Buyurtma va yo‘l mantig‘i ekranlardan alohida turadi va 18 ta test bilan tekshiriladi. Har bir video ichida rasmning o‘zi, osmonning shaffofligi va kuryerni to‘sadigan narsalar birga saqlanadi, brauzer ularni kichik shader bilan yig‘adi.',
     captions: [
-      'Darvoza rangi almashsa, butun ilova shu rangga o‘tadi.',
-      'Kuzatuv ekrani, qulflangan ekran va yetib kelgan buyurtma.',
-      'Kuryer uy raqamini emas, darvozaning o‘zini ko‘radi.',
-      'Taomlar ham, mahalla ham o‘zim yasagan 3D modellar.',
+      'Bir tomonda buyurtma, ikkinchi tomonda kuryer: aytgan so‘zlaringiz uning darvozasida turibdi.',
+      'Birinchi savol xarita haqida emas, darvozangizning rangi haqida.',
+      'Chorraha: mijoz aytgan choyxonani rasmning o‘zidan topish kerak.',
+      'Telefonda: mo‘ljal, somsa va kuryerning yo‘li.',
+      'Hammasi shu ekranlardan boshlangan: Figma’dagi birinchi ko‘rinish.',
     ],
   },
   levelup: {

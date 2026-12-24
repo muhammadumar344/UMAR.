@@ -24,6 +24,8 @@
     "@fontsource-variable/piazzolla": "^5.3.1",
     "@fontsource-variable/recursive": "^5.3.1",
     "@fontsource-variable/rubik": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.3.1",
     "@lucide/vue": "^1.33.0",
     "@netlify/blobs": "^10.7.13",

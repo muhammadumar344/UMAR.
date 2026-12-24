@@ -43,6 +43,7 @@ export default defineConfig({
         chiroq: resolvePath('./demo/chiroq/index.html'),
         karvon: resolvePath('./demo/karvon/index.html'),
         peshtaxta: resolvePath('./demo/peshtaxta/index.html'),
+        tezyurar: resolvePath('./demo/tezyurar/index.html'),
       },
       output: {
         // Keep the heavy visual libraries out of the initial bundle so the

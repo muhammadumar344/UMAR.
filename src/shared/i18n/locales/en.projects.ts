@@ -163,54 +163,56 @@ export const enProjects = {
   },
   tezyurar: {
     summary:
-      'A delivery app where your address is a landmark and the colour of your gate. 13 screens and a complete Figma file.',
+      'A delivery app where you describe your home instead of pinning it on a map. The courier finds your gate by those words, and you are the one who drives him there.',
     statement:
       'In an Uzbek neighbourhood nobody gives the courier a house number. They say “by the big plane tree, the blue gate”. The app starts there.',
     overview:
-      'Tezyurar is an app design for deliveries inside one neighbourhood. You never type a street name: you pick the colour of your gate, then the nearest landmark. The courier gets the route in the same words.',
+      'Tezyurar is an app for deliveries inside one neighbourhood. I first drew 13 screens in Figma, then turned the idea into a live prototype. Its screen is split in two: on one side you place the order, on the other Sardor the courier listens. The words you say fly across onto his gate. Once you order, the gate swings open and you drive Sardor through the evening streets yourself.',
     problem:
       'Delivery apps ask for an exact address. On streets of courtyard houses the number is often missing and the map pin lands next door, so the courier ends up calling to ask where you are.',
     solution:
-      'The address became two things people already say out loud: a landmark and a gate colour. The colour you pick becomes the colour of the whole app, and the courier’s screen shows the very gate to look for. One decision gave the app both its use and its look.',
-    role: 'Everything: the idea, the screens, the type and colour system, the 3D neighbourhood and the food.',
+      'The address became two things people already say out loud: a landmark and a gate colour. The colour you pick becomes the colour of the whole app. The courier looks at the street, not at a map: he finds the landmark you named at the crossing, and the gate you named at the end of the lane.',
+    role: 'Everything: the idea, the Figma screens, the 3D neighbourhood and food, the film and the code.',
     process: [
       'I started from one question: what does a courier really recognise a house by? The answer was the gate, and everything else followed from it.',
-      'I modelled the neighbourhood, the gates and the dishes in 3D instead of using stock pictures, so light and angle stay the same on every screen.',
-      'I tied the main colour to a single Figma variable. Change the gate and every screen changes with it.',
+      'I built the whole neighbourhood in 3D myself: streets, crossing, teahouse, gates. The ride is a film shot inside it, nearly 800 frames drawn the way real light behaves.',
+      'The sky in the film is left empty, so the words “left of the plane tree” stand behind the houses and trees. The courier is drawn separately, in the colour the customer picked.',
     ],
     challenges: [
       'One layout had to work in four colours: blue, green, pomegranate and gold. On gold the text turns dark, because white would be unreadable.',
-      'The tracking screen had to look beautiful and still answer one question in a second: how many minutes are left?',
-      'Text sits directly on the pictures, so every scene was built with quiet space exactly where the words go.',
+      'There are three routes and four gates, yet the page has to open quickly on a phone. So only the part of the film that belongs to the chosen route is loaded.',
+      'You can drive the courier with a finger, a mouse or the keyboard. People who switch animation off on their device see still frames instead of the film.',
     ],
     features: [
-      'Gate colour picker with four looks',
-      'Address by landmark',
-      'Dish page with portion sizes',
-      'Courier tracking through a 3D neighbourhood',
-      'Live update on the lock screen',
-      'A separate screen for the courier',
+      'An address made of two things: a landmark and a gate colour',
+      'Your words fly across to the courier',
+      'Four 3D dishes and a basket',
+      'Hold to ride: three different routes',
+      'A view from above with the road and the minutes left',
+      '13 screens in Figma',
     ],
     results: [
       {
-        label: 'Screens',
-        value: '13',
+        label: 'Field',
+        value: 'Delivery',
       },
       {
-        label: 'Figma',
-        value: 'Components, variables',
+        label: 'Scope',
+        value: 'Design, 3D film and code',
       },
       {
         label: 'Status',
         value: 'Finished concept',
       },
     ],
-    architecture: '',
+    architecture:
+      'Vue, TypeScript and WebGL. The order and route logic lives apart from the screens and is covered by 18 tests. Each video carries the picture, the transparency of its sky and everything that can hide the courier; a small shader puts them together in the browser.',
     captions: [
-      'Change the colour of the gate and the whole app follows.',
-      'Tracking, the lock screen and a delivered order.',
-      'The courier sees the gate itself, not a house number.',
-      'The food and the neighbourhood are my own 3D models.',
+      'The order on one side, the courier on the other: the words you said now stand on his gate.',
+      'The first question is not about a map but about the colour of your gate.',
+      'The crossing: find the teahouse the customer named, right in the picture.',
+      'On a phone: the landmark, the samsa and the ride.',
+      'Where it all began: the first version in Figma.',
     ],
   },
   levelup: {
