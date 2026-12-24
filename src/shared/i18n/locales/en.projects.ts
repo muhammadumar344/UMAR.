@@ -1,40 +1,417 @@
-/** Translatable project content, keyed by project id (see src/data/projects.ts). */
+/** English project content, keyed by project id. The other locales are typed against it. */
 export const enProjects = {
-  levelup: {
-    summary: 'A learning platform that turns course progress into something people finish.',
-    statement: 'Learning platforms lose people at lesson three. This one was built around that.',
+  tezyurar: {
+    summary:
+      'A delivery app where your address is a landmark and the colour of your gate. 13 screens and a complete Figma file.',
+    statement:
+      'In an Uzbek neighbourhood nobody gives the courier a house number. They say “by the big plane tree, the blue gate”. The app starts there.',
     overview:
-      'LevelUp is a course platform where students track progress, complete lessons and keep a visible streak. The product goal was retention, so the interface is built around momentum rather than a catalogue.',
+      'Tezyurar is an app design for deliveries inside one neighbourhood. You never type a street name: you pick the colour of your gate, then the nearest landmark. The courier gets the route in the same words.',
     problem:
-      'Most course tools present a long list of lessons and leave motivation to the user. Drop-off happens early, and once a student loses their place they rarely come back.',
+      'Delivery apps ask for an exact address. On streets of courtyard houses the number is often missing and the map pin lands next door, so the courier ends up calling to ask where you are.',
     solution:
-      'A dashboard that opens on the next action instead of a menu, with progress, streaks and completion state visible at all times. Content is chunked so a session always ends on a finished unit.',
-    role: 'Full-stack — data model, API, frontend architecture and interface design.',
-    challenges: [
-      'Keeping progress state consistent across devices without a heavy sync layer.',
-      'Rendering long course structures without paying for it in load time.',
-      'Designing a progress model that works for both short and multi-week courses.',
-    ],
+      'The address became two things people already say out loud: a landmark and a gate colour. The colour you pick becomes the colour of the whole app, and the courier’s screen shows the very gate to look for. One decision gave the app both its use and its look.',
+    role: 'Everything: the idea, the screens, the type and colour system, the 3D neighbourhood and the food.',
     process: [
-      'Modelled courses, units and progress as separate concerns so content edits never invalidate student history.',
-      'Built the REST API first, then the interface against real endpoints instead of mocks.',
-      'Added optimistic updates so marking a lesson complete feels instant.',
+      'I started from one question: what does a courier really recognise a house by? The answer was the gate, and everything else followed from it.',
+      'I modelled the neighbourhood, the gates and the dishes in 3D instead of using stock pictures, so light and angle stay the same on every screen.',
+      'I tied the main colour to a single Figma variable. Change the gate and every screen changes with it.',
+    ],
+    challenges: [
+      'One layout had to work in four colours: blue, green, pomegranate and gold. On gold the text turns dark, because white would be unreadable.',
+      'The tracking screen had to look beautiful and still answer one question in a second: how many minutes are left?',
+      'Text sits directly on the pictures, so every scene was built with quiet space exactly where the words go.',
     ],
     features: [
-      'Progress tracking with streaks',
-      'Role-based access for students and authors',
-      'Course authoring interface',
-      'Responsive lesson player',
+      'Gate colour picker with four looks',
+      'Address by landmark',
+      'Dish page with portion sizes',
+      'Courier tracking through a 3D neighbourhood',
+      'Live update on the lock screen',
+      'A separate screen for the courier',
     ],
     results: [
-      { label: 'Focus', value: 'Retention-first UX' },
-      { label: 'Scope', value: 'Full-stack build' },
-      { label: 'Status', value: 'Shipped' },
+      {
+        label: 'Screens',
+        value: '13',
+      },
+      {
+        label: 'Figma',
+        value: 'Components, variables',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture: '',
+    captions: [
+      'Change the colour of the gate and the whole app follows.',
+      'Tracking, the lock screen and a delivered order.',
+      'The courier sees the gate itself, not a house number.',
+      'The food and the neighbourhood are my own 3D models.',
+    ],
+  },
+  levelup: {
+    summary:
+      'A marketplace for game accounts that holds the money until the buyer has checked everything.',
+    statement:
+      'Selling an account usually comes down to one question: who trusts the other first? On LevelUp nobody has to.',
+    overview:
+      'LevelUp is a marketplace for game accounts. The buyer pays, the site holds the money, and the seller sends the login in the deal’s own chat. Only when the buyer has checked the account and confirmed does the seller get paid.',
+    problem:
+      'Game accounts mostly change hands in group chats with no guarantee at all. A buyer who pays first can be cheated, and so can a seller who gives the account first.',
+    solution:
+      'Every deal follows the same four steps: pay, hold, check, release. The buyer has 72 hours to check. If something is wrong they open a dispute, and an administrator settles it from the conversation.',
+    role: 'Full-stack: data model, API, payment flow, live chat and the whole interface.',
+    process: [
+      'The money in a deal has only four states on the server: held, released, disputed or refunded. The record also keeps who released it: the buyer, the timer or an administrator.',
+      'Chat and notifications run live over Socket.IO, and balances are topped up through Payme.',
+      'The interface works in three languages, in a light and a dark theme.',
+    ],
+    challenges: [
+      'A double click must never take the money twice, so the balance is reduced in a single atomic database operation.',
+      'A buyer who goes silent must not freeze the deal. After 72 hours the money is released automatically.',
+      'When two people disagree, the decision needs evidence. The login is sent only in the deal’s chat, so the conversation itself is the proof.',
+    ],
+    features: [
+      'Balance top-up through Payme',
+      'Money held until the buyer confirms',
+      'Live chat inside every deal',
+      'Disputes and an admin panel',
+      'Seller dashboard, reviews and payouts',
+      'Uzbek, Russian and English',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'Safe deals',
+      },
+      {
+        label: 'Scope',
+        value: 'Full-stack build',
+      },
+      {
+        label: 'Status',
+        value: 'Live',
+      },
     ],
     architecture:
-      'Vue 3 SPA talking to an Express REST API over MongoDB. Progress writes are queued client-side and reconciled on reconnect.',
+      'A Vue 3 and TypeScript interface with Pinia talks to an Express 5 API over MongoDB. Socket.IO carries chat and notifications, Payme handles payments.',
+    captions: [
+      'The home page: the search for an account starts here.',
+      'The page that explains the four steps of a deal, in the dark theme.',
+      'On a phone it runs from a bottom menu.',
+    ],
   },
-
+  qadam: {
+    summary:
+      'A product page where you turn the sneaker in 3D, paint every part and pull it apart into six layers.',
+    statement:
+      'A sneaker page usually shows ten photos. Here there is one sneaker, and it is in your hands.',
+    overview:
+      'Qadam Bir is a one-product page for an invented sneaker brand. The sneaker turns under your finger, every part can be painted, and it opens into six layers as you scroll down. The page itself always takes the colour of the sneaker.',
+    problem:
+      'Photos cannot show every colour from every side, and a heavy ready-made 3D file makes the page slow to open.',
+    solution:
+      'The sneaker is not a downloaded file: code builds it right in the browser. That is why any part can be repainted at once and the layers can come apart without a single extra picture.',
+    role: 'Design, 3D modelling and development.',
+    process: [
+      'I built the sole, the upper, the overlay and the laces in code as separate pieces. Painting and taking the shoe apart both come from that.',
+      'A frame is drawn only when something changes, so the page does not warm up the phone while nobody touches it.',
+      'I added a still picture for devices without WebGL and respected the reduced-motion setting.',
+    ],
+    challenges: [
+      'A shape made in code had to look like a real sneaker: the curve of the sole, the stitching, the laces.',
+      'The text on the page has to stay readable whatever colour the visitor picks.',
+      'On a phone the same finger scrolls the page and turns the sneaker. The two must not get in each other’s way.',
+    ],
+    features: [
+      'Turn the sneaker with a finger or a mouse',
+      'Four ready colourways',
+      'Paint each part separately',
+      'Six layers that open as you scroll',
+      'EU size from the length of your foot',
+      'Works without WebGL too',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'Interactive 3D',
+      },
+      {
+        label: 'Scope',
+        value: 'Design and code',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture:
+      'TypeScript and Three.js without a framework. The model, the paint and the light all live in the page’s own code.',
+    captions: [
+      'Pick a colour for the sneaker and the page takes it too.',
+      'As you scroll, the sneaker opens into six layers.',
+      'On a phone it turns under your finger.',
+    ],
+  },
+  mebel: {
+    summary:
+      'A website and a Telegram bot for a furniture workshop. The owner runs the catalogue from the bot and the site updates itself.',
+    statement:
+      'A furniture maker has no time to sit at a computer. So the admin panel is Telegram.',
+    overview:
+      'Usta Mebel has two halves: a website that shows the work and a Telegram bot that takes orders. The owner sends the bot a name, a price and photos, and the piece appears both on the site and in the bot.',
+    problem:
+      'A small workshop does not need another admin panel. It has to be learned, it is awkward on a phone, and sooner or later nobody updates it.',
+    solution:
+      'The owner manages everything in an app they already open every day. The bot recognises the owner by phone number and opens the admin menu. Customers browse the catalogue and leave a name and a number.',
+    role: 'Full-stack: website, bot, API and database.',
+    process: [
+      'The bot and the API run as one process on one database, so there is nothing to keep in sync.',
+      'Each photo is kept in two forms: Telegram’s own copy for quick replies in the bot, and a file for the website.',
+      'Products, colours, prices, the map location and opening hours are all edited from the bot.',
+    ],
+    challenges: [
+      'As you scroll the home page, a wardrobe comes apart. That is 95 frames drawn on a canvas, and it has to stay smooth.',
+      'The owner and the customers use the same bot, so every menu depends on who is writing.',
+      'Adding a product is a conversation: category, name, price, colours, photos. Even when photos arrive one by one, the bot never loses its place.',
+    ],
+    features: [
+      'Catalogue by category',
+      'Product page with photos, price and colours',
+      'Orders through the bot',
+      'Admin menu inside Telegram',
+      'Workshop location on the map',
+      'Bot in Uzbek and Russian',
+    ],
+    results: [
+      {
+        label: 'Scope',
+        value: 'Website and Telegram bot',
+      },
+      {
+        label: 'Focus',
+        value: 'Easy to run',
+      },
+      {
+        label: 'Status',
+        value: 'Completed',
+      },
+    ],
+    architecture:
+      'A React and Vite site reads from an Express API. The bot, written with Telegraf, writes to the same MongoDB database.',
+    captions: ['As you scroll, the wardrobe comes apart.'],
+  },
+  choynak: {
+    summary:
+      'A teahouse website that shows what is ready right now, on a background the colour of tea that gets stronger through the day.',
+    statement:
+      'Nobody asks for a menu in a teahouse. They ask what is ready. The site answers that first.',
+    overview:
+      'Qirq choynak is a website for an invented teahouse. It shows breakfast in the morning, plov at noon, then tea and food from the fire. The background darkens by the hour, from green tea to strong black.',
+    problem:
+      'A restaurant menu usually shows everything at once: the dish that ran out at two and the one that will only be ready by evening.',
+    solution:
+      'The page looks at the clock and shows what is being served right now. Drag the day line to see any other hour. You pick a table on a map of the hall, and tables that are taken or too small cannot be chosen.',
+    role: 'Design, illustration and development.',
+    process: [
+      'I picked a tea colour for each part of the day and made the steps between them smooth.',
+      'I drew the plates and the teapot in code as SVG. They stay sharp on any screen and weigh almost nothing.',
+      'An automated test checks that the text is readable at every hour.',
+    ],
+    challenges: [
+      'The background goes from pale yellow to almost black, and the text has to stay readable at every step.',
+      'Night is a real state too: instead of an empty menu the site says when it opens.',
+      'The map of the hall had to work from a keyboard and on a narrow phone.',
+    ],
+    features: [
+      'Menu by the hour',
+      'Day line: breakfast, plov, tea, fire',
+      'Tea colour that follows the time',
+      'Table booking on a map of the hall',
+      'Phone numbers understood in any format',
+      'Full keyboard control',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'A living menu',
+      },
+      {
+        label: 'Scope',
+        value: 'Design and code',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture:
+      'Vue 3, TypeScript and Vite. Opening hours, menu and free tables are separate functions with their own tests.',
+    captions: [
+      'Seven in the evening: a background of strong tea and food from the fire.',
+      'You pick a table on a map of the hall.',
+      'Different hours of the day on a phone.',
+    ],
+  },
+  schoolfunds: {
+    summary:
+      'A management system for school class funds and learning centres: payments, attendance, timetable, cash desk and parents on Telegram.',
+    statement: 'Who has paid, who owes, how much is in the cash box? Lumo answers at a glance.',
+    overview:
+      'Lumo runs in two modes. For a school class it keeps monthly fund payments and expenses. For a learning centre it is the full system: groups, attendance, grades, timetable, staff, salaries and branches.',
+    problem:
+      'A class fund usually lives in a notebook and a learning centre in a pile of spreadsheets. Parents hear about a debt at the end of the month, the director notices a gap in the cash box too late, and teachers answer the same questions over and over.',
+    solution:
+      'Everything is recorded in one place and everyone sees only their own part. Parents follow payments and lessons inside Telegram. In the evening the director gets a message only if something needs attention.',
+    role: 'Full-stack: API, data model, admin panel, Telegram bot and Mini App.',
+    process: [
+      'Free time slots are never stored. They are calculated from the timetable every time, so nothing goes stale when the timetable changes.',
+      'The core logic sits in pure functions, separate from the database, and more than 600 automated tests check it.',
+      'By default the daily report is sent only when there is a problem. A message that says “all is well” every day is soon ignored.',
+    ],
+    challenges: [
+      'Cash passes from hand to hand. A handover stays open until the other person confirms it, and if the sums differ, both numbers are kept.',
+      'A student must not be able to check in with a photo sent by a friend, so the QR code changes every 10 seconds.',
+      'Two people can book the same free slot at the same moment. A unique index in the database lets only one of them through.',
+    ],
+    features: [
+      'Monthly payments and debts',
+      'Attendance, grades and homework',
+      'Timetable, rooms and branches',
+      'Cash desk, expenses and salaries',
+      'Roles and permissions',
+      'Telegram bot and Mini App for parents',
+      'Excel and Word reports',
+      'Uzbek, Russian and English',
+    ],
+    results: [
+      {
+        label: 'Automated tests',
+        value: '600+',
+      },
+      {
+        label: 'Scope',
+        value: 'Full-stack, two modes',
+      },
+      {
+        label: 'Status',
+        value: 'In development',
+      },
+    ],
+    architecture:
+      'A Vue 3 and Pinia panel talks to an Express API over MongoDB. The Telegram bot, the parents’ Mini App and the scheduled reminders are built on the same API.',
+    captions: [
+      'The director’s page: income, attendance and debtors on one screen. The names and sums in these pictures are made up.',
+      'The board of new enquiries shows which step each person has reached.',
+      'The weekly timetable keeps the group, the teacher and the room together.',
+      'The Telegram app for parents and students: grades, booking an extra lesson, attendance.',
+      'The landing page: the first screen already explains what the system does.',
+    ],
+  },
+  ottiz: {
+    summary:
+      'A dental site that starts with a question: which tooth hurts? Tap it and see the treatment and the price.',
+    statement: 'A patient does not know the name of the treatment. They only know where it hurts.',
+    overview:
+      'O‘ttiz ikki means thirty-two. The page opens with a map of 32 teeth. You tap the one that hurts, choose what you feel, and the site shows the likely treatment, a price range and free appointment times.',
+    problem:
+      'Clinic sites list their services by medical name. Someone with toothache does not know which one they need, so they either call or leave.',
+    solution:
+      'The list was turned around: first the tooth and the complaint, then the treatment. The answer also depends on the kind of tooth. Until a dentist has looked, the price is given as a range.',
+    role: 'Design and development.',
+    process: [
+      'I took one rule for colour: blue appears only where the patient has made a mark. The idea comes from the blue paper dentists ask you to bite.',
+      'I drew every tooth as its own shape: front teeth, canines and molars all look different.',
+      'I moved advice, prices and free times into separate functions and wrote tests for them.',
+    ],
+    challenges: [
+      'The map of the mouth had to work equally well with a finger, a mouse and a keyboard.',
+      'Hours that have passed must never be offered, and neither must Sundays.',
+      'People write phone numbers in many ways. All of them have to be understood.',
+    ],
+    features: [
+      'Interactive map of 32 teeth',
+      'Advice by tooth and complaint',
+      'Price ranges',
+      'Free days and hours',
+      'Full keyboard control',
+      'Made for phones too',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'The patient’s own words',
+      },
+      {
+        label: 'Scope',
+        value: 'Design and code',
+      },
+      {
+        label: 'Status',
+        value: 'Finished concept',
+      },
+    ],
+    architecture: 'TypeScript and SVG without a framework, built with Vite.',
+    captions: [
+      'Pick a tooth and the treatment and price range appear right there.',
+      'Booking a visit: hours that have passed are never offered.',
+      'The same map on a phone.',
+    ],
+  },
+  unitedoils: {
+    summary:
+      'A landing page for a chain of oil-change stations: services, products and every branch on one page.',
+    statement:
+      'People often look for an oil change while already sitting in the car. The page has to answer fast: what, where, and how do I get in touch?',
+    overview:
+      'United Oils is a one-page site for an oil-change chain. It opens with an engine scene that moves as you scroll, followed by services, products and the list of branches.',
+    problem:
+      'A chain with many addresses is hard to explain in one message. A customer needs the nearest branch, not a long text about the company.',
+    solution:
+      'Everything is on one page, in the order the questions come: why here, which services, which oils, where. Every branch opens on the map in one tap.',
+    role: 'Frontend: page structure, animation and preparation for search engines.',
+    process: [
+      'The first screen is not a video but 37 frames loaded in advance. They move as you scroll.',
+      'In the product slider the text always stays in place and only fades, so nothing jumps when the slide changes.',
+      'The sitemap, robots.txt and a branded 404 page are generated during the build.',
+    ],
+    challenges: [
+      'The frames are heavy, and the page still had to open quickly on a phone.',
+      'Many branches had to fit on one page so that the right one is found at once.',
+      'In black and gold the text has to be not only handsome but easy to read.',
+    ],
+    features: [
+      'Opening screen that moves with the scroll',
+      'Six services explained',
+      'Product slider with depth',
+      'Branch list that opens on the map',
+      'Structured data for search engines',
+      'Share picture for Telegram and Facebook',
+    ],
+    results: [
+      {
+        label: 'Focus',
+        value: 'Business landing page',
+      },
+      {
+        label: 'Scope',
+        value: 'Frontend build',
+      },
+      {
+        label: 'Status',
+        value: 'Completed',
+      },
+    ],
+    architecture:
+      'Vue 3 and Vite. There is no separate server: the text, the services and the branches live in the page’s own files.',
+    captions: [
+      'The product slider: the chosen oil comes forward.',
+      'The branch line: tap one and a link to the map appears.',
+    ],
+  },
   postapp: {
     summary: 'A social publishing app with a feed that stays fast as content grows.',
     statement: 'A feed is easy to build and hard to keep fast.',
@@ -62,49 +439,23 @@ export const enProjects = {
       'Comments and reactions',
     ],
     results: [
-      { label: 'Focus', value: 'Feed performance' },
-      { label: 'Scope', value: 'Full-stack build' },
-      { label: 'Status', value: 'Shipped' },
+      {
+        label: 'Focus',
+        value: 'Feed performance',
+      },
+      {
+        label: 'Scope',
+        value: 'Full-stack build',
+      },
+      {
+        label: 'Status',
+        value: 'Shipped',
+      },
     ],
     architecture:
       'Express + MongoDB API with cursor pagination, consumed by a Vue 3 frontend with a normalised Pinia cache.',
+    captions: [],
   },
-
-  schoolfunds: {
-    summary: 'Fee and payment tracking for schools, replacing spreadsheets that stopped scaling.',
-    statement: 'Money records have to be right. That constraint drove every decision here.',
-    overview:
-      'SchoolFunds tracks student fees, payments and outstanding balances, giving administrators a live picture of what has been collected instead of a spreadsheet reconciled by hand.',
-    problem:
-      'Fee tracking in spreadsheets breaks down at scale: no audit trail, no permissions, and no reliable answer to who still owes what.',
-    solution:
-      'A relational data model with an append-only payment history, so balances are derived rather than edited, and every change stays traceable.',
-    role: 'Full-stack — database schema, backend logic and admin interface.',
-    challenges: [
-      'Modelling partial payments, refunds and adjustments without losing history.',
-      'Reporting queries that stay fast across a full academic year of records.',
-      'An interface non-technical staff can use without training.',
-    ],
-    process: [
-      'Designed the schema around immutable transactions with derived balances.',
-      'Added indexed reporting queries instead of computing totals in the client.',
-      'Kept the admin UI to a small number of screens with obvious actions.',
-    ],
-    features: [
-      'Student and class records',
-      'Payment history with audit trail',
-      'Outstanding balance reporting',
-      'Role-based admin access',
-    ],
-    results: [
-      { label: 'Focus', value: 'Data integrity' },
-      { label: 'Scope', value: 'Full-stack build' },
-      { label: 'Status', value: 'Shipped' },
-    ],
-    architecture:
-      'PostgreSQL schema with immutable payment rows and derived balances, exposed through a Node REST API to a Vue admin client.',
-  },
-
   ecobazar: {
     summary: 'An organic marketplace storefront built for browsing and conversion.',
     statement: 'A store is a conversion funnel wearing a catalogue costume.',
@@ -132,44 +483,20 @@ export const enProjects = {
       'Checkout flow',
     ],
     results: [
-      { label: 'Focus', value: 'Conversion flow' },
-      { label: 'Scope', value: 'Frontend build' },
-      { label: 'Status', value: 'Shipped' },
+      {
+        label: 'Focus',
+        value: 'Conversion flow',
+      },
+      {
+        label: 'Scope',
+        value: 'Frontend build',
+      },
+      {
+        label: 'Status',
+        value: 'Shipped',
+      },
     ],
     architecture: '',
-  },
-
-  gymate: {
-    summary: 'A training tracker that makes logging a workout faster than skipping it.',
-    statement: 'If logging a set takes more than a few seconds, nobody logs it.',
-    overview:
-      'Gymate is a workout tracker built around speed of entry: plan a session, log sets between exercises and watch progression over time.',
-    problem:
-      'Fitness apps ask for too much input at the exact moment the user is least willing to give it — mid-workout, one-handed, in a hurry.',
-    solution:
-      'Entry defaults to the last session, so a set is one tap. Everything else — history, charts, planning — sits behind that fast path.',
-    role: 'Full-stack — product design, API and frontend.',
-    challenges: [
-      'Making the primary input reachable one-handed on a phone.',
-      'Progression tracking that stays meaningful across changing routines.',
-      'Working offline in a gym with unreliable signal.',
-    ],
-    process: [
-      'Designed the logging screen first and built the rest of the product around it.',
-      'Cached the active session locally so a dropped connection never loses a set.',
-      'Kept charts to the two questions people actually ask: am I lifting more, and am I showing up.',
-    ],
-    features: [
-      'Workout planning and templates',
-      'Fast set logging with smart defaults',
-      'Progress history and charts',
-      'Offline-tolerant sessions',
-    ],
-    results: [
-      { label: 'Focus', value: 'Speed of input' },
-      { label: 'Scope', value: 'Full-stack build' },
-      { label: 'Status', value: 'In progress' },
-    ],
-    architecture: '',
+    captions: [],
   },
 }

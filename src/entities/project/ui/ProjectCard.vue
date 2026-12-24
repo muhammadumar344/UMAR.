@@ -65,15 +65,9 @@ const statusTone: Record<ProjectStatus, BadgeTone> = {
       :aria-label="t('a11y.viewCaseStudy', { name: project.name })"
     >
       <!-- Cover -->
-      <div class="relative aspect-[16/10] overflow-hidden">
+      <div class="aspect-[16/10] overflow-hidden">
         <div class="card-cover h-[112%] w-full">
           <ProjectCover :image="project.cover" :seed="project.id" :eager="eager" />
-        </div>
-
-        <div class="absolute top-4 left-4">
-          <BaseBadge :tone="statusTone[project.status]" size="sm">
-            {{ t(`project.status.${project.status}`) }}
-          </BaseBadge>
         </div>
       </div>
 
@@ -84,9 +78,18 @@ const statusTone: Record<ProjectStatus, BadgeTone> = {
             <p class="font-mono text-[11px] tracking-[0.14em] text-faint uppercase">
               {{ t(`project.category.${project.category}`) }} · {{ project.year }}
             </p>
-            <component :is="`h${headingLevel}`" class="mt-2 text-xl font-semibold text-ink">
-              {{ project.name }}
-            </component>
+            <!-- Beside the name, not on the cover: covers carry their own lettering. -->
+            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <component :is="`h${headingLevel}`" class="text-xl font-semibold text-ink">
+                {{ project.name }}
+              </component>
+              <BaseBadge v-if="project.concept" tone="warning" size="sm">
+                {{ t('project.concept') }}
+              </BaseBadge>
+              <BaseBadge v-else :tone="statusTone[project.status]" size="sm">
+                {{ t(`project.status.${project.status}`) }}
+              </BaseBadge>
+            </div>
           </div>
 
           <span

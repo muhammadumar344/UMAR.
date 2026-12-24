@@ -54,6 +54,7 @@ export const useProjectContent = (
       features: list(`${key}.features`),
       results: metrics(`${key}.results`),
       architecture: t(`${key}.architecture`),
+      captions: list(`${key}.captions`),
     }
   })
 }

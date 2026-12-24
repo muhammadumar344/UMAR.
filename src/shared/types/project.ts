@@ -1,7 +1,13 @@
 export type ProjectStatus = 'completed' | 'in-progress' | 'coming-soon'
 
 export type ProjectCategory =
-  'Web Application' | 'Website' | 'Landing Page' | 'Backend' | 'AI Integration' | '3D / Interactive'
+  | 'Web Application'
+  | 'Website'
+  | 'Landing Page'
+  | 'Backend'
+  | 'AI Integration'
+  | '3D / Interactive'
+  | 'UI/UX Design'
 
 export interface ProjectMetric {
   label: string
@@ -32,6 +38,8 @@ export interface ProjectContent {
   features: string[]
   results: ProjectMetric[]
   architecture: string
+  /** One caption per gallery picture, in the same order. */
+  captions?: string[]
 }
 
 /** Where a project's text comes from. */
@@ -53,6 +61,12 @@ export interface Project {
   gallery: ProjectImage[]
   liveUrl?: string
   repoUrl?: string
+  figmaUrl?: string
+  /**
+   * Self-initiated work with no client behind it. Shown as a badge on the card
+   * and a note on the case study, so nobody mistakes it for a commission.
+   */
+  concept?: boolean
 
   /** 'static' reads text from i18n by id; 'published' reads `content`. */
   source: ProjectSource

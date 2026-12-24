@@ -37,6 +37,7 @@ const categories: ProjectCategory[] = [
   'Backend',
   'AI Integration',
   '3D / Interactive',
+  'UI/UX Design',
 ]
 
 /** Request project types map onto portfolio categories. */

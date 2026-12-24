@@ -2,42 +2,419 @@ import type { MessageSchema } from '../types'
 
 /** Uzbek project content, keyed by project id. */
 export const uzProjects: MessageSchema['projects'] = {
-  levelup: {
-    summary: 'Kursdagi progressni oxiriga yetkaziladigan jarayonga aylantiruvchi platforma.',
+  tezyurar: {
+    summary:
+      'Manzil o‘rniga mo‘ljal va darvoza rangi bilan ishlaydigan yetkazib berish ilovasi. 13 ta ekran va to‘liq Figma fayli.',
     statement:
-      'O‘quv platformalari odamlarni uchinchi darsda yo‘qotadi. Bu loyiha aynan shuni hal qiladi.',
+      'Mahallada kuryerga hech kim uy raqamini aytmaydi. «Katta chinor yonida, ko‘k darvoza» deydi. Ilova shundan boshlanadi.',
     overview:
-      'LevelUp — talabalar progressni kuzatib, darslarni yakunlab, ketma-ketlikni saqlaydigan kurs platformasi. Maqsad — foydalanuvchini ushlab qolish, shuning uchun interfeys katalog emas, harakat atrofida qurilgan.',
+      'Tezyurar mahalla ichidagi yetkazib berish uchun o‘ylangan ilova dizayni. Ko‘cha nomini yozish shart emas: avval darvozangiz rangini, keyin eng yaqin mo‘ljalni tanlaysiz. Kuryer ham yo‘lni xuddi shu so‘zlar bilan oladi.',
     problem:
-      'Ko‘pchilik kurs vositalari uzun darslar ro‘yxatini ko‘rsatadi va motivatsiyani foydalanuvchining o‘ziga qoldiradi. Odamlar erta tashlab ketadi va joyini yo‘qotgach, kamdan-kam qaytadi.',
+      'Yetkazib berish ilovalari aniq manzil so‘raydi. Hovlili uylar ko‘chasida esa raqam ko‘pincha ko‘rinmaydi, xaritadagi nuqta ham qo‘shni uyga tushib qoladi. Oxiri kuryer baribir qo‘ng‘iroq qilib, «qayerdasiz?» deb so‘raydi.',
     solution:
-      'Menyu emas, keyingi qadam bilan ochiladigan dashboard: progress, ketma-ketlik va yakunlanganlik doim ko‘rinib turadi. Kontent bo‘laklarga bo‘lingan, shuning uchun har bir mashg‘ulot tugallangan bo‘lim bilan yakunlanadi.',
-    role: 'Full-stack — ma’lumot modeli, API, frontend arxitekturasi va interfeys dizayni.',
-    challenges: [
-      'Og‘ir sinxronizatsiya qatlamisiz progressni barcha qurilmalarda bir xil saqlash.',
-      'Uzun kurs tuzilmalarini yuklanish tezligini yo‘qotmasdan ko‘rsatish.',
-      'Ham qisqa, ham ko‘p haftalik kurslarga mos progress modelini loyihalash.',
-    ],
+      'Manzil odamlar shundoq ham aytadigan ikki narsaga aylandi: mo‘ljal va darvoza rangi. Tanlangan rang butun ilovaning rangi bo‘ladi, kuryer ekranida esa qidirish kerak bo‘lgan darvozaning o‘zi turadi. Bitta qaror ham qulaylik berdi, ham ko‘rinish.',
+    role: 'Hammasi: g‘oya, ekranlar, yozuv va ranglar tizimi, 3D mahalla va taomlar.',
     process: [
-      'Kurs, bo‘lim va progressni alohida modellashtirdim — kontent tahriri talaba tarixini buzmaydi.',
-      'Avval REST API ni qurdim, keyin interfeysni mock emas, haqiqiy endpointlarga bog‘ladim.',
-      'Optimistik yangilanish qo‘shdim — darsni yakunlash bir zumda his qilinadi.',
+      'Bitta savoldan boshladim: kuryer uyni aslida nimasidan taniydi? Javob «darvozasidan» bo‘ldi va qolgan hamma narsa shunga qurildi.',
+      'Mahalla, darvoza va taomlarni tayyor rasmlardan olmadim, o‘zim 3D qilib yasadim. Shuning uchun yorug‘lik va burchak hamma ekranda bir xil.',
+      'Asosiy rangni Figma’dagi bitta o‘zgaruvchiga uladim. Darvoza rangi almashsa, hamma ekran birga almashadi.',
+    ],
+    challenges: [
+      'Bitta ko‘rinish to‘rt rangda ishlashi kerak edi: ko‘k, yashil, anor va tilla. Tilla rangda yozuv to‘q bo‘ladi, chunki oq yozuv o‘qilmasdi.',
+      'Kuzatuv ekrani chiroyli bo‘lishi bilan birga bitta savolga bir soniyada javob berishi shart: necha daqiqa qoldi?',
+      'Yozuv to‘g‘ridan-to‘g‘ri rasm ustida turadi. Shuning uchun har bir manzara yozuv tushadigan joyi sokin qilib yasaldi.',
     ],
     features: [
-      'Ketma-ketlik bilan progress kuzatuvi',
-      'Talaba va muallif uchun rolga asoslangan kirish',
-      'Kurs yaratish interfeysi',
-      'Moslashuvchan dars pleyeri',
+      'Darvoza rangini tanlash, to‘rt xil ko‘rinish',
+      'Mo‘ljal bo‘yicha manzil',
+      'Taom sahifasi va porsiyalar',
+      '3D mahallada kuryerni kuzatish',
+      'Qulflangan ekranda jonli xabar',
+      'Kuryer uchun alohida ekran',
     ],
     results: [
-      { label: 'Yo‘nalish', value: 'Ushlab qolishga qaratilgan UX' },
-      { label: 'Hajm', value: 'Full-stack loyiha' },
-      { label: 'Holat', value: 'Yakunlangan' },
+      {
+        label: 'Ekranlar',
+        value: '13 ta',
+      },
+      {
+        label: 'Figma',
+        value: 'Komponentlar, o‘zgaruvchilar',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture: '',
+    captions: [
+      'Darvoza rangi almashsa, butun ilova shu rangga o‘tadi.',
+      'Kuzatuv ekrani, qulflangan ekran va yetib kelgan buyurtma.',
+      'Kuryer uy raqamini emas, darvozaning o‘zini ko‘radi.',
+      'Taomlar ham, mahalla ham o‘zim yasagan 3D modellar.',
+    ],
+  },
+  levelup: {
+    summary:
+      'O‘yin akkauntlari bozori: xaridor hammasini tekshirmaguncha pul saytda ushlab turiladi.',
+    statement:
+      'Akkaunt savdosi odatda bitta savolga taqaladi: kim birinchi bo‘lib ishonadi? LevelUp’da hech kim ishonishi shart emas.',
+    overview:
+      'LevelUp o‘yin akkauntlari uchun savdo maydoni. Xaridor to‘laydi, pulni sayt ushlab turadi, sotuvchi esa kirish ma’lumotlarini savdoning o‘z chatida yuboradi. Xaridor akkauntni tekshirib tasdiqlagandan keyingina pul sotuvchiga o‘tadi.',
+    problem:
+      'O‘yin akkauntlari ko‘pincha guruh chatlarida, hech qanday kafolatsiz sotiladi. Oldin to‘lagan xaridor aldanishi mumkin, akkauntni oldin bergan sotuvchi ham.',
+    solution:
+      'Har bir savdo to‘rt qadamdan o‘tadi: to‘lov, ushlab turish, tekshirish, o‘tkazish. Tekshirishga 72 soat beriladi. Biror narsa noto‘g‘ri bo‘lsa, xaridor nizo ochadi va administrator uni yozishma bo‘yicha hal qiladi.',
+    role: 'Full-stack: ma’lumotlar modeli, API, to‘lov oqimi, jonli chat va butun interfeys.',
+    process: [
+      'Savdodagi pul serverda faqat to‘rt holatda bo‘ladi: ushlangan, o‘tkazilgan, nizoda yoki qaytarilgan. Pulni kim o‘tkazgani ham yoziladi: xaridor, taymer yoki administrator.',
+      'Chat va bildirishnomalar Socket.IO orqali jonli ishlaydi, balans Payme orqali to‘ldiriladi.',
+      'Interfeys uch tilda, yorug‘ va tungi ko‘rinishda ishlaydi.',
+    ],
+    challenges: [
+      'Ikki marta bosilgan tugma pulni ikki marta yechib qo‘ymasligi kerak. Shuning uchun balans bazada bitta atomik amal bilan kamayadi.',
+      'Xaridor jim bo‘lib qolsa, savdo osilib qolmasligi kerak. 72 soatdan keyin pul o‘zi o‘tadi.',
+      'Ikki tomon kelisha olmasa, qaror dalilga tayanishi kerak. Kirish ma’lumotlari faqat savdo chatida yuboriladi, yozishmaning o‘zi dalil bo‘ladi.',
+    ],
+    features: [
+      'Payme orqali balansni to‘ldirish',
+      'Tasdiqlanguncha pulni ushlab turish',
+      'Har bir savdoda jonli chat',
+      'Nizolar va administrator paneli',
+      'Sotuvchi paneli, sharhlar va pul yechish',
+      'O‘zbek, rus va ingliz tillari',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Xavfsiz savdo',
+      },
+      {
+        label: 'Hajm',
+        value: 'Full-stack loyiha',
+      },
+      {
+        label: 'Holat',
+        value: 'Ishlab turibdi',
+      },
     ],
     architecture:
-      'Vue 3 SPA MongoDB ustidagi Express REST API bilan ishlaydi. Progress yozuvlari klientda navbatga qo‘yilib, ulanish tiklanganda sinxronlanadi.',
+      'Vue 3, TypeScript va Pinia’dagi interfeys Express 5 API bilan ishlaydi, ma’lumotlar MongoDB’da turadi. Chat va bildirishnomalar Socket.IO orqali, to‘lovlar Payme orqali o‘tadi.',
+    captions: [
+      'Bosh sahifa: o‘yin akkaunti shu yerdan qidiriladi.',
+      'Savdoning to‘rt qadami tushuntirilgan sahifa, tungi ko‘rinishda.',
+      'Telefonda pastki menyu bilan ishlaydi.',
+    ],
   },
-
+  qadam: {
+    summary:
+      'Krossovkani 3D’da aylantirib, har bir qismini bo‘yab va olti qatlamga ajratib ko‘rsa bo‘ladigan mahsulot sahifasi.',
+    statement:
+      'Krossovka sahifasi odatda o‘nta rasm ko‘rsatadi. Bu yerda bitta krossovka bor va u sizning qo‘lingizda.',
+    overview:
+      'Qadam Bir o‘ylab topilgan krossovka brendi uchun bitta mahsulot sahifasi. Krossovka barmoq ostida aylanadi, har bir qismi alohida bo‘yaladi, sahifani pastga sursangiz olti qatlamga ochiladi. Sahifaning o‘zi doim krossovka rangida bo‘ladi.',
+    problem:
+      'Rasmlar har bir rangni har tomondan ko‘rsata olmaydi, og‘ir tayyor 3D fayl esa sahifani sekin ochadi.',
+    solution:
+      'Krossovka yuklab olinadigan fayl emas, uni brauzerning o‘zida kod yasaydi. Shuning uchun istalgan qismini bir zumda bo‘yash va qatlamlarini ajratish mumkin, bitta ham qo‘shimcha rasm kerak emas.',
+    role: 'Dizayn, 3D model va dasturlash.',
+    process: [
+      'Taglik, ustki qism, qoplama va iplarni alohida bo‘lak qilib kod bilan yasadim. Bo‘yash ham, qatlamlarga ajratish ham shundan kelib chiqdi.',
+      'Kadr faqat biror narsa o‘zgarganda chiziladi. Hech kim tegmasa, sahifa telefonni bekorga qizdirmaydi.',
+      'WebGL ishlamaydigan qurilma uchun rasm qo‘ydim, harakatni kamaytirish sozlamasini ham hisobga oldim.',
+    ],
+    challenges: [
+      'Kod bilan yasalgan shakl haqiqiy krossovkaga o‘xshashi kerak edi: taglik egri chizig‘i, choklar, iplar.',
+      'Har qanday rang tanlanganda ham sahifadagi yozuv o‘qilishi shart.',
+      'Telefonda bitta barmoq ham sahifani suradi, ham krossovkani aylantiradi. Ikkalasi bir-biriga xalaqit bermasligi kerak.',
+    ],
+    features: [
+      'Krossovkani barmoq yoki sichqoncha bilan aylantirish',
+      'To‘rtta tayyor rang',
+      'Har bir qismni alohida bo‘yash',
+      'Sahifa surilganda ochiladigan olti qatlam',
+      'Oyoq uzunligidan EU o‘lchamini topish',
+      'WebGL’siz ham ishlaydi',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Interaktiv 3D',
+      },
+      {
+        label: 'Hajm',
+        value: 'Dizayn va dasturlash',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture:
+      'Freymvorksiz TypeScript va Three.js. Model, bo‘yoq va yorug‘lik sahifaning o‘z kodida turadi.',
+    captions: [
+      'Rang tanlanganda sahifaning o‘zi ham shu rangga o‘tadi.',
+      'Sahifani sursangiz, krossovka olti qatlamga ochiladi.',
+      'Telefonda ham barmoq bilan aylanadi.',
+    ],
+  },
+  mebel: {
+    summary:
+      'Mebel ustaxonasi uchun sayt va Telegram bot. Katalogni usta botdan yuritadi, sayt o‘zi yangilanadi.',
+    statement:
+      'Ustaning kompyuter oldida o‘tirishga vaqti yo‘q. Shuning uchun boshqaruv paneli o‘rnida Telegram turibdi.',
+    overview:
+      'Usta Mebel ikki qismdan iborat: ishlarni ko‘rsatadigan sayt va buyurtma oladigan Telegram bot. Ega botga nom, narx va rasmlarni yuboradi, mebel saytda ham, botda ham paydo bo‘ladi.',
+    problem:
+      'Kichik ustaxonaga yana bitta boshqaruv paneli kerak emas. Uni o‘rganish kerak, telefonda noqulay, oxiri hech kim yangilamay qo‘yadi.',
+    solution:
+      'Ega hamma narsani har kuni ochadigan ilovasida boshqaradi. Bot egani telefon raqamidan taniydi va unga boshqaruv menyusini ochadi. Mijozlar esa katalogni ko‘rib, ismi va raqamini qoldiradi.',
+    role: 'Full-stack: sayt, bot, API va ma’lumotlar bazasi.',
+    process: [
+      'Bot va API bitta jarayonda, bitta baza bilan ishlaydi. Ikki joyni bir-biriga moslab yurish kerak emas.',
+      'Har bir rasm ikki ko‘rinishda saqlanadi: botda tez javob berish uchun Telegram’ning o‘z nusxasi va sayt uchun alohida fayl.',
+      'Mahsulot, rang, narx, xaritadagi manzil va ish vaqti botning o‘zidan tahrirlanadi.',
+    ],
+    challenges: [
+      'Bosh sahifani sursangiz, shkaf qismlarga ajraladi. Bu canvas’da chiziladigan 95 ta kadr va u silliq ishlashi kerak.',
+      'Ega ham, mijoz ham bitta botdan foydalanadi. Har bir menyu kim yozayotganiga qarab ochiladi.',
+      'Mahsulot qo‘shish suhbatga o‘xshaydi: turkum, nom, narx, ranglar, rasmlar. Rasmlar bittalab kelganda ham bot qaysi qadamda ekanini unutmaydi.',
+    ],
+    features: [
+      'Turkumlarga ajratilgan katalog',
+      'Rasm, narx va ranglari bilan mahsulot sahifasi',
+      'Bot orqali buyurtma',
+      'Telegram ichidagi boshqaruv menyusi',
+      'Ustaxona manzili xaritada',
+      'O‘zbek va rus tillaridagi bot',
+    ],
+    results: [
+      {
+        label: 'Hajm',
+        value: 'Sayt va Telegram bot',
+      },
+      {
+        label: 'Yo‘nalish',
+        value: 'Oson boshqarish',
+      },
+      {
+        label: 'Holat',
+        value: 'Yakunlangan',
+      },
+    ],
+    architecture:
+      'React va Vite’dagi sayt ma’lumotni Express API’dan oladi. Telegraf’da yozilgan bot o‘sha MongoDB bazasiga yozadi.',
+    captions: ['Sahifani sursangiz, shkaf qismlarga ajraladi.'],
+  },
+  choynak: {
+    summary:
+      'Hozir nima tayyor ekanini ko‘rsatadigan choyxona sayti. Foni kun davomida to‘qlashib boradigan choy rangida.',
+    statement:
+      'Choyxonada menyu so‘ralmaydi, «nima tayyor?» deb so‘raladi. Sayt birinchi bo‘lib shunga javob beradi.',
+    overview:
+      'Qirq choynak o‘ylab topilgan choyxona uchun sayt. Ertalab nonushtani, tushda oshni, keyin choy va olovdagi taomlarni ko‘rsatadi. Fon esa soat sayin to‘qlashadi: ko‘k choydan to‘q qora choygacha.',
+    problem:
+      'Restoran menyusi odatda hammasini birdan ko‘rsatadi: soat ikkida tugab bo‘lgan taomni ham, faqat kechqurun tayyor bo‘ladiganini ham.',
+    solution:
+      'Sahifa soatga qaraydi va aynan hozir beriladigan taomlarni ko‘rsatadi. Kun chizig‘ini surib, boshqa soatni ham ko‘rish mumkin. Stol zal xaritasidan tanlanadi, band yoki kichik stollar esa tanlanmaydi.',
+    role: 'Dizayn, rasmlar va dasturlash.',
+    process: [
+      'Kunning har bir bo‘lagiga choy rangini tanladim va orasini silliq o‘tadigan qildim.',
+      'Likopchalar va choynakni kod bilan SVG qilib chizdim. Ular har qanday ekranda tiniq va deyarli og‘irligi yo‘q.',
+      'Har bir soatda yozuv o‘qilishini avtomatik test bilan tekshirdim.',
+    ],
+    challenges: [
+      'Fon och sariqdan deyarli qoragacha o‘zgaradi, yozuv esa har bir bosqichda o‘qilishi shart.',
+      'Tun ham haqiqiy holat: sayt bo‘sh menyu o‘rniga qachon ochilishini aytadi.',
+      'Zal xaritasi klaviatura bilan ham, tor telefon ekranida ham ishlashi kerak edi.',
+    ],
+    features: [
+      'Soatga qarab menyu',
+      'Kun chizig‘i: nonushta, osh, choy, olov',
+      'Vaqtga qarab o‘zgaradigan choy rangi',
+      'Zal xaritasidan stol tanlash',
+      'Telefon raqamini har xil yozilishda tushunadi',
+      'Klaviatura bilan boshqarish',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Jonli menyu',
+      },
+      {
+        label: 'Hajm',
+        value: 'Dizayn va dasturlash',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture:
+      'Vue 3, TypeScript va Vite. Ish vaqti, menyu va bo‘sh stollar alohida funksiyalarda, ularning o‘z testlari bor.',
+    captions: [
+      'Kechki yetti: fon to‘q choy rangida, menyuda olovdagi taomlar.',
+      'Stol zal xaritasidan tanlanadi.',
+      'Telefon ekranida kunning turli soatlari.',
+    ],
+  },
+  schoolfunds: {
+    summary:
+      'Maktab fondi va o‘quv markazlari uchun boshqaruv tizimi: to‘lovlar, davomat, dars jadvali, kassa va Telegram’dagi ota-onalar.',
+    statement:
+      'Kim to‘ladi, kim qarzdor, kassada qancha pul bor? Lumo bu savollarga bir qarashda javob beradi.',
+    overview:
+      'Lumo ikki rejimda ishlaydi. Maktab sinfi uchun oylik fond to‘lovlari va xarajatlarini yuritadi. O‘quv markazi uchun esa to‘liq tizim: guruhlar, davomat, baholar, dars jadvali, xodimlar, maosh va filiallar.',
+    problem:
+      'Sinf fondi odatda daftarda, o‘quv markazi esa bir nechta jadvalda yuritiladi. Ota-ona qarzni oy oxirida biladi, direktor kassadagi farqni kech ko‘radi, o‘qituvchi esa bir xil savollarga qayta-qayta javob beradi.',
+    solution:
+      'Hamma yozuv bitta joyda, har kim faqat o‘ziga tegishlisini ko‘radi. Ota-ona to‘lov va darslarni Telegram ichida kuzatadi. Direktorga kechqurun faqat e’tibor talab qiladigan narsa bo‘lsa xabar boradi.',
+    role: 'Full-stack: API, ma’lumotlar modeli, boshqaruv paneli, Telegram bot va Mini App.',
+    process: [
+      'Bo‘sh vaqtlar bazaga yozilmaydi, har safar dars jadvalidan hisoblanadi. Jadval o‘zgarsa, eskirgan ma’lumot qolmaydi.',
+      'Asosiy mantiq bazadan ajratilgan sof funksiyalarda turadi, uni 600 dan ortiq avtomatik test tekshiradi.',
+      'Kunlik xabar standart holda faqat muammo bo‘lganda keladi. Har kuni «hammasi joyida» deb yozilsa, uni tez orada hech kim o‘qimay qo‘yadi.',
+    ],
+    challenges: [
+      'Naqd pul qo‘ldan qo‘lga o‘tadi. Topshirish ikkinchi tomon tasdiqlamaguncha ochiq turadi, summa farq qilsa, ikkala son ham saqlanadi.',
+      'O‘quvchi do‘sti yuborgan rasm bilan «keldim» deya olmasligi kerak. Shuning uchun QR-kod har 10 soniyada yangilanadi.',
+      'Bitta bo‘sh vaqtni ikki kishi bir paytda band qilishi mumkin. Bazadagi noyob indeks faqat bittasini o‘tkazadi.',
+    ],
+    features: [
+      'Oylik to‘lovlar va qarzdorlik',
+      'Davomat, baholar va uy vazifasi',
+      'Dars jadvali, xonalar va filiallar',
+      'Kassa, xarajatlar va maosh',
+      'Rollar va ruxsatlar',
+      'Ota-onalar uchun Telegram bot va Mini App',
+      'Excel va Word hisobotlari',
+      'O‘zbek, rus va ingliz tillari',
+    ],
+    results: [
+      {
+        label: 'Avtomatik testlar',
+        value: '600+',
+      },
+      {
+        label: 'Hajm',
+        value: 'Full-stack, ikki rejim',
+      },
+      {
+        label: 'Holat',
+        value: 'Rivojlanmoqda',
+      },
+    ],
+    architecture:
+      'Vue 3 va Pinia’dagi panel Express API bilan ishlaydi, ma’lumotlar MongoDB’da turadi. Telegram bot, ota-onalar uchun Mini App va vaqti kelganda yuboriladigan eslatmalar shu API ustiga qurilgan.',
+    captions: [
+      'Direktor sahifasi: tushum, davomat va qarzdorlar bir ekranda. Rasmlardagi ism va summalar namuna.',
+      'Yangi mijozlar doskasi: qiziqqan odam yozilgunicha qaysi bosqichda turgani ko‘rinadi.',
+      'Haftalik jadvalda guruh, ustoz va xona birga turadi.',
+      'Ota-ona va o‘quvchi uchun Telegram ilovasi: baholar, qo‘shimcha darsga yozilish, davomat.',
+      'Kirish sahifasi: tizim nima qilishini birinchi ekranning o‘zi tushuntiradi.',
+    ],
+  },
+  ottiz: {
+    summary:
+      'Savoldan boshlanadigan stomatologiya sayti: qaysi tishingiz og‘riyapti? Tishni bosing, davolash va narxni ko‘ring.',
+    statement: 'Bemor davolashning nomini bilmaydi. U faqat qayeri og‘riyotganini biladi.',
+    overview:
+      'O‘ttiz ikki sahifasi 32 ta tish xaritasidan boshlanadi. Og‘riyotgan tishni bosasiz, nima sezayotganingizni tanlaysiz va sayt ehtimoliy davolashni, narx oralig‘ini hamda bo‘sh qabul vaqtlarini ko‘rsatadi.',
+    problem:
+      'Klinika saytlari xizmatlarni tibbiy nomi bilan sanab chiqadi. Tishi og‘riyotgan odam qaysi biri kerakligini bilmaydi: yo qo‘ng‘iroq qiladi, yo saytdan chiqib ketadi.',
+    solution:
+      'Ro‘yxat teskari aylantirildi: avval tish va shikoyat, keyin davolash. Javob tishning turiga ham bog‘liq. Narx esa shifokor ko‘rmaguncha oraliq ko‘rinishida beriladi.',
+    role: 'Dizayn va dasturlash.',
+    process: [
+      'Ranglar uchun bitta qoida oldim: ko‘k faqat bemor belgilagan joyda chiqadi. Tish shifokori tishlatadigan ko‘k qog‘ozdan olingan fikr.',
+      'Har bir tishni alohida shakl qilib chizdim: old tish, qoziq va jag‘ tishlari bir-biridan farq qiladi.',
+      'Maslahat, narx va bo‘sh vaqtlarni alohida funksiyalarga ajratib, testlar yozdim.',
+    ],
+    challenges: [
+      'Og‘iz xaritasi barmoq, sichqoncha va klaviatura bilan birdek ishlashi kerak edi.',
+      'O‘tib ketgan soat ham, yakshanba ham hech qachon taklif qilinmasligi shart.',
+      'Telefon raqamini odamlar har xil yozadi. Hammasini to‘g‘ri tushunish kerak.',
+    ],
+    features: [
+      '32 tishli interaktiv xarita',
+      'Tish va shikoyatga qarab maslahat',
+      'Narx oralig‘i',
+      'Bo‘sh kun va soatlar',
+      'Klaviatura bilan boshqarish',
+      'Telefonga mos ko‘rinish',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Bemorga tushunarli til',
+      },
+      {
+        label: 'Hajm',
+        value: 'Dizayn va dasturlash',
+      },
+      {
+        label: 'Holat',
+        value: 'Tayyor konsept',
+      },
+    ],
+    architecture: 'Freymvorksiz TypeScript va SVG, Vite bilan yig‘ilgan.',
+    captions: [
+      'Tish tanlangach, davolash va narx oralig‘i shu yerning o‘zida chiqadi.',
+      'Qabulga yozilish: o‘tib ketgan soatlar umuman taklif qilinmaydi.',
+      'Telefonda ham shu xarita.',
+    ],
+  },
+  unitedoils: {
+    summary:
+      'Moy almashtirish shoxobchalari tarmog‘i uchun landing: xizmatlar, mahsulotlar va hamma filiallar bitta sahifada.',
+    statement:
+      'Moy almashtirishni odam ko‘pincha mashinada o‘tirib qidiradi. Sahifa darrov javob berishi kerak: nima, qayerda, qanday bog‘lanaman?',
+    overview:
+      'United Oils moy almashtirish tarmog‘i uchun bir sahifali sayt. Sahifa surilganda harakatlanadigan dvigatel manzarasi bilan ochiladi, keyin xizmatlar, mahsulotlar va filiallar ro‘yxati keladi.',
+    problem:
+      'Manzili ko‘p tarmoqni bitta xabarda tushuntirish qiyin. Mijozga kompaniya haqidagi uzun matn emas, eng yaqin filial kerak.',
+    solution:
+      'Hamma narsa bitta sahifada, savollar kelish tartibida: nega aynan shu yer, qanday xizmatlar bor, qaysi moylar, qayerda. Har bir filial xaritada bir bosishda ochiladi.',
+    role: 'Frontend: sahifa tuzilishi, animatsiya va qidiruv tizimlariga tayyorlash.',
+    process: [
+      'Birinchi ekran videoni emas, oldindan yuklangan 37 ta kadrni ko‘rsatadi. Sahifani sursangiz, ular ham harakatlanadi.',
+      'Mahsulotlar slayderidagi matn doim joyida turadi, faqat ko‘rinishi o‘zgaradi. Shuning uchun almashganda sakramaydi.',
+      'Sayt xaritasi, robots.txt va brend uslubidagi 404 sahifa yig‘ish paytida o‘zi yaratiladi.',
+    ],
+    challenges: [
+      'Kadrlar og‘ir, sahifa esa telefonda ham tez ochilishi kerak edi.',
+      'Bir sahifada ko‘p filialni shunday ko‘rsatish kerakki, kerakligi darrov topilsin.',
+      'Qora va tilla ranglarda yozuv chiroyli bo‘lishi bilan birga oson o‘qilishi ham shart.',
+    ],
+    features: [
+      'Sahifa surilganda harakatlanadigan bosh ekran',
+      'Oltita xizmat tavsifi',
+      'Hajmli mahsulotlar slayderi',
+      'Xaritaga ochiladigan filiallar ro‘yxati',
+      'Qidiruv tizimlari uchun tuzilgan ma’lumot',
+      'Telegram va Facebook uchun ulashish rasmi',
+    ],
+    results: [
+      {
+        label: 'Yo‘nalish',
+        value: 'Biznes landing',
+      },
+      {
+        label: 'Hajm',
+        value: 'Frontend loyiha',
+      },
+      {
+        label: 'Holat',
+        value: 'Yakunlangan',
+      },
+    ],
+    architecture:
+      'Vue 3 va Vite. Alohida server yo‘q: matn, xizmatlar va filiallar sahifaning o‘z fayllarida turadi.',
+    captions: [
+      'Mahsulotlar slayderi: tanlangan moy oldinga chiqadi.',
+      'Filiallar chizig‘i: birini bossangiz, xaritaga havola ochiladi.',
+    ],
+  },
   postapp: {
     summary: 'Kontent ortgani sayin ham tez qoladigan lentali ijtimoiy nashr ilovasi.',
     statement: 'Lentani qurish oson, uni tez saqlab qolish qiyin.',
@@ -65,49 +442,23 @@ export const uzProjects: MessageSchema['projects'] = {
       'Izohlar va reaksiyalar',
     ],
     results: [
-      { label: 'Yo‘nalish', value: 'Lenta tezligi' },
-      { label: 'Hajm', value: 'Full-stack loyiha' },
-      { label: 'Holat', value: 'Yakunlangan' },
+      {
+        label: 'Yo‘nalish',
+        value: 'Lenta tezligi',
+      },
+      {
+        label: 'Hajm',
+        value: 'Full-stack loyiha',
+      },
+      {
+        label: 'Holat',
+        value: 'Yakunlangan',
+      },
     ],
     architecture:
       'Kursor sahifalashli Express + MongoDB API, normallashtirilgan Pinia keshli Vue 3 frontend bilan ishlaydi.',
+    captions: [],
   },
-
-  schoolfunds: {
-    summary: 'Maktablar uchun to‘lov va qarzdorlik hisobi — kengaymay qolgan jadvallar o‘rniga.',
-    statement: 'Pul yozuvlari aniq bo‘lishi shart. Shu cheklov barcha qarorlarni belgiladi.',
-    overview:
-      'SchoolFunds o‘quvchilar to‘lovlari, tushumlar va qarzdorlikni kuzatadi va ma’muriyatga qo‘lda solishtiriladigan jadval o‘rniga jonli manzarani beradi.',
-    problem:
-      'Jadvaldagi to‘lov hisobi hajm oshgach buziladi: o‘zgarishlar tarixi yo‘q, huquqlar yo‘q va «kim qancha qarzdor» degan savolga ishonchli javob yo‘q.',
-    solution:
-      'Faqat qo‘shiladigan to‘lov tarixiga ega relatsion model: balans tahrirlanmaydi, balki hisoblanadi va har bir o‘zgarish kuzatiladi.',
-    role: 'Full-stack — ma’lumotlar bazasi sxemasi, backend mantiqi va admin interfeysi.',
-    challenges: [
-      'Qisman to‘lov, qaytarish va tuzatishlarni tarixni yo‘qotmasdan modellashtirish.',
-      'Butun o‘quv yili yozuvlarida ham tez ishlaydigan hisobot so‘rovlari.',
-      'Texnik bo‘lmagan xodim o‘rgatishsiz ishlata oladigan interfeys.',
-    ],
-    process: [
-      'Sxemani o‘zgarmas tranzaksiyalar va hisoblanadigan balans atrofida qurdim.',
-      'Jamlamani klientda hisoblash o‘rniga indekslangan hisobot so‘rovlarini qo‘shdim.',
-      'Admin interfeysini kam sonli, tushunarli amalli ekranlar bilan cheklab qo‘ydim.',
-    ],
-    features: [
-      'O‘quvchi va sinf yozuvlari',
-      'Kuzatiladigan to‘lov tarixi',
-      'Qarzdorlik hisoboti',
-      'Rolga asoslangan admin kirish',
-    ],
-    results: [
-      { label: 'Yo‘nalish', value: 'Ma’lumot ishonchliligi' },
-      { label: 'Hajm', value: 'Full-stack loyiha' },
-      { label: 'Holat', value: 'Yakunlangan' },
-    ],
-    architecture:
-      'O‘zgarmas to‘lov yozuvlari va hisoblanadigan balansli PostgreSQL sxemasi Node REST API orqali Vue admin klientiga uzatiladi.',
-  },
-
   ecobazar: {
     summary: 'Ko‘rish va sotib olishga moslab qurilgan organik mahsulotlar do‘koni.',
     statement: 'Do‘kon — katalog kiyimidagi konversiya yo‘li.',
@@ -135,45 +486,20 @@ export const uzProjects: MessageSchema['projects'] = {
       'Buyurtma jarayoni',
     ],
     results: [
-      { label: 'Yo‘nalish', value: 'Konversiya jarayoni' },
-      { label: 'Hajm', value: 'Frontend loyiha' },
-      { label: 'Holat', value: 'Yakunlangan' },
+      {
+        label: 'Yo‘nalish',
+        value: 'Konversiya jarayoni',
+      },
+      {
+        label: 'Hajm',
+        value: 'Frontend loyiha',
+      },
+      {
+        label: 'Holat',
+        value: 'Yakunlangan',
+      },
     ],
     architecture: '',
-  },
-
-  gymate: {
-    summary: 'Mashg‘ulotni yozib qo‘yish tashlab ketishdan tezroq bo‘lgan trening kuzatuvchisi.',
-    statement:
-      'Agar bitta yondashuvni yozish bir necha soniyadan ko‘p vaqt olsa, hech kim yozmaydi.',
-    overview:
-      'Gymate — kiritish tezligi atrofida qurilgan mashg‘ulot kuzatuvchisi: mashg‘ulotni rejalashtiring, mashqlar orasida yondashuvlarni yozing va o‘sishni kuzating.',
-    problem:
-      'Fitnes ilovalari foydalanuvchidan aynan u eng kam xohlagan paytda ko‘p ma’lumot so‘raydi — mashg‘ulot o‘rtasida, bir qo‘lda, shoshib.',
-    solution:
-      'Kiritish oxirgi mashg‘ulotdan avtomatik to‘ldiriladi, shuning uchun yondashuv bir teginish. Qolgani — tarix, grafiklar, rejalashtirish — shu tez yo‘lning orqasida.',
-    role: 'Full-stack — mahsulot dizayni, API va frontend.',
-    challenges: [
-      'Asosiy kiritishni telefonda bir qo‘lda yetadigan qilib joylashtirish.',
-      'Rejim o‘zgarganda ham ma’noli qoladigan o‘sish kuzatuvi.',
-      'Aloqa yomon zalda oflayn ishlash.',
-    ],
-    process: [
-      'Avval yozib qo‘yish ekranini loyihalashtirdim, qolgan mahsulotni uning atrofida qurdim.',
-      'Faol mashg‘ulotni lokal keshladim — uzilgan aloqa hech qachon yondashuvni yo‘qotmaydi.',
-      'Grafiklarni odamlar haqiqatan so‘raydigan ikki savol bilan cheklab qo‘ydim: ko‘proq ko‘taryapmanmi va muntazam kelyapmanmi.',
-    ],
-    features: [
-      'Mashg‘ulot rejasi va shablonlar',
-      'Aqlli standart qiymatlar bilan tez yozuv',
-      'Progress tarixi va grafiklar',
-      'Oflayn ishlaydigan mashg‘ulotlar',
-    ],
-    results: [
-      { label: 'Yo‘nalish', value: 'Kiritish tezligi' },
-      { label: 'Hajm', value: 'Full-stack loyiha' },
-      { label: 'Holat', value: 'Jarayonda' },
-    ],
-    architecture: '',
+    captions: [],
   },
 }

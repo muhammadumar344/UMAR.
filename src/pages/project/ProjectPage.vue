@@ -86,6 +86,14 @@ useGsap(article, ({ gsap, self }) => {
   )
 })
 
+/** Pictures with their captions. The caption also serves as the alt text. */
+const pictures = computed(() =>
+  (project.value?.gallery ?? []).map((image, index) => ({
+    src: image.src,
+    caption: content.value?.captions?.[index] ?? image.alt,
+  })),
+)
+
 const links = computed(() => {
   const current = project.value
   if (!current) return []
@@ -95,6 +103,7 @@ const links = computed(() => {
       ? { label: t('project.liveWebsite'), url: current.liveUrl, icon: 'external-link' }
       : null,
     current.repoUrl ? { label: t('project.github'), url: current.repoUrl, icon: 'github' } : null,
+    current.figmaUrl ? { label: t('project.figma'), url: current.figmaUrl, icon: 'figma' } : null,
   ].filter((link) => link !== null)
 })
 </script>
@@ -144,12 +153,19 @@ const links = computed(() => {
             {{ t(`project.category.${project.category}`) }}
           </BaseBadge>
           <BaseBadge tone="neutral" size="sm">{{ project.year }}</BaseBadge>
+          <BaseBadge v-if="project.concept" tone="warning" size="sm">
+            {{ t('project.concept') }}
+          </BaseBadge>
         </div>
 
         <h1 class="text-display mt-6 font-semibold text-balance text-ink">{{ project.name }}</h1>
 
         <p class="text-lead mt-6 max-w-2xl text-pretty text-muted">
           {{ project.hasCaseStudy ? content?.statement : content?.summary }}
+        </p>
+
+        <p v-if="project.concept" class="mt-4 max-w-2xl text-sm text-faint">
+          {{ t('project.conceptNote') }}
         </p>
 
         <div v-if="links.length > 0" class="mt-9 flex flex-wrap gap-3">
@@ -191,55 +207,6 @@ const links = computed(() => {
               <ScrollReveal>
                 <h2 class="text-h3 font-semibold text-ink">{{ t('project.solution') }}</h2>
                 <p class="text-lead mt-4 text-pretty text-muted">{{ content?.solution }}</p>
-              </ScrollReveal>
-
-              <ScrollReveal>
-                <h2 class="text-h3 font-semibold text-ink">{{ t('project.process') }}</h2>
-                <ol class="mt-6 flex flex-col gap-5">
-                  <li
-                    v-for="(step, index) in content?.process ?? []"
-                    :key="index"
-                    class="flex gap-5 border-l border-line pl-5"
-                  >
-                    <span class="font-mono text-sm text-accent">
-                      {{ String(index + 1).padStart(2, '0') }}
-                    </span>
-                    <p class="text-muted">{{ step }}</p>
-                  </li>
-                </ol>
-              </ScrollReveal>
-
-              <ScrollReveal>
-                <h2 class="text-h3 font-semibold text-ink">{{ t('project.challenges') }}</h2>
-                <ul class="mt-6 flex flex-col gap-4">
-                  <li
-                    v-for="(challenge, index) in content?.challenges ?? []"
-                    :key="index"
-                    class="flex gap-4"
-                  >
-                    <AppIcon name="circle-alert" :size="18" class="mt-0.5 shrink-0 text-warning" />
-                    <p class="text-muted">{{ challenge }}</p>
-                  </li>
-                </ul>
-              </ScrollReveal>
-
-              <ScrollReveal>
-                <h2 class="text-h3 font-semibold text-ink">{{ t('project.features') }}</h2>
-                <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-                  <li v-for="feature in content?.features ?? []" :key="feature" class="flex gap-3">
-                    <AppIcon name="check" :size="18" class="mt-0.5 shrink-0 text-positive" />
-                    <p class="text-muted">{{ feature }}</p>
-                  </li>
-                </ul>
-              </ScrollReveal>
-
-              <ScrollReveal v-if="content?.architecture">
-                <h2 class="text-h3 font-semibold text-ink">{{ t('project.architecture') }}</h2>
-                <p
-                  class="mt-4 rounded-xl border border-line bg-surface p-6 font-mono text-sm leading-relaxed text-muted"
-                >
-                  {{ content.architecture }}
-                </p>
               </ScrollReveal>
             </template>
 
@@ -283,6 +250,94 @@ const links = computed(() => {
             </div>
           </aside>
         </div>
+      </div>
+
+      <!-- Pictures: the first takes the whole row, the rest go in pairs -->
+      <section
+        v-if="pictures.length > 0"
+        class="container-page pb-(--spacing-section)"
+        aria-labelledby="gallery-heading"
+      >
+        <h2 id="gallery-heading" class="text-h3 font-semibold text-ink">
+          {{ t('project.gallery') }}
+        </h2>
+        <div class="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
+          <ScrollReveal
+            v-for="picture in pictures"
+            :key="picture.src"
+            class="md:first:col-span-2 md:last:even:col-span-2"
+          >
+            <figure>
+              <img
+                :src="picture.src"
+                :alt="picture.caption"
+                width="1800"
+                height="1125"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[16/10] w-full rounded-2xl border border-line object-cover"
+              />
+              <figcaption class="mt-4 max-w-2xl text-sm text-muted">
+                {{ picture.caption }}
+              </figcaption>
+            </figure>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <!-- How it was made -->
+      <div
+        v-if="project.hasCaseStudy"
+        class="container-page grid gap-x-20 gap-y-14 pb-(--spacing-section) lg:grid-cols-2"
+      >
+        <ScrollReveal>
+          <h2 class="text-h3 font-semibold text-ink">{{ t('project.process') }}</h2>
+          <ol class="mt-6 flex flex-col gap-5">
+            <li
+              v-for="(step, index) in content?.process ?? []"
+              :key="index"
+              class="flex gap-5 border-l border-line pl-5"
+            >
+              <span class="font-mono text-sm text-accent">
+                {{ String(index + 1).padStart(2, '0') }}
+              </span>
+              <p class="text-muted">{{ step }}</p>
+            </li>
+          </ol>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <h2 class="text-h3 font-semibold text-ink">{{ t('project.challenges') }}</h2>
+          <ul class="mt-6 flex flex-col gap-4">
+            <li
+              v-for="(challenge, index) in content?.challenges ?? []"
+              :key="index"
+              class="flex gap-4"
+            >
+              <AppIcon name="circle-alert" :size="18" class="mt-0.5 shrink-0 text-warning" />
+              <p class="text-muted">{{ challenge }}</p>
+            </li>
+          </ul>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <h2 class="text-h3 font-semibold text-ink">{{ t('project.features') }}</h2>
+          <ul class="mt-6 flex flex-col gap-4">
+            <li v-for="feature in content?.features ?? []" :key="feature" class="flex gap-3">
+              <AppIcon name="check" :size="18" class="mt-0.5 shrink-0 text-positive" />
+              <p class="text-muted">{{ feature }}</p>
+            </li>
+          </ul>
+        </ScrollReveal>
+
+        <ScrollReveal v-if="content?.architecture">
+          <h2 class="text-h3 font-semibold text-ink">{{ t('project.architecture') }}</h2>
+          <p
+            class="mt-4 rounded-xl border border-line bg-surface p-6 font-mono text-sm leading-relaxed text-muted"
+          >
+            {{ content.architecture }}
+          </p>
+        </ScrollReveal>
       </div>
 
       <!-- Next project (spec 19) -->
