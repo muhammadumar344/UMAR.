@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useRequestStore } from '@features/project-request'
 import { requestService } from '@shared/api'
+import { CertificatesPanel, VideosPanel } from '@features/content-admin'
 import { PublishProjectModal } from '@features/portfolio-publish'
 import { isApiMissing, portfolioService, setAdminPassword } from '@shared/api'
 import type { ProjectRequest, RequestStatus } from '@shared/types'
@@ -26,6 +27,9 @@ import { BaseBadge, BaseButton, BaseInput, BaseModal, BaseSelect, SectionHeading
 const { t } = useI18n()
 const requestStore = useRequestStore()
 const { items, isLoading, countByStatus } = storeToRefs(requestStore)
+
+const sections = ['requests', 'videos', 'certificates'] as const
+const section = ref<(typeof sections)[number]>('requests')
 
 const activeStatus = ref<RequestStatus | 'all'>('all')
 const selected = ref<ProjectRequest | null>(null)
@@ -197,6 +201,33 @@ onMounted(async () => {
     </div>
 
     <div v-else class="container-page">
+      <div
+        class="mb-12 flex gap-7 overflow-x-auto border-b border-line"
+        role="group"
+        :aria-label="t('admin.tabs.label')"
+      >
+        <button
+          v-for="name in sections"
+          :key="name"
+          type="button"
+          class="border-b py-3 text-sm whitespace-nowrap transition-colors duration-200"
+          :class="
+            section === name
+              ? 'border-accent text-ink'
+              : 'border-transparent text-muted hover:text-ink'
+          "
+          :aria-pressed="section === name"
+          @click="section = name"
+        >
+          {{ t(`admin.tabs.${name}`) }}
+        </button>
+      </div>
+
+      <VideosPanel v-if="section === 'videos'" />
+      <CertificatesPanel v-else-if="section === 'certificates'" />
+    </div>
+
+    <div v-if="isUnlocked && section === 'requests'" class="container-page">
       <SectionHeading
         :eyebrow="t('admin.eyebrow')"
         :title="t('admin.title')"

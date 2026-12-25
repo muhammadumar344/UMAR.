@@ -10,7 +10,8 @@ export interface ApiError {
   message: string
 }
 
-export type ApiErrorCode = 'not_found' | 'validation' | 'storage' | 'network' | 'unknown'
+export type ApiErrorCode =
+  'not_found' | 'validation' | 'storage' | 'network' | 'unauthorized' | 'unknown'
 
 export const ok = <T>(data: T): ApiResult<T> => ({ ok: true, data })
 

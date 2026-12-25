@@ -25,6 +25,12 @@ export const routes: RouteRecordRaw[] = [
     meta: { titleKey: 'nav.work', descriptionKey: 'work.pageSubtitle' },
   },
   {
+    path: '/videos',
+    name: 'videos',
+    component: () => import('@pages/videos/VideosPage.vue'),
+    meta: { titleKey: 'videos.eyebrow', descriptionKey: 'videos.subtitle' },
+  },
+  {
     path: '/services',
     name: 'services',
     component: () => import('@pages/services/ServicesPage.vue'),
@@ -35,6 +41,12 @@ export const routes: RouteRecordRaw[] = [
     name: 'about',
     component: () => import('@pages/about/AboutPage.vue'),
     meta: { titleKey: 'nav.about', descriptionKey: 'hero.subtext' },
+  },
+  {
+    path: '/resume',
+    name: 'resume',
+    component: () => import('@pages/resume/ResumePage.vue'),
+    meta: { titleKey: 'nav.resume', descriptionKey: 'resume.description' },
   },
   {
     path: '/contact',

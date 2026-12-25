@@ -36,7 +36,7 @@ export const hasAdminPassword = (): boolean => adminPassword.length > 0
 /** True when this origin has no serverless API (plain `vite dev`). */
 export const isApiMissing = (): boolean => apiMissing
 
-const adminHeaders = (): HeadersInit => ({
+export const adminHeaders = (): Record<string, string> => ({
   'content-type': 'application/json',
   'x-admin-password': adminPassword,
 })

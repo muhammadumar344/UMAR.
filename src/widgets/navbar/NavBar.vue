@@ -81,7 +81,7 @@ watch(
         <li v-for="item in navItems" :key="item.to">
           <RouterLink
             :to="item.to"
-            class="nav-link relative rounded-full px-4 py-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
+            class="nav-link relative rounded-full py-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
             active-class="is-active text-ink"
           >
             {{ t(`nav.${item.key}`) }}
@@ -135,6 +135,19 @@ watch(
   transform: translateX(-4px);
 }
 
+/* Seven links share a narrow laptop screen, so they stand closer together there. */
+.nav-link {
+  --pad: 0.625rem;
+
+  padding-inline: var(--pad);
+}
+
+@media (width >= 70rem) {
+  .nav-link {
+    --pad: 1rem;
+  }
+}
+
 /* Underline grows from the centre on hover, and stays put on the active route. */
 .nav-link::after {
   content: '';
@@ -150,7 +163,7 @@ watch(
 
 .nav-link:hover::after,
 .nav-link.is-active::after {
-  width: calc(100% - 2rem);
+  width: calc(100% - 2 * var(--pad));
 }
 
 @media (prefers-reduced-motion: reduce) {

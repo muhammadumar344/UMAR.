@@ -8,7 +8,9 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { key: 'home', to: '/' },
   { key: 'work', to: '/work' },
+  { key: 'videos', to: '/videos' },
   { key: 'services', to: '/services' },
   { key: 'about', to: '/about' },
+  { key: 'resume', to: '/resume' },
   { key: 'contact', to: '/contact' },
 ]

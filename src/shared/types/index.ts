@@ -25,5 +25,6 @@ export type {
   RequestOption,
   RequestStatus,
 } from './request'
+export type { Certificate, ContentKind, SiteContent, Video, VideoGroup } from './content.ts'
 export type { ApiError, ApiErrorCode, ApiResult } from './api'
 export { ok, fail } from './api'

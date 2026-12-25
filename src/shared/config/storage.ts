@@ -9,6 +9,7 @@ export const StorageKeys = {
   settings: `${prefix}:settings`,
   auth: `${prefix}:auth`,
   requestDraft: `${prefix}:request-draft`,
+  content: `${prefix}:content`,
 } as const
 
 export type StorageKey = (typeof StorageKeys)[keyof typeof StorageKeys]

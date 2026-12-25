@@ -2,6 +2,8 @@ export { storageService } from './storageService'
 export { projectService } from './projectService'
 export { portfolioService, toSlug } from './portfolioService'
 export { requestService, setAdminPassword, hasAdminPassword, isApiMissing } from './requestService'
+export { contentService } from './contentService'
+export { mediaService } from './mediaService'
 export { contactService } from './contactService'
 export type { ContactDraft } from './contactService'
 

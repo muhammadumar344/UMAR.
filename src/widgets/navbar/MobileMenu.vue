@@ -42,9 +42,9 @@ const transitionName = computed(() => (prefersReducedMotion.value ? 'menu-instan
     <div
       v-if="isMobileMenuOpen"
       id="mobile-menu"
-      class="fixed inset-0 z-30 flex flex-col bg-void lg:hidden"
+      class="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-void lg:hidden"
     >
-      <div class="container-page flex flex-1 flex-col justify-center gap-10 pt-18 pb-10">
+      <div class="container-page flex min-h-full flex-col justify-center gap-8 pt-18 pb-10">
         <ul class="flex flex-col gap-1">
           <li
             v-for="(item, index) in navItems"
@@ -56,7 +56,7 @@ const transitionName = computed(() => (prefersReducedMotion.value ? 'menu-instan
               <a
                 :href="item.to"
                 :aria-current="isExactActive ? 'page' : undefined"
-                class="group flex items-center gap-4 rounded-xl py-3 pr-3 pl-4 text-4xl font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] active:bg-white/[0.06]"
+                class="group flex items-center gap-4 rounded-xl py-2 pr-3 pl-4 text-3xl font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] active:bg-white/[0.06]"
                 :class="isExactActive ? 'text-ink' : 'text-muted'"
                 @click.prevent="go(item.to)"
               >
