@@ -19,6 +19,24 @@ const gallery = (slug: string, count: number): ProjectImage[] =>
  */
 export const projects: Project[] = [
   {
+    id: 'lumocrm',
+    slug: 'lumo-crm',
+    name: 'Lumo CRM',
+    category: 'Web Application',
+    year: '2026',
+    status: 'in-progress',
+    technologies: ['Vue', 'Express', 'MongoDB', 'Telegram Bot', 'Telegram Mini App'],
+    featured: true,
+    hasCaseStudy: true,
+    cover: {
+      src: '/projects/lumo-crm/cover.webp',
+      alt: 'Lumo CRM',
+    },
+    gallery: gallery('lumo-crm', 6),
+    liveUrl: 'https://lumocrm.onrender.com',
+    source: 'static',
+  },
+  {
     id: 'karvon',
     slug: 'karvon',
     name: 'Karvon',
@@ -182,7 +200,7 @@ export const projects: Project[] = [
     name: 'Lumo',
     category: 'Web Application',
     year: '2026',
-    status: 'in-progress',
+    status: 'completed',
     technologies: ['Vue', 'Express', 'MongoDB', 'Telegram Bot', 'Telegram Mini App'],
     featured: true,
     hasCaseStudy: true,
@@ -191,6 +209,7 @@ export const projects: Project[] = [
       alt: 'Lumo',
     },
     gallery: gallery('schoolfunds', 5),
+    liveUrl: 'https://schoolfonds.netlify.app',
     source: 'static',
   },
   {

@@ -419,20 +419,21 @@ export const enProjects = {
       'Different hours of the day on a phone.',
     ],
   },
-  schoolfunds: {
+  lumocrm: {
     summary:
-      'A management system for school class funds and learning centres: payments, attendance, timetable, cash desk and parents on Telegram.',
-    statement: 'Who has paid, who owes, how much is in the cash box? Lumo answers at a glance.',
+      'A management system for learning centres: attendance, timetable, payments and debts, cash desk, staff, and a Telegram app for parents.',
+    statement:
+      'The teacher marks attendance and the system does the rest. If a student misses a lesson, the parents hear about it on Telegram the same day.',
     overview:
-      'Lumo runs in two modes. For a school class it keeps monthly fund payments and expenses. For a learning centre it is the full system: groups, attendance, grades, timetable, staff, salaries and branches.',
+      'Lumo CRM runs a learning centre from a new client’s first message to the monthly report: client board, groups, timetable, attendance, grades, payments, cash desk, salaries and branches. Parents and students see their own part in an app inside Telegram.',
     problem:
-      'A class fund usually lives in a notebook and a learning centre in a pile of spreadsheets. Parents hear about a debt at the end of the month, the director notices a gap in the cash box too late, and teachers answer the same questions over and over.',
+      'In many centres attendance lives in a notebook, payments in a spreadsheet and new clients somewhere in the chats. Parents hear about a debt at the end of the month, the director notices a gap in the cash box too late, and nobody sees that a student is losing interest until they have left.',
     solution:
-      'Everything is recorded in one place and everyone sees only their own part. Parents follow payments and lessons inside Telegram. In the evening the director gets a message only if something needs attention.',
+      'Everything is entered once and the rest follows from it. When a student is marked absent, the parents get a message straight away. On Monday morning the director receives a list of students who may leave, and in the evening the cash desk writes only if something needs attention.',
     role: 'Full-stack: API, data model, admin panel, Telegram bot and Mini App.',
     process: [
+      'The look comes from a teacher’s register: squared paper, with today picked out in yellow marker.',
       'Free time slots are never stored. They are calculated from the timetable every time, so nothing goes stale when the timetable changes.',
-      'The core logic sits in pure functions, separate from the database, and more than 600 automated tests check it.',
       'By default the daily report is sent only when there is a problem. A message that says “all is well” every day is soon ignored.',
     ],
     challenges: [
@@ -441,36 +442,92 @@ export const enProjects = {
       'Two people can book the same free slot at the same moment. A unique index in the database lets only one of them through.',
     ],
     features: [
-      'Monthly payments and debts',
+      'Groups, students and timetable',
       'Attendance, grades and homework',
-      'Timetable, rooms and branches',
-      'Cash desk, expenses and salaries',
-      'Roles and permissions',
+      'Payments, debtors and cash desk',
+      'Staff, salaries and permissions',
+      'New client board and branches',
       'Telegram bot and Mini App for parents',
-      'Excel and Word reports',
+      'Excel and Word reports, lists imported from Excel',
       'Uzbek, Russian and English',
     ],
     results: [
       {
         label: 'Automated tests',
-        value: '600+',
+        value: '590+',
       },
       {
         label: 'Scope',
-        value: 'Full-stack, two modes',
+        value: 'Panel, API, bot, Mini App',
       },
       {
         label: 'Status',
-        value: 'In development',
+        value: 'Launching',
       },
     ],
     architecture:
-      'A Vue 3 and Pinia panel talks to an Express API over MongoDB. The Telegram bot, the parents’ Mini App and the scheduled reminders are built on the same API.',
+      'A Vue 3 and Pinia panel talks to an Express API over MongoDB. The Telegram bot, a separate lightweight Mini App for parents and the scheduled messages are built on the same API.',
     captions: [
-      'The director’s page: income, attendance and debtors on one screen. The names and sums in these pictures are made up.',
-      'The board of new enquiries shows which step each person has reached.',
+      'The director’s page: income, attendance, debtors and today’s lessons. The names and sums in these pictures are made up.',
+      'Attendance: one button marks everyone present, then only the absent and the late are changed.',
+      'The Telegram app for parents and students: attendance, booking an extra lesson, debt.',
+      'The new client board shows which step each person has reached.',
       'The weekly timetable keeps the group, the teacher and the room together.',
-      'The Telegram app for parents and students: grades, booking an extra lesson, attendance.',
+      'The register on the landing page can be tried out: change today’s mark and the message for the parents appears beside it.',
+    ],
+  },
+  schoolfunds: {
+    summary:
+      'Accounts for a school class fund: who has paid, what the money went on and how much is left. Parents see it through one link or on Telegram.',
+    statement: 'At the end of the year nobody should have to ask “where did our money go?”',
+    overview:
+      'Lumo helps a class teacher look after the class’s money: monthly payments, expenses, the money carried over from before and today’s balance. Parents follow their own child’s payments on Telegram and the class total in an open report.',
+    problem:
+      'The fund belongs to the parents, but one person collects it. When the accounts live in a notebook, every expense has to be explained in the group chat again and again.',
+    solution:
+      'The teacher drops one link into the class chat. It shows how much was collected this month, what it was spent on and what is left. There is nothing to sign up for, and there are no names on the page.',
+    role: 'Full-stack: API, data model, panel, open report page, Telegram bot and Mini App.',
+    process: [
+      'The open report holds only money and a count: “23 of 28 have paid”. It never shows who has not, because no child should be embarrassed in front of the class.',
+      'Money collected before the site existed is counted too. Without it the balance would look smaller than it really is.',
+      'The report is built as a separate, light page: parents open it on their phones, often on a slow connection.',
+    ],
+    challenges: [
+      'A link can end up with a stranger. So it can be replaced or closed at any moment, and it stops working by itself when the class is archived.',
+      'If more is spent than was collected, the balance goes below zero. Showing a zero instead would make the report lie.',
+      'Both parents can be connected to the same child. The payment confirmation goes to each of them.',
+    ],
+    features: [
+      'Classes and monthly payment sheets',
+      'Lists of who has and has not paid',
+      'Expenses and a balance for every class',
+      'An open report for parents, without names',
+      'Payment confirmations and a monthly reminder on Telegram',
+      'Telegram Mini App for parents',
+      'Excel and Word reports',
+      'Uzbek, Russian and English',
+    ],
+    results: [
+      {
+        label: 'Scope',
+        value: 'Panel, report, bot, Mini App',
+      },
+      {
+        label: 'What came next',
+        value: 'Lumo CRM',
+      },
+      {
+        label: 'Status',
+        value: 'In use',
+      },
+    ],
+    architecture:
+      'A Vue 3 and Pinia panel, a separately built report page and a Telegram Mini App share one Express API. The data is kept in MongoDB.',
+    captions: [
+      'The home page: money collected, expenses and the balance of every class. The names and sums in these pictures are made up.',
+      'Monthly payments: one press marks who has paid.',
+      'What parents see: the link from the class chat on the left, the Telegram app on the right.',
+      'Expenses: money carried over, collected and spent, class by class.',
       'The landing page: the first screen already explains what the system does.',
     ],
   },

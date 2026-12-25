@@ -17,7 +17,7 @@ export const resume = {
   ],
 
   /** Ids of the works made for real use, newest first. Concepts are not listed. */
-  works: ['schoolfunds', 'mebel', 'unitedoils', 'levelup', 'postapp', 'ecobazar'],
+  works: ['lumocrm', 'schoolfunds', 'mebel', 'unitedoils', 'levelup', 'postapp', 'ecobazar'],
 
   skills: [
     {

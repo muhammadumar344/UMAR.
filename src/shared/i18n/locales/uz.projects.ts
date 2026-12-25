@@ -420,21 +420,21 @@ export const uzProjects: MessageSchema['projects'] = {
       'Telefon ekranida kunning turli soatlari.',
     ],
   },
-  schoolfunds: {
+  lumocrm: {
     summary:
-      'Maktab fondi va o‘quv markazlari uchun boshqaruv tizimi: to‘lovlar, davomat, dars jadvali, kassa va Telegram’dagi ota-onalar.',
+      'O‘quv markazlari uchun boshqaruv tizimi: davomat, jadval, to‘lov va qarzlar, kassa, xodimlar, ota-onalar uchun esa Telegram ilovasi.',
     statement:
-      'Kim to‘ladi, kim qarzdor, kassada qancha pul bor? Lumo bu savollarga bir qarashda javob beradi.',
+      'Ustoz davomatni belgilaydi, qolganini tizim qiladi. O‘quvchi darsga kelmasa, ota-onasi buni o‘sha kuni Telegram’da biladi.',
     overview:
-      'Lumo ikki rejimda ishlaydi. Maktab sinfi uchun oylik fond to‘lovlari va xarajatlarini yuritadi. O‘quv markazi uchun esa to‘liq tizim: guruhlar, davomat, baholar, dars jadvali, xodimlar, maosh va filiallar.',
+      'Lumo CRM o‘quv markazini yangi mijozning birinchi xabaridan oylik hisobotgacha yuritadi: mijozlar doskasi, guruhlar, dars jadvali, davomat, baholar, to‘lovlar, kassa, maosh va filiallar. Ota-ona bilan o‘quvchi o‘ziga keragini Telegram ichidagi ilovada ko‘radi.',
     problem:
-      'Sinf fondi odatda daftarda, o‘quv markazi esa bir nechta jadvalda yuritiladi. Ota-ona qarzni oy oxirida biladi, direktor kassadagi farqni kech ko‘radi, o‘qituvchi esa bir xil savollarga qayta-qayta javob beradi.',
+      'Ko‘p markazda davomat daftarda, to‘lovlar jadvalda, yangi mijozlar esa yozishmalar orasida turadi. Ota-ona qarzni oy oxirida biladi, direktor kassadagi farqni kech ko‘radi, o‘quvchining sovib borayotgani esa u ketganidan keyin seziladi.',
     solution:
-      'Hamma yozuv bitta joyda, har kim faqat o‘ziga tegishlisini ko‘radi. Ota-ona to‘lov va darslarni Telegram ichida kuzatadi. Direktorga kechqurun faqat e’tibor talab qiladigan narsa bo‘lsa xabar boradi.',
+      'Har bir ish bir marta yoziladi, qolgani shundan kelib chiqadi. Kelmagan o‘quvchining ota-onasiga xabar darhol ketadi. Dushanba ertalab direktor ketib qolishi mumkin bo‘lgan o‘quvchilar ro‘yxatini oladi, kechqurun esa kassadan faqat e’tibor talab qiladigan narsa bo‘lsa xabar keladi.',
     role: 'Full-stack: API, ma’lumotlar modeli, boshqaruv paneli, Telegram bot va Mini App.',
     process: [
+      'Ko‘rinishini ustozning jurnalidan oldim: katakli qog‘oz va sariq marker bilan ajratilgan bugungi kun.',
       'Bo‘sh vaqtlar bazaga yozilmaydi, har safar dars jadvalidan hisoblanadi. Jadval o‘zgarsa, eskirgan ma’lumot qolmaydi.',
-      'Asosiy mantiq bazadan ajratilgan sof funksiyalarda turadi, uni 600 dan ortiq avtomatik test tekshiradi.',
       'Kunlik xabar standart holda faqat muammo bo‘lganda keladi. Har kuni «hammasi joyida» deb yozilsa, uni tez orada hech kim o‘qimay qo‘yadi.',
     ],
     challenges: [
@@ -443,37 +443,93 @@ export const uzProjects: MessageSchema['projects'] = {
       'Bitta bo‘sh vaqtni ikki kishi bir paytda band qilishi mumkin. Bazadagi noyob indeks faqat bittasini o‘tkazadi.',
     ],
     features: [
-      'Oylik to‘lovlar va qarzdorlik',
+      'Guruhlar, o‘quvchilar va dars jadvali',
       'Davomat, baholar va uy vazifasi',
-      'Dars jadvali, xonalar va filiallar',
-      'Kassa, xarajatlar va maosh',
-      'Rollar va ruxsatlar',
+      'To‘lovlar, qarzdorlar va kassa',
+      'Xodimlar, maosh va ruxsatlar',
+      'Yangi mijozlar doskasi va filiallar',
       'Ota-onalar uchun Telegram bot va Mini App',
-      'Excel va Word hisobotlari',
+      'Excel va Word hisobotlari, Excel’dan ro‘yxat yuklash',
       'O‘zbek, rus va ingliz tillari',
     ],
     results: [
       {
         label: 'Avtomatik testlar',
-        value: '600+',
+        value: '590+',
       },
       {
         label: 'Hajm',
-        value: 'Full-stack, ikki rejim',
+        value: 'Panel, API, bot, Mini App',
       },
       {
         label: 'Holat',
-        value: 'Rivojlanmoqda',
+        value: 'Ishga tushirilmoqda',
       },
     ],
     architecture:
-      'Vue 3 va Pinia’dagi panel Express API bilan ishlaydi, ma’lumotlar MongoDB’da turadi. Telegram bot, ota-onalar uchun Mini App va vaqti kelganda yuboriladigan eslatmalar shu API ustiga qurilgan.',
+      'Vue 3 va Pinia’dagi panel Express API bilan ishlaydi, ma’lumotlar MongoDB’da turadi. Telegram bot, ota-onalar uchun alohida yengil Mini App va vaqti kelganda ketadigan xabarlar shu API ustiga qurilgan.',
     captions: [
-      'Direktor sahifasi: tushum, davomat va qarzdorlar bir ekranda. Rasmlardagi ism va summalar namuna.',
+      'Direktor sahifasi: tushum, davomat, qarzdorlar va bugungi darslar. Rasmlardagi ism va summalar namuna.',
+      'Davomat: avval «Barchasi keldi» bosiladi, keyin faqat kelmagan va kechikkanlar belgilanadi.',
+      'Ota-ona va o‘quvchi uchun Telegram ilovasi: davomat, qo‘shimcha darsga yozilish, qarz.',
       'Yangi mijozlar doskasi: qiziqqan odam yozilgunicha qaysi bosqichda turgani ko‘rinadi.',
       'Haftalik jadvalda guruh, ustoz va xona birga turadi.',
-      'Ota-ona va o‘quvchi uchun Telegram ilovasi: baholar, qo‘shimcha darsga yozilish, davomat.',
-      'Kirish sahifasi: tizim nima qilishini birinchi ekranning o‘zi tushuntiradi.',
+      'Bosh sahifadagi jurnalni bosib ko‘rish mumkin: bugungi katak o‘zgarsa, yonida ota-onaga boradigan xabar chiqadi.',
+    ],
+  },
+  schoolfunds: {
+    summary:
+      'Sinf fondi hisobi: kim to‘ladi, pul nimaga sarflandi, qancha qoldi. Ota-onalar buni bitta havola yoki Telegram orqali ko‘radi.',
+    statement: 'Yil oxirida «pulimiz qayerga ketdi?» degan savol qolmasligi kerak.',
+    overview:
+      'Lumo sinf rahbariga fond pulini yuritishda yordam beradi: oylik to‘lovlar, xarajatlar, avvaldan qolgan pul va hozirgi qoldiq. Ota-ona farzandining to‘lovini Telegram’da, sinfning umumiy hisobini esa ochiq hisobotda ko‘radi.',
+    problem:
+      'Fond puli ota-onalarniki, uni esa bitta odam yig‘adi. Hisob daftarda tursa, har bir xarajatni guruhda qayta-qayta tushuntirishga to‘g‘ri keladi.',
+    solution:
+      'Sinf rahbari guruhga bitta havola tashlaydi. Unda shu oy qancha yig‘ilgani, nimaga sarflangani va qancha qolgani turadi. Ro‘yxatdan o‘tish kerak emas, sahifada esa birorta ham ism yo‘q.',
+    role: 'Full-stack: API, ma’lumotlar modeli, panel, ochiq hisobot sahifasi, Telegram bot va Mini App.',
+    process: [
+      'Ochiq hisobotda faqat pul va sanoq bor: «28 tadan 23 tasi to‘ladi». Kim to‘lamaganini u yerda ko‘rib bo‘lmaydi, bola sinf oldida uyalib qolmasligi kerak.',
+      'Saytdan oldin yig‘ilgan pul ham hisobga kiradi. Aks holda qoldiq haqiqatdan kam chiqardi.',
+      'Hisobot alohida, yengil sahifa qilib yig‘ildi: ota-onalar uni telefonda, ko‘pincha sekin internetda ochadi.',
+    ],
+    challenges: [
+      'Havola begona qo‘lga tushishi mumkin. Shuning uchun uni istalgan payt almashtirsa yoki yopsa bo‘ladi, sinf arxivga o‘tganda esa u o‘zi ishlamay qoladi.',
+      'Yig‘ilganidan ko‘p sarflansa, qoldiq minusga tushadi. Uni nol deb ko‘rsatsak, hisobot yolg‘on gapirardi.',
+      'Bitta farzandga ota ham, ona ham ulanishi mumkin. To‘lov tasdig‘i ikkalasiga ham boradi.',
+    ],
+    features: [
+      'Sinflar va oylik to‘lov varaqasi',
+      'To‘lagan va to‘lamaganlar ro‘yxati',
+      'Xarajatlar va har bir sinfning qoldig‘i',
+      'Ota-onalar uchun ismsiz ochiq hisobot',
+      'Telegram’da to‘lov tasdig‘i va oy boshida eslatma',
+      'Ota-onalar uchun Telegram Mini App',
+      'Excel va Word hisobotlari',
+      'O‘zbek, rus va ingliz tillari',
+    ],
+    results: [
+      {
+        label: 'Hajm',
+        value: 'Panel, hisobot, bot, Mini App',
+      },
+      {
+        label: 'Davomi',
+        value: 'Lumo CRM',
+      },
+      {
+        label: 'Holat',
+        value: 'Ishlab turibdi',
+      },
+    ],
+    architecture:
+      'Vue 3 va Pinia’dagi panel, alohida yig‘iladigan hisobot sahifasi va Telegram Mini App bitta Express API bilan ishlaydi. Ma’lumotlar MongoDB’da turadi.',
+    captions: [
+      'Bosh sahifa: yig‘ilgan pul, xarajatlar va har bir sinfning qoldig‘i. Rasmlardagi ism va summalar namuna.',
+      'Oylik to‘lovlar: kim to‘lagani bitta bosishda belgilanadi.',
+      'Ota-ona ko‘radigan hisob: chapda guruhga tashlanadigan havola, o‘ngda Telegram ilovasi.',
+      'Xarajatlar: avvaldan qolgan, yig‘ilgan va sarflangan pul har bir sinf bo‘yicha.',
+      'Kirish sahifasi: tizim nima qilishi birinchi ekrandayoq ko‘rinadi.',
     ],
   },
   ottiz: {
