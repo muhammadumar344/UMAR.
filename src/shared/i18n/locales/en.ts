@@ -395,6 +395,7 @@ export const en = {
       messagePlaceholder: 'What are you working on?',
       send: 'Send message',
       sent: "Thanks — I'll be in touch.",
+      failed: 'Your message was not sent. Try again in a moment, or write to me directly:',
       successToast: "Message sent. I'll get back to you.",
     },
   },
@@ -506,8 +507,18 @@ export const en = {
     tabs: {
       label: 'Admin sections',
       requests: 'Requests',
+      messages: 'Messages',
       videos: 'Videos',
       certificates: 'Certificates',
+    },
+    messages: {
+      title: 'Messages',
+      subtitle: 'Written through the contact form, newest first.',
+      loading: 'Loading messages…',
+      empty: 'No messages yet. Whatever people write through the contact form appears here.',
+      reply: 'Reply',
+      retry: 'Load again',
+      removeText: 'The message from {title} will be deleted and cannot be brought back.',
     },
     content: {
       hide: 'Hide',

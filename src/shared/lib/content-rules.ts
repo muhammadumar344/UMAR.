@@ -1,3 +1,4 @@
+import { line, text } from './clean-text.ts'
 import { parseVideoLink, type VideoShape } from './video-link.ts'
 import type { Certificate, Video } from '../types/content.ts'
 
@@ -14,13 +15,6 @@ export type Cleaned<T> = { ok: true; value: T } | { ok: false; field: string }
 type Raw = Record<string, unknown>
 
 const isRaw = (value: unknown): value is Raw => typeof value === 'object' && value !== null
-
-const line = (value: unknown, max: number): string =>
-  typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : ''
-
-/** Longer text: line breaks stay. */
-const text = (value: unknown, max: number): string =>
-  typeof value === 'string' ? value.replace(/\r/g, '').trim().slice(0, max) : ''
 
 const web = (value: unknown): string => {
   const address = line(value, 600)

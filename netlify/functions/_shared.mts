@@ -1,5 +1,7 @@
+import type { ContactMessage } from '../../src/shared/types/request.ts'
+
 /**
- * Shared helpers for the order functions.
+ * Shared helpers for the functions.
  *
  * Everything secret lives in Netlify environment variables and is read only
  * here, on the server. Nothing in this directory is bundled into the client.
@@ -90,16 +92,48 @@ const label = (group: string, value: string | null): string =>
   value ? (LABELS[group]?.[value] ?? value) : '—'
 
 /**
- * Sends the order to Telegram. Failure here must never fail the request: the
- * order is already stored, and the client should not see an error because a
+ * Sends a text to Telegram. Failure here must never fail the request: what came
+ * in is already stored, and the client should not see an error because a
  * notification did not go out.
  */
-export const notifyTelegram = async (entry: StoredRequest): Promise<void> => {
+const sendTelegram = async (lines: string[]): Promise<void> => {
   const token = process.env['TELEGRAM_BOT_TOKEN']
   const chatId = process.env['TELEGRAM_CHAT_ID']
 
   if (!token || !chatId) return
 
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: lines.join('\n'),
+        parse_mode: 'MarkdownV2',
+        disable_web_page_preview: true,
+      }),
+      signal: AbortSignal.timeout(8000),
+    })
+
+    // A wrong chat id or a blocked bot is an answer, not an exception.
+    if (!response.ok) {
+      console.error('[telegram] refused', response.status, await response.text())
+    }
+  } catch (error) {
+    console.error('[telegram] notification failed', error)
+  }
+}
+
+export const notifyMessage = (message: ContactMessage): Promise<void> =>
+  sendTelegram([
+    '✉️ *SAYTDAN YANGI XABAR*',
+    `👤 *Ism:* ${escapeMarkdown(message.name)}`,
+    `📧 *Email:* ${escapeMarkdown(message.email)}`,
+    '📝 *Xabar:*',
+    escapeMarkdown(message.message),
+  ])
+
+export const notifyTelegram = async (entry: StoredRequest): Promise<void> => {
   const lines = [
     '🚀 *YANGI LOYIHA SO\\-ROVI*',
     '',
@@ -120,18 +154,5 @@ export const notifyTelegram = async (entry: StoredRequest): Promise<void> => {
       : '',
   ].filter(Boolean)
 
-  try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: lines.join('\n'),
-        parse_mode: 'MarkdownV2',
-        disable_web_page_preview: true,
-      }),
-    })
-  } catch (error) {
-    console.error('[telegram] notification failed', error)
-  }
+  await sendTelegram(lines)
 }

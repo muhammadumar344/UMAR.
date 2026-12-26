@@ -5,7 +5,6 @@ export { requestService, setAdminPassword, hasAdminPassword, isApiMissing } from
 export { contentService } from './contentService'
 export { mediaService } from './mediaService'
 export { contactService } from './contactService'
-export type { ContactDraft } from './contactService'
 
 /**
  * `httpClient` is deliberately NOT re-exported here.

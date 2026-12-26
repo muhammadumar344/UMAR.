@@ -5,7 +5,6 @@ const prefix = `umar-portfolio:${STORAGE_VERSION}`
 
 export const StorageKeys = {
   requests: `${prefix}:project-requests`,
-  messages: `${prefix}:contact-messages`,
   settings: `${prefix}:settings`,
   auth: `${prefix}:auth`,
   requestDraft: `${prefix}:request-draft`,

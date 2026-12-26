@@ -4,9 +4,9 @@ import { apiUrl } from '@shared/config'
 import { adminHeaders } from './requestService'
 
 /**
- * Talks to the functions behind the videos and certificates
- * (netlify/functions/content.mts and media.mts). Plain `vite dev` serves no
- * functions, there the site shows only what comes with it.
+ * Talks to the functions behind the videos, certificates and messages
+ * (content.mts, media.mts and messages.mts in netlify/functions). Plain
+ * `vite dev` serves no functions, there the site shows only what comes with it.
  */
 
 interface CallOptions {

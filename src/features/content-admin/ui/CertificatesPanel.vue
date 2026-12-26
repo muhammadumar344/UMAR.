@@ -100,6 +100,6 @@ const detailsOf = ({ issuer, date }: Certificate): string =>
     </ul>
 
     <CertificateForm v-model:open="isFormOpen" :entry="edited" />
-    <RemoveDialog v-model:entry="removed" kind="certificates" />
+    <RemoveDialog v-model:entry="removed" :remove="(id) => content.remove('certificates', id)" />
   </div>
 </template>

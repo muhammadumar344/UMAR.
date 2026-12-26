@@ -1,57 +1,16 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, rm } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { after, before, beforeEach, test } from 'node:test'
-import { getStore, setEnvironmentContext } from '@netlify/blobs'
-import { BlobsServer } from '@netlify/blobs/server'
-import type { Context } from '@netlify/functions'
+import { test } from 'node:test'
 import contentApi from '../functions/content.mts'
 import mediaApi from '../functions/media.mts'
+import { call, read, useStorage, type Options } from './server.mts'
 
-/** The functions as they are deployed, against the storage server Netlify uses locally. */
+useStorage('content', 'media')
 
-const PASSWORD = 'sinov-paroli'
-let server: BlobsServer
-let folder = ''
-
-type Handler = (request: Request, context: Context) => Promise<Response>
-interface Answer<T> {
-  ok: boolean
-  data: T
-  error: { code: string; message: string }
-}
 interface Content {
   videos: { id: string; title: string; poster: string }[]
   certificates: { id: string; title: string }[]
   hidden: string[]
 }
-
-interface Options {
-  method?: string
-  body?: unknown
-  admin?: boolean | string
-  headers?: Record<string, string>
-  params?: Record<string, string>
-}
-
-const call = async (handler: Handler, path: string, options: Options = {}): Promise<Response> => {
-  const { method = 'GET', body, admin = false, headers = {}, params = {} } = options
-  const raw = body instanceof Uint8Array
-  const request = new Request(`https://umar.test${path}`, {
-    method,
-    headers: {
-      ...(body !== undefined && !raw && { 'content-type': 'application/json' }),
-      ...(admin && { 'x-admin-password': typeof admin === 'string' ? admin : PASSWORD }),
-      ...headers,
-    },
-    ...(body !== undefined && { body: raw ? Buffer.from(body) : JSON.stringify(body) }),
-  })
-  return handler(request, { params } as unknown as Context)
-}
-
-const read = async <T,>(response: Response): Promise<Answer<T>> =>
-  (await response.json()) as Answer<T>
 
 const saveContent = (kind: string, body: unknown, admin: boolean | string = true) =>
   call(contentApi, `/api/content/${kind}`, { method: 'POST', body, admin, params: { kind } })
@@ -97,28 +56,6 @@ const media = (id: string, range?: string, method = 'GET') =>
 
 const mediaId = (name: string, age = 0): string =>
   `med_${(Date.now() - age).toString(36)}_${name.padEnd(12, '0')}`
-
-before(async () => {
-  folder = await mkdtemp(join(tmpdir(), 'umar-content-'))
-  server = new BlobsServer({ directory: folder, token: 'token' })
-  const { port } = await server.start()
-  const edgeURL = `http://localhost:${port}`
-  setEnvironmentContext({ edgeURL, uncachedEdgeURL: edgeURL, siteID: 'site', token: 'token' })
-})
-
-after(async () => {
-  await server.stop()
-  await rm(folder, { recursive: true, force: true })
-})
-
-beforeEach(async () => {
-  process.env['ADMIN_PASSWORD'] = PASSWORD
-  for (const name of ['content', 'media']) {
-    const store = getStore(name)
-    const { blobs } = await store.list()
-    for (const { key } of blobs) await store.delete(key)
-  }
-})
 
 const video = { title: 'Nasiya daftari, 5-qism', link: 'https://youtu.be/dQw4w9WgXcQ' }
 

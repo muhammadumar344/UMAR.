@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useRequestStore } from '@features/project-request'
 import { requestService } from '@shared/api'
-import { CertificatesPanel, VideosPanel } from '@features/content-admin'
+import { CertificatesPanel, MessagesPanel, VideosPanel } from '@features/content-admin'
 import { PublishProjectModal } from '@features/portfolio-publish'
 import { isApiMissing, portfolioService, setAdminPassword } from '@shared/api'
 import type { ProjectRequest, RequestStatus } from '@shared/types'
@@ -28,7 +28,7 @@ const { t } = useI18n()
 const requestStore = useRequestStore()
 const { items, isLoading, countByStatus } = storeToRefs(requestStore)
 
-const sections = ['requests', 'videos', 'certificates'] as const
+const sections = ['requests', 'messages', 'videos', 'certificates'] as const
 const section = ref<(typeof sections)[number]>('requests')
 
 const activeStatus = ref<RequestStatus | 'all'>('all')
@@ -223,7 +223,8 @@ onMounted(async () => {
         </button>
       </div>
 
-      <VideosPanel v-if="section === 'videos'" />
+      <MessagesPanel v-if="section === 'messages'" />
+      <VideosPanel v-else-if="section === 'videos'" />
       <CertificatesPanel v-else-if="section === 'certificates'" />
     </div>
 

@@ -17,6 +17,7 @@ export type { SocialLink } from './social'
 export type { LucideIcon, IconComponent } from './icon'
 export type {
   BudgetRange,
+  ContactDraft,
   ContactMessage,
   DeadlineRange,
   ProjectRequest,

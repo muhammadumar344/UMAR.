@@ -412,6 +412,8 @@ export const uz: MessageSchema = {
       messagePlaceholder: 'Nima ustida ishlayapsiz?',
       send: 'Xabar yuborish',
       sent: 'Rahmat — tez orada bog‘lanaman.',
+      failed:
+        'Xabar yuborilmadi. Birozdan keyin qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri yozing:',
       successToast: 'Xabar yuborildi. Tez orada javob beraman.',
     },
   },
@@ -526,8 +528,18 @@ export const uz: MessageSchema = {
     tabs: {
       label: 'Admin bo‘limlari',
       requests: 'So‘rovlar',
+      messages: 'Xabarlar',
       videos: 'Videolar',
       certificates: 'Sertifikatlar',
+    },
+    messages: {
+      title: 'Xabarlar',
+      subtitle: 'Aloqa formasidan yozilganlar. Eng yangisi tepada.',
+      loading: 'Xabarlar yuklanmoqda…',
+      empty: 'Hozircha xabar yo‘q. Aloqa formasidan yozilganlar shu yerda chiqadi.',
+      reply: 'Javob yozish',
+      retry: 'Qayta yuklash',
+      removeText: '{title} yozgan xabar o‘chadi, keyin qaytarib bo‘lmaydi.',
     },
     content: {
       hide: 'Yashirish',

@@ -84,6 +84,6 @@ const detailsOf = ({ series, year, seconds }: Video): string =>
     </ul>
 
     <VideoForm v-model:open="isFormOpen" :entry="edited" />
-    <RemoveDialog v-model:entry="removed" kind="videos" />
+    <RemoveDialog v-model:entry="removed" :remove="(id) => content.remove('videos', id)" />
   </div>
 </template>

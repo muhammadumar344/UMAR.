@@ -1,52 +1,59 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { profile } from '@data/profile'
 import { contactService } from '@shared/api'
+import { MESSAGE_LIMIT, cleanDraft, wrongFields } from '@shared/lib/contact-rules.ts'
 import { useUiStore } from '@shared/model/ui.store'
+import type { ContactDraft } from '@shared/types'
 import { BaseButton, BaseInput, BaseTextarea } from '@shared/ui'
 
 /** Short message form for people who aren't ready for the full brief (spec 27). */
 const { t } = useI18n()
 const uiStore = useUiStore()
 
-const form = reactive({ name: '', email: '', message: '' })
+const form = reactive<ContactDraft>({ name: '', email: '', message: '' })
 const errors = reactive<{ name?: string; email?: string; message?: string }>({})
 const isSending = ref(false)
-const isSent = ref(false)
+const outcome = ref<'sent' | 'failed' | null>(null)
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const validate = (draft: ContactDraft): boolean => {
+  const wrong = wrongFields(draft)
 
-const validate = (): boolean => {
-  errors.name = form.name.trim().length < 2 ? t('request.validation.name') : undefined
-  errors.email = EMAIL_PATTERN.test(form.email.trim()) ? undefined : t('request.validation.email')
-  errors.message = form.message.trim().length < 10 ? t('request.validation.message') : undefined
+  errors.name = wrong.includes('name') ? t('request.validation.name') : undefined
+  errors.email = wrong.includes('email') ? t('request.validation.email') : undefined
+  errors.message = wrong.includes('message') ? t('request.validation.message') : undefined
 
-  return !errors.name && !errors.email && !errors.message
+  return wrong.length === 0
 }
 
 const submit = async (): Promise<void> => {
-  if (!validate()) return
+  const draft = cleanDraft(form)
+
+  outcome.value = null
+  if (!validate(draft)) return
 
   isSending.value = true
-
-  const result = await contactService.sendMessage({
-    name: form.name.trim(),
-    email: form.email.trim(),
-    message: form.message.trim(),
-  })
-
+  const result = await contactService.sendMessage(draft)
   isSending.value = false
 
-  if (result.ok) {
-    isSent.value = true
-    form.name = ''
-    form.email = ''
-    form.message = ''
-    uiStore.notify(t('contact.form.successToast'), 'success')
-  } else {
-    uiStore.notify(result.error.message, 'error')
+  // What was typed stays in the form, so it can be sent again.
+  if (!result.ok) {
+    outcome.value = 'failed'
+    return
   }
+
+  outcome.value = 'sent'
+  form.name = ''
+  form.email = ''
+  form.message = ''
+  uiStore.notify(t('contact.form.successToast'), 'success')
 }
+
+/** The way out when sending fails: an email with the same text in it. */
+const emailInstead = computed(
+  () => `mailto:${profile.email}?body=${encodeURIComponent(form.message)}`,
+)
 </script>
 
 <template>
@@ -76,7 +83,7 @@ const submit = async (): Promise<void> => {
       :label="t('contact.form.message')"
       :placeholder="t('contact.form.messagePlaceholder')"
       :rows="5"
-      :maxlength="800"
+      :maxlength="MESSAGE_LIMIT"
       required
       :error="errors.message"
     />
@@ -85,7 +92,13 @@ const submit = async (): Promise<void> => {
       <BaseButton type="submit" size="lg" :loading="isSending" arrow>{{
         t('contact.form.send')
       }}</BaseButton>
-      <p v-if="isSent" class="text-sm text-positive">{{ t('contact.form.sent') }}</p>
+      <p v-if="outcome === 'sent'" class="text-sm text-positive">{{ t('contact.form.sent') }}</p>
+      <p v-else-if="outcome === 'failed'" role="alert" class="flex-1 basis-64 text-sm text-danger">
+        {{ t('contact.form.failed') }}
+        <a :href="emailInstead" class="text-ink underline underline-offset-4">{{
+          profile.email
+        }}</a>
+      </p>
     </div>
   </form>
 </template>

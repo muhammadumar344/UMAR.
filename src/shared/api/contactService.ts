@@ -1,39 +1,22 @@
-import type { ApiResult, ContactMessage } from '@shared/types'
-import { fail, ok } from '@shared/types'
-import { StorageKeys, env } from '@shared/config'
-import { createId } from '@shared/lib/id'
-import { storageService } from './storageService'
+import type { ApiResult, ContactDraft, ContactMessage } from '@shared/types'
+import { callContentApi } from './contentApi'
 
-export interface ContactDraft {
-  name: string
-  email: string
-  message: string
-}
-
-/** Mirrors POST /api/contact for the future backend (spec 54). */
+/**
+ * Messages from the contact form (netlify/functions/messages.mts).
+ *
+ * The browser keeps no copy to fall back on: when this says that a message is
+ * sent, the server has it.
+ */
 export const contactService = {
-  async sendMessage(draft: ContactDraft): Promise<ApiResult<ContactMessage>> {
-    if (env.useRemoteApi) {
-      return fail('network', 'Remote API is configured but not implemented yet.')
-    }
+  sendMessage: (draft: ContactDraft): Promise<ApiResult<ContactMessage>> =>
+    callContentApi<ContactMessage>('/api/messages', { method: 'POST', body: draft }),
 
-    const message: ContactMessage = {
-      ...draft,
-      id: createId('msg'),
-      createdAt: new Date().toISOString(),
-    }
+  getMessages: (): Promise<ApiResult<ContactMessage[]>> =>
+    callContentApi<ContactMessage[]>('/api/messages', { admin: true }),
 
-    const stored = storageService.read<ContactMessage[]>(StorageKeys.messages, [])
-    const existing = stored.ok ? stored.data : []
-
-    const saved = storageService.write(StorageKeys.messages, [message, ...existing])
-    if (!saved.ok) return saved
-
-    return ok(message)
-  },
-
-  async getMessages(): Promise<ApiResult<ContactMessage[]>> {
-    const stored = storageService.read<ContactMessage[]>(StorageKeys.messages, [])
-    return stored.ok ? ok(stored.data) : stored
-  },
+  removeMessage: (id: string): Promise<ApiResult<string>> =>
+    callContentApi<string>(`/api/messages?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      admin: true,
+    }),
 }

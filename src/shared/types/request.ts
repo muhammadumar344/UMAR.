@@ -29,11 +29,15 @@ export interface ProjectRequest extends ProjectRequestDraft {
   updatedAt: string
 }
 
-export interface ContactMessage {
-  id: string
+/** What the contact form collects. */
+export interface ContactDraft {
   name: string
   email: string
   message: string
+}
+
+export interface ContactMessage extends ContactDraft {
+  id: string
   createdAt: string
 }
 

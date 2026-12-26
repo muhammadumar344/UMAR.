@@ -1,21 +1,22 @@
 <script setup lang="ts" generic="T extends { id: string; title: string }">
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useContentStore } from '@entities/content'
+import type { ApiResult } from '@shared/types'
 import { BaseButton, BaseModal } from '@shared/ui'
 import { useSaving } from '../lib/useSaving'
 
 /** Asks once more before an entry is gone for good. Open while there is one. */
 interface Props {
-  kind: 'videos' | 'certificates'
+  remove: (id: string) => Promise<ApiResult<unknown>>
+  /** The text that says what goes. It gets the title. */
+  textKey?: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { textKey: 'admin.content.removeText' })
 
 const entry = defineModel<T | null>('entry', { required: true })
 
 const { t } = useI18n()
-const content = useContentStore()
 const { attempt, must } = useSaving()
 
 const isOpen = computed({
@@ -33,13 +34,13 @@ watch(entry, (next) => {
 
 const isBusy = ref(false)
 
-const remove = async (): Promise<void> => {
+const confirm = async (): Promise<void> => {
   const id = entry.value?.id
   if (!id) return
 
   isBusy.value = true
   const isDone = await attempt(
-    async () => void must(await content.remove(props.kind, id)),
+    async () => void must(await props.remove(id)),
     t('admin.content.removed'),
   )
   isBusy.value = false
@@ -50,7 +51,7 @@ const remove = async (): Promise<void> => {
 <template>
   <BaseModal v-model:open="isOpen" :title="t('admin.content.removeTitle')" size="sm">
     <p class="text-sm leading-relaxed text-muted">
-      {{ t('admin.content.removeText', { title }) }}
+      {{ t(textKey, { title }) }}
     </p>
 
     <template #footer>
@@ -58,7 +59,7 @@ const remove = async (): Promise<void> => {
         <BaseButton variant="ghost" @click="isOpen = false">
           {{ t('admin.content.cancel') }}
         </BaseButton>
-        <BaseButton icon-left="trash" :loading="isBusy" @click="remove">
+        <BaseButton icon-left="trash" :loading="isBusy" @click="confirm">
           {{ t('admin.content.remove') }}
         </BaseButton>
       </div>
