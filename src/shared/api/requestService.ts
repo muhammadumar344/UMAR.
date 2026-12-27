@@ -1,77 +1,22 @@
 import type { ApiResult, ProjectRequest, ProjectRequestDraft, RequestStatus } from '@shared/types'
 import { fail, ok } from '@shared/types'
-import { StorageKeys, apiUrl, env } from '@shared/config'
+import { StorageKeys } from '@shared/config'
 import { createId } from '@shared/lib/id'
+import { callApi } from './callApi'
 import { storageService } from './storageService'
 
 /**
- * Project requests (spec 25).
- *
- * Deployed, this talks to the Netlify Function at /api/requests, which stores
- * orders in Netlify Blobs and pings Telegram. Running `vite dev` locally there
- * are no functions, so it falls back to localStorage — the form stays testable
- * without the whole stack running.
- *
- * The admin password is never stored here. It is held in memory for the session
- * and sent per request; the comparison happens server-side.
+ * Project requests (spec 25), kept by netlify/functions/requests.mts, which also
+ * pings Telegram.
  */
-
-let adminPassword = ''
 
 /**
- * Set once the API answers 404, which means this origin serves no functions —
- * i.e. plain `vite dev`. Everything then falls back to localStorage so the form
- * stays testable without the whole stack running.
+ * Plain `vite dev` has no server. There the orders stay in this browser, so that
+ * the form and the panel can still be tried. Never on the real site: a visitor
+ * would read "sent" and the order would reach nobody.
  */
-let apiMissing = false
-
-const useApi = (): boolean => env.useRemoteApi && !apiMissing
-
-export const setAdminPassword = (value: string): void => {
-  adminPassword = value
-}
-
-export const hasAdminPassword = (): boolean => adminPassword.length > 0
-
-/** True when this origin has no serverless API (plain `vite dev`). */
-export const isApiMissing = (): boolean => apiMissing
-
-export const adminHeaders = (): Record<string, string> => ({
-  'content-type': 'application/json',
-  'x-admin-password': adminPassword,
-})
-
-interface ApiEnvelope<T> {
-  ok: boolean
-  data?: T
-  error?: { code: string; message: string }
-}
-
-/** Unwraps the function's envelope into the ApiResult the app uses. */
-const request = async <T>(path: string, init: RequestInit): Promise<ApiResult<T>> => {
-  try {
-    const response = await fetch(apiUrl(path), init)
-
-    // No function at this origin: remember it and let the caller fall back.
-    if (response.status === 404) {
-      apiMissing = true
-      return fail('not_found', 'No API at this origin.')
-    }
-
-    const body = (await response.json()) as ApiEnvelope<T>
-
-    if (!response.ok || !body.ok || body.data === undefined) {
-      const code = response.status === 401 ? 'validation' : 'network'
-      return fail(code, body.error?.message ?? 'The server rejected that request.')
-    }
-
-    return ok(body.data)
-  } catch {
-    return fail('network', 'Could not reach the server. Check your connection.')
-  }
-}
-
-// --- local fallback ---------------------------------------------------------
+const staysHere = (result: ApiResult<unknown>): boolean =>
+  import.meta.env.DEV && !result.ok && result.error.code === 'network'
 
 const readLocal = (): ProjectRequest[] => {
   const result = storageService.read<ProjectRequest[]>(StorageKeys.requests, [])
@@ -80,16 +25,8 @@ const readLocal = (): ProjectRequest[] => {
 
 export const requestService = {
   async createRequest(draft: ProjectRequestDraft): Promise<ApiResult<ProjectRequest>> {
-    if (useApi()) {
-      const result = await request<ProjectRequest>('/api/requests', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(draft),
-      })
-
-      if (result.ok || !apiMissing) return result
-      // else: fell through to the local path below
-    }
+    const result = await callApi<ProjectRequest>('/api/requests', { method: 'POST', body: draft })
+    if (!staysHere(result)) return result
 
     const now = new Date().toISOString()
     const entry: ProjectRequest = {
@@ -107,16 +44,8 @@ export const requestService = {
   },
 
   async getRequests(): Promise<ApiResult<ProjectRequest[]>> {
-    if (useApi()) {
-      const result = await request<ProjectRequest[]>('/api/requests', {
-        method: 'GET',
-        headers: adminHeaders(),
-      })
-
-      if (result.ok || !apiMissing) return result
-    }
-
-    return ok(readLocal())
+    const result = await callApi<ProjectRequest[]>('/api/requests', { admin: true })
+    return staysHere(result) ? ok(readLocal()) : result
   },
 
   async getRequestById(id: string): Promise<ApiResult<ProjectRequest>> {
@@ -128,15 +57,12 @@ export const requestService = {
   },
 
   async updateRequestStatus(id: string, status: RequestStatus): Promise<ApiResult<ProjectRequest>> {
-    if (useApi()) {
-      const result = await request<ProjectRequest>('/api/requests', {
-        method: 'PATCH',
-        headers: adminHeaders(),
-        body: JSON.stringify({ id, status }),
-      })
-
-      if (result.ok || !apiMissing) return result
-    }
+    const result = await callApi<ProjectRequest>('/api/requests', {
+      method: 'PATCH',
+      body: { id, status },
+      admin: true,
+    })
+    if (!staysHere(result)) return result
 
     const all = readLocal()
     const index = all.findIndex((entry) => entry.id === id)

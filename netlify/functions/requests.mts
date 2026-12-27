@@ -1,21 +1,25 @@
 import { getStore } from '@netlify/blobs'
 import type { Config, Context } from '@netlify/functions'
-import { fail, isAuthorised, notifyTelegram, ok, type StoredRequest } from './_shared.mts'
+import { readBody, refuseStranger } from '../lib/admin.mts'
+import { fail, notifyTelegram, ok, type StoredRequest } from '../lib/shared.mts'
 
 /**
  * Project requests API.
  *
  *   POST   /api/requests      — public. Stores an order and pings Telegram.
- *   GET    /api/requests      — admin. Lists every order.
+ *   GET    /api/requests      — admin. Lists every order, newest first.
  *   PATCH  /api/requests      — admin. Updates one order's status.
  *
  * Storage is Netlify Blobs, so there is no database to host or pay for. Reads
  * and writes are strongly consistent, which matters here: the admin panel must
  * see an order the moment it lands.
+ *
+ * Every order is kept under a key of its own, `req_…`, and the list is made of
+ * those keys. There used to be a shared list under `index`: two orders arriving
+ * at the same moment pushed each other out of it. It is no longer read.
  */
 
-const STORE = 'project-requests'
-const INDEX = 'index'
+const store = () => getStore({ name: 'project-requests', consistency: 'strong' })
 
 const MAX_LENGTHS: Record<string, number> = {
   name: 120,
@@ -35,23 +39,21 @@ const text = (value: unknown, field: string): string =>
 const choice = (value: unknown, allowed: string[]): string | null =>
   typeof value === 'string' && allowed.includes(value) ? value : null
 
-const readIndex = async (store: ReturnType<typeof getStore>): Promise<string[]> => {
-  const raw = await store.get(INDEX, { type: 'json' })
-  return Array.isArray(raw) ? (raw as string[]) : []
+const readAll = async (): Promise<StoredRequest[]> => {
+  const { blobs } = await store().list({ prefix: 'req_' })
+  const orders = await Promise.all(
+    blobs.map(({ key }) => store().get(key, { type: 'json' }) as Promise<StoredRequest | null>),
+  )
+
+  return orders
+    .filter((order) => order !== null)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
-export default async (request: Request, _context: Context): Promise<Response> => {
-  const store = getStore(STORE)
-
+export default async (request: Request, context: Context): Promise<Response> => {
   // ---------------------------------------------------------------- create --
   if (request.method === 'POST') {
-    let payload: Record<string, unknown>
-
-    try {
-      payload = (await request.json()) as Record<string, unknown>
-    } catch {
-      return fail(400, 'validation', 'Invalid request body.')
-    }
+    const payload = (await readBody(request)) ?? {}
 
     const name = text(payload['name'], 'name')
     const email = text(payload['email'], 'email')
@@ -101,39 +103,28 @@ export default async (request: Request, _context: Context): Promise<Response> =>
       updatedAt: now,
     }
 
-    await store.setJSON(entry.id, entry)
-    await store.setJSON(INDEX, [entry.id, ...(await readIndex(store))])
+    await store().setJSON(entry.id, entry)
 
-    // Stored first, notified second — a Telegram outage must not lose an order.
-    await notifyTelegram(entry)
+    // Stored first, notified second: a Telegram outage must not lose an order,
+    // and the visitor does not wait for it.
+    context.waitUntil(notifyTelegram(entry))
 
     return ok(entry)
   }
 
   // ----------------------------------------------------------------- admin --
-  if (!isAuthorised(request)) {
-    return fail(401, 'unauthorized', 'Incorrect password.')
-  }
+  const refusal = refuseStranger(request)
+  if (refusal) return refusal
 
   if (request.method === 'GET') {
-    const ids = await readIndex(store)
-
-    const entries = await Promise.all(
-      ids.map((id) => store.get(id, { type: 'json' }) as Promise<StoredRequest | null>),
-    )
-
-    return ok(entries.filter((entry): entry is StoredRequest => entry !== null))
+    const response = ok(await readAll())
+    response.headers.set('cache-control', 'no-store')
+    return response
   }
 
   if (request.method === 'PATCH') {
-    let payload: { id?: string; status?: string }
-
-    try {
-      payload = (await request.json()) as { id?: string; status?: string }
-    } catch {
-      return fail(400, 'validation', 'Invalid request body.')
-    }
-
+    const payload = (await readBody(request)) ?? {}
+    const id = typeof payload['id'] === 'string' ? payload['id'] : ''
     const status = choice(payload['status'], [
       'new',
       'pending',
@@ -142,13 +133,15 @@ export default async (request: Request, _context: Context): Promise<Response> =>
       'cancelled',
     ])
 
-    if (!payload.id || !status) return fail(400, 'validation', 'An id and status are required.')
+    if (!/^req_[a-z0-9-]+$/.test(id) || !status) {
+      return fail(400, 'validation', 'An id and status are required.')
+    }
 
-    const existing = (await store.get(payload.id, { type: 'json' })) as StoredRequest | null
+    const existing = (await store().get(id, { type: 'json' })) as StoredRequest | null
     if (!existing) return fail(404, 'not_found', 'That request no longer exists.')
 
     const updated: StoredRequest = { ...existing, status, updatedAt: new Date().toISOString() }
-    await store.setJSON(updated.id, updated)
+    await store().setJSON(updated.id, updated)
 
     return ok(updated)
   }

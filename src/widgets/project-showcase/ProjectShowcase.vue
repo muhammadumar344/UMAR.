@@ -9,7 +9,7 @@ import { BaseButton, ScrollReveal, SectionHeading } from '@shared/ui'
 /** Featured work on the home page (spec 17). */
 const { t } = useI18n()
 const projectStore = useProjectStore()
-const { featured, isLoading, error } = storeToRefs(projectStore)
+const { featured } = storeToRefs(projectStore)
 
 onMounted(() => {
   void projectStore.loadProjects()
@@ -34,20 +34,8 @@ onMounted(() => {
         </div>
       </ScrollReveal>
 
-      <!-- Error state (spec 52) -->
-      <p v-if="error" class="mt-12 text-sm text-danger">{{ error }}</p>
-
-      <!-- Loading skeletons -->
-      <div v-else-if="isLoading" class="mt-14 grid gap-6 md:grid-cols-2">
-        <div
-          v-for="n in 4"
-          :key="n"
-          class="h-96 animate-pulse rounded-2xl border border-line bg-surface"
-        />
-      </div>
-
       <!-- Empty state (spec 51) -->
-      <p v-else-if="featured.length === 0" class="mt-12 text-muted">{{ t('work.preparing') }}</p>
+      <p v-if="featured.length === 0" class="mt-12 text-muted">{{ t('work.preparing') }}</p>
 
       <div v-else class="mt-14 grid gap-6 md:grid-cols-2">
         <ScrollReveal

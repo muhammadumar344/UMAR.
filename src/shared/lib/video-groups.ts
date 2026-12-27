@@ -57,6 +57,18 @@ export const neighbours = (groups: VideoGroup[], id: string) => {
   return null
 }
 
+/** The first videos that fill one row of so many places. A wide one takes two. */
+export const fillRow = (videos: Video[], places: number): Video[] => {
+  let left = places
+
+  return videos.filter(({ shape }) => {
+    const width = shape === 'wide' ? 2 : 1
+    if (width > left) return false
+    left -= width
+    return true
+  })
+}
+
 /** 65 -> "1:05" */
 export const formatLength = (seconds: number): string => {
   const whole = Math.round(seconds)

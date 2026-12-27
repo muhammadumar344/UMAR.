@@ -3,7 +3,7 @@ import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { storeToRefs } from 'pinia'
-import { CertificateCard } from '@entities/certificate'
+import { CertificateGrid } from '@entities/certificate'
 import { useContentStore } from '@entities/content'
 import { ProjectCover } from '@entities/project'
 import { VideoCover, videoRoute } from '@entities/video'
@@ -38,12 +38,6 @@ const videos = computed(() =>
     .filter(({ shape, poster }) => shape === 'tall' && poster !== '')
     .slice(0, 5),
 )
-
-/** Those with a picture stand first and larger. */
-const papers = computed(() => ({
-  large: certificates.value.filter(({ image }) => image),
-  small: certificates.value.filter(({ image }) => !image),
-}))
 </script>
 
 <template>
@@ -92,7 +86,11 @@ const papers = computed(() => ({
               <span
                 class="block aspect-[16/10] overflow-hidden rounded-lg border border-line transition-colors duration-300 group-hover:border-line-strong"
               >
-                <ProjectCover :image="work.cover" :seed="work.id" />
+                <ProjectCover
+                  :image="work.cover"
+                  :seed="work.id"
+                  sizes="(width < 640px) 5.5rem, 8rem"
+                />
               </span>
 
               <span class="min-w-0">
@@ -152,25 +150,7 @@ const papers = computed(() => ({
       </ResumeSection>
 
       <ResumeSection id="certificates" :title="t('resume.sections.certificates')">
-        <div class="grid gap-4 sm:grid-cols-2">
-          <CertificateCard
-            v-for="certificate in papers.large"
-            :key="certificate.id"
-            :certificate="certificate"
-          />
-          <!-- Those without a picture fill the place next to the last one, or a row of their own. -->
-          <div
-            v-if="papers.small.length > 0"
-            class="grid gap-4"
-            :class="papers.large.length % 2 === 0 && 'sm:col-span-2 sm:grid-cols-3'"
-          >
-            <CertificateCard
-              v-for="certificate in papers.small"
-              :key="certificate.id"
-              :certificate="certificate"
-            />
-          </div>
-        </div>
+        <CertificateGrid :certificates="certificates" />
       </ResumeSection>
 
       <ResumeSection id="education" :title="t('resume.sections.education')">

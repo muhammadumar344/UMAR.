@@ -1,16 +1,28 @@
 import type { ApiErrorCode, ApiResult } from '@shared/types'
 import { fail, ok } from '@shared/types'
 import { apiUrl } from '@shared/config'
-import { adminHeaders } from './requestService'
 
 /**
- * Talks to the functions behind the videos, certificates and messages
- * (content.mts, media.mts and messages.mts in netlify/functions). Plain
- * `vite dev` serves no functions, there the site shows only what comes with it.
+ * Talks to the functions in netlify/functions. Plain `vite dev` serves none of
+ * them, so there every call ends with `network`.
  */
 
+/** Never stored: held for this visit and sent with each call, the server compares it. */
+let adminPassword = ''
+
+export const setAdminPassword = (value: string): void => {
+  adminPassword = value
+}
+
+export const hasAdminPassword = (): boolean => adminPassword !== ''
+
+const adminHeaders = (): Record<string, string> => ({
+  'content-type': 'application/json',
+  'x-admin-password': adminPassword,
+})
+
 interface CallOptions {
-  method?: 'GET' | 'POST' | 'DELETE'
+  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
   body?: unknown
   admin?: boolean
 }
@@ -21,7 +33,7 @@ interface Envelope<T> {
   error?: { code: string; message: string }
 }
 
-const CODES: ApiErrorCode[] = ['not_found', 'validation', 'unauthorized']
+const CODES: ApiErrorCode[] = ['not_found', 'validation', 'unauthorized', 'not_configured']
 
 const toCode = (code: string | undefined): ApiErrorCode =>
   CODES.find((known) => known === code) ?? 'unknown'
@@ -37,7 +49,7 @@ const readEnvelope = async <T>(response: Response): Promise<Envelope<T> | null> 
   }
 }
 
-export const callContentApi = async <T>(
+export const callApi = async <T>(
   path: string,
   { method = 'GET', body, admin = false }: CallOptions = {},
 ): Promise<ApiResult<T>> => {

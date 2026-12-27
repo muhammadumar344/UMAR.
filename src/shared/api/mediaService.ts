@@ -1,6 +1,6 @@
 import type { ApiResult } from '@shared/types'
 import { fail } from '@shared/types'
-import { callContentApi, sendPiece } from './contentApi'
+import { callApi, sendPiece } from './callApi'
 
 /** The server stores a file in pieces of this size (netlify/lib/media.mts). */
 const PIECE = 3 * 1024 * 1024
@@ -42,7 +42,7 @@ export const mediaService = {
       }
     }
 
-    const finished = await callContentApi<{ url: string }>(`/api/media/${id}`, {
+    const finished = await callApi<{ url: string }>(`/api/media/${id}`, {
       method: 'POST',
       body: { type: file.type, size: file.size },
       admin: true,

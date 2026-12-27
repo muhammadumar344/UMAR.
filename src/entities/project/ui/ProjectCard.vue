@@ -67,7 +67,13 @@ const statusTone: Record<ProjectStatus, BadgeTone> = {
       <!-- Cover -->
       <div class="aspect-[16/10] overflow-hidden">
         <div class="card-cover h-[112%] w-full">
-          <ProjectCover :image="project.cover" :seed="project.id" :eager="eager" />
+          <!-- A tenth wider than the card: the cover is taller than its frame. -->
+          <ProjectCover
+            :image="project.cover"
+            :seed="project.id"
+            :eager="eager"
+            sizes="(width < 768px) 104vw, (width < 1344px) 52vw, 704px"
+          />
         </div>
       </div>
 

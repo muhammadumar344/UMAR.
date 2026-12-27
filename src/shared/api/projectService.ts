@@ -1,42 +1,41 @@
 import type { ApiResult, Project } from '@shared/types'
 import { fail, ok } from '@shared/types'
-import { projects as staticProjects } from '@data/projects'
-import { portfolioService } from './portfolioService'
+import { projects as builtIn } from '@data/projects'
+import { contentService } from './contentService'
 
 /**
- * Reads the public project list (spec 41).
- *
- * The list is the static catalogue in `src/data/projects.ts` plus anything the
- * admin published from a completed request (task 2). Published entries come
- * first so newly finished work leads the portfolio.
+ * Reads the public project list (spec 41): the catalogue in `src/data/projects.ts`
+ * plus what the admin published from finished orders (task 2). Published ones
+ * come first, so newly finished work leads the portfolio.
  */
-const allProjects = async (): Promise<Project[]> => {
-  const published = await portfolioService.getPublished()
-  const publishedProjects = published.ok ? published.data : []
+const withPublished = (published: Project[]): Project[] => [...published, ...builtIn]
 
-  return [...publishedProjects, ...staticProjects]
+/** Without an answer of the server, what this browser saw last time has to do. */
+const allProjects = async (): Promise<Project[]> => {
+  const result = await contentService.load()
+  return withPublished(result.ok ? result.data.projects : contentService.remembered().projects)
 }
 
 export const projectService = {
+  /** What can be shown at once, while the server is still being asked. */
+  getKnownProjects: (): Project[] => withPublished(contentService.remembered().projects),
+
   async getProjects(): Promise<ApiResult<Project[]>> {
     return ok(await allProjects())
   },
 
-  async getFeaturedProjects(): Promise<ApiResult<Project[]>> {
-    const projects = await allProjects()
-    return ok(projects.filter((project) => project.featured))
-  },
-
   async getProjectBySlug(slug: string): Promise<ApiResult<Project>> {
-    const projects = await allProjects()
-    const match = projects.find((project) => project.slug === slug)
+    // Built-in projects open at once, only published ones need the server.
+    const match =
+      builtIn.find((project) => project.slug === slug) ??
+      (await allProjects()).find((project) => project.slug === slug)
 
     return match ? ok(match) : fail('not_found', `No project found for "${slug}".`)
   },
 
   /** Used by the case-study footer's "Next Project" link (spec 19). */
   async getNextProject(slug: string): Promise<ApiResult<Project>> {
-    const projects = await allProjects()
+    const projects = this.getKnownProjects()
     if (projects.length === 0) return fail('not_found', 'No projects available.')
 
     const index = projects.findIndex((project) => project.slug === slug)

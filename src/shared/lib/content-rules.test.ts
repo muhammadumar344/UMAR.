@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { cleanCertificate, cleanVideo, isHideable, mediaIds } from './content-rules.ts'
+import {
+  cleanCertificate,
+  cleanProject,
+  cleanVideo,
+  isHideable,
+  mediaIds,
+  toSlug,
+} from './content-rules.ts'
 
 const now = new Date('2026-12-25T10:00:00.000Z')
 
@@ -112,4 +119,113 @@ void test('only entries that come with the site can be hidden', () => {
   assert.ok(isHideable('certificates/claude-101'))
   for (const id of ['projects/karvon', 'videos/', 'videos/../x', '<b>', 7, null])
     assert.equal(isHideable(id), false)
+})
+
+/** What the form in the admin panel sends. */
+const draft = {
+  name: ' Gul  bozori ',
+  slug: '',
+  category: 'Landing Page',
+  year: '2026',
+  technologies: 'Vue, , TypeScript ,Node.js',
+  coverUrl: 'https://example.com/muqova.webp',
+  liveUrl: 'gulbozori.uz/yangi',
+  repoUrl: '',
+  featured: true,
+  summary: 'Gul doʻkoni uchun sahifa.',
+  statement: '',
+  overview: 'Birinchi qator.\nIkkinchi qator.',
+  problem: '',
+  solution: '',
+  role: 'Dizayn',
+  challenges: 'Birinchi\n\n  Ikkinchi ',
+  process: '',
+  features: 'Savat',
+  results: 'Tezlik | 1 soniya\n | qiymat\nBuyurtma',
+  architecture: '',
+  locale: 'uz',
+  requestId: 'req_0123456789',
+  status: 'coming-soon',
+}
+
+void test('a finished order becomes a project everybody can read', () => {
+  const result = cleanProject(draft, now)
+  assert.ok(result.ok)
+  assert.match(result.value.id, /^proj_[a-z0-9-]{10,}$/)
+  assert.deepEqual(
+    { ...result.value, id: '' },
+    {
+      id: '',
+      slug: 'gul-bozori',
+      name: 'Gul bozori',
+      category: 'Landing Page',
+      year: '2026',
+      status: 'completed',
+      technologies: ['Vue', 'TypeScript', 'Node.js'],
+      featured: true,
+      hasCaseStudy: true,
+      cover: { src: 'https://example.com/muqova.webp', alt: 'Gul bozori' },
+      gallery: [],
+      liveUrl: 'https://gulbozori.uz/yangi',
+      source: 'published',
+      content: {
+        summary: 'Gul doʻkoni uchun sahifa.',
+        statement: 'Gul doʻkoni uchun sahifa.',
+        overview: 'Birinchi qator.\nIkkinchi qator.',
+        problem: '',
+        solution: '',
+        role: 'Dizayn',
+        challenges: ['Birinchi', 'Ikkinchi'],
+        process: [],
+        features: ['Savat'],
+        results: [
+          { label: 'Tezlik', value: '1 soniya' },
+          { label: 'Buyurtma', value: '' },
+        ],
+        architecture: '',
+      },
+      contentLocale: 'uz',
+      requestId: 'req_0123456789',
+      publishedAt: '2026-12-25T10:00:00.000Z',
+    },
+  )
+})
+
+void test('a project without a name, a summary or a real address is not published', () => {
+  const field = (change: object): string => {
+    const result = cleanProject({ ...draft, ...change }, now)
+    return result.ok ? '' : result.field
+  }
+  assert.equal(field({}), '')
+  assert.equal(field({ name: ' G ' }), 'name')
+  assert.equal(field({ summary: ' Gul' }), 'summary')
+  assert.equal(field({ liveUrl: 'javascript:alert(1)' }), 'liveUrl')
+  assert.equal(field({ liveUrl: 'hali yoʻq' }), 'liveUrl')
+  assert.equal(field({ repoUrl: 'github' }), 'repoUrl')
+  assert.equal(field({ coverUrl: 'data:image/png;base64,AAAA' }), 'coverUrl')
+  assert.equal(cleanProject('salom', now).ok, false)
+})
+
+void test('what is not known falls back to something the site can show', () => {
+  const result = cleanProject(
+    { name: 'Гул бозори', summary: 'Сайт для цветов', category: 'Boshqa', requestId: '<b>' },
+    now,
+  )
+  assert.ok(result.ok)
+  const { value } = result
+  assert.equal(value.category, 'Web Application')
+  assert.equal(value.year, '2026')
+  assert.equal(value.featured, false)
+  assert.equal(value.hasCaseStudy, false)
+  assert.equal(value.requestId, undefined)
+  assert.equal(value.liveUrl, undefined)
+  assert.equal(value.cover.src, '')
+  // A name without Latin letters still gets an address of its own.
+  assert.equal(value.slug, `loyiha-${value.id.slice(5, 13)}`)
+})
+
+void test('an address is made of small Latin letters, digits and dashes', () => {
+  assert.equal(toSlug('  Usta Mebel 2.0! '), 'usta-mebel-20')
+  assert.equal(toSlug('Toʻy -- xona'), 'toy-xona')
+  assert.equal(toSlug('— Лола —'), '')
 })

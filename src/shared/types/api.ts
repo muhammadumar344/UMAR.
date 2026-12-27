@@ -11,7 +11,14 @@ export interface ApiError {
 }
 
 export type ApiErrorCode =
-  'not_found' | 'validation' | 'storage' | 'network' | 'unauthorized' | 'unknown'
+  | 'not_found'
+  | 'validation'
+  | 'storage'
+  | 'network'
+  | 'unauthorized'
+  /** The server lacks a setting, so far only ADMIN_PASSWORD. */
+  | 'not_configured'
+  | 'unknown'
 
 export const ok = <T>(data: T): ApiResult<T> => ({ ok: true, data })
 

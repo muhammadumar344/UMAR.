@@ -5,6 +5,8 @@ import { TechMarquee } from '@widgets/marquee'
 import { AboutSection } from '@widgets/about-section'
 import { SkillsSection } from '@widgets/skills-section'
 import { ProjectShowcase } from '@widgets/project-showcase'
+import { VideoShowcase } from '@widgets/video-showcase'
+import { CertificateShowcase } from '@widgets/certificate-showcase'
 import { ServicesSection } from '@widgets/services-section'
 import { PricingSection } from '@widgets/pricing-section'
 import { ContactSection } from '@widgets/contact-section'
@@ -17,8 +19,10 @@ import { ContactSection } from '@widgets/contact-section'
     <TrustBar />
     <TechMarquee />
     <ProjectShowcase />
+    <VideoShowcase />
     <AboutSection />
     <SkillsSection />
+    <CertificateShowcase />
     <ServicesSection />
     <PricingSection />
     <ContactSection />

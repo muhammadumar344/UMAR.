@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { ProjectImage } from '@shared/types'
+import { coverSources } from '@shared/lib/cover-sources.ts'
 
 interface Props {
   image: ProjectImage
   /** Seed for the generated fallback so each project gets a stable gradient. */
   seed: string
   eager?: boolean
+  /** How wide the picture is on the screen, for the `sizes` attribute. */
+  sizes: string
 }
 
 const props = defineProps<Props>()
@@ -19,6 +22,9 @@ const props = defineProps<Props>()
 const hasFailed = ref(false)
 
 const showImage = computed(() => props.image.src.length > 0 && !hasFailed.value)
+
+/** Undefined for a cover from somewhere else: only our own have smaller copies. */
+const sources = computed(() => coverSources(props.image.src))
 
 /** Stable hue derived from the project id. */
 const hue = computed(() => {
@@ -42,6 +48,8 @@ const initials = computed(() =>
   <div class="relative h-full w-full overflow-hidden bg-base">
     <img
       v-if="showImage"
+      :srcset="sources"
+      :sizes="sources && sizes"
       :src="image.src"
       :alt="image.alt"
       :loading="eager ? 'eager' : 'lazy'"

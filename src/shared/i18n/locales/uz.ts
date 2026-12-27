@@ -60,6 +60,7 @@ export const uz: MessageSchema = {
     downloadCv: 'CV yuklab olish',
     email: 'Email',
     viewAllWork: 'Barcha ishlar',
+    viewResume: 'Rezyumeni ko‘rish',
     cursorView: 'Ko‘rish',
     cursorOpen: 'Ochish',
     cursorNext: 'Keyingi',
@@ -361,6 +362,8 @@ export const uz: MessageSchema = {
     description:
       'Muhammadumar Sirojiddinov rezyumesi, full-stack dasturchi: ko‘nikmalar, ishlar, sertifikatlar va PDF nusxasi.',
     download: 'PDF yuklab olish',
+    homeTitle: 'Olgan sertifikatlarim.',
+    homeSubtitle: 'Nimani o‘rganganim va uni kim tasdiqlagani.',
     sections: {
       works: 'Ishlar',
       videos: 'AI videolar',
@@ -504,7 +507,9 @@ export const uz: MessageSchema = {
       timeline: 'Muddat',
       replyTo: 'Javob uchun',
     },
-    genericError: 'Nimadir xato ketdi.',
+    failed:
+      'So‘rov yuborilmadi, lekin yozganlaringiz joyida turibdi. Birozdan keyin qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri yozing:',
+    failedToast: 'So‘rov yuborilmadi.',
   },
 
   admin: {
@@ -523,6 +528,8 @@ export const uz: MessageSchema = {
       submit: 'Kirish',
       wrong: 'Parol noto‘g‘ri.',
       offline: 'Serverga ulanib bo‘lmadi.',
+      notConfigured:
+        'Parol hali o‘rnatilmagan. Netlify’da ADMIN_PASSWORD o‘zgaruvchisini qo‘shing va saytni qayta chiqaring.',
       lock: 'Chiqish',
     },
     tabs: {
@@ -565,7 +572,8 @@ export const uz: MessageSchema = {
     },
     videos: {
       title: 'Videolar',
-      subtitle: 'Ular «Videolar» sahifasida turadi. Yangisini shu yerdan qo‘shasiz.',
+      subtitle:
+        'Ular «Videolar» sahifasida, eng yangilari bosh sahifada ham turadi. Yangisini shu yerdan qo‘shasiz.',
       add: 'Video qo‘shish',
       edit: 'Videoni o‘zgartirish',
       pick: 'Video faylni tanlang',
@@ -602,7 +610,7 @@ export const uz: MessageSchema = {
     },
     certificates: {
       title: 'Sertifikatlar',
-      subtitle: 'Ular «Rezyume» sahifasida turadi, yangisi birinchi.',
+      subtitle: 'Ular «Rezyume» sahifasida va bosh sahifada turadi, yangisi birinchi.',
       add: 'Sertifikat qo‘shish',
       edit: 'Sertifikatni o‘zgartirish',
       name: 'Kurs nomi',
@@ -659,7 +667,6 @@ export const uz: MessageSchema = {
     published: 'Portfolioga joylandi.',
     alreadyPublished: 'Allaqachon portfolioda',
     unpublish: 'Portfoliodan olib tashlash',
-    unpublished: 'Portfoliodan olib tashlandi.',
     localeNote: '{language} tilida yozilgan. Barcha tillarda shu holicha ko‘rinadi.',
     sections: { basics: 'Asosiy', story: 'Tavsif', links: 'Havolalar' },
     fields: {
@@ -694,7 +701,10 @@ export const uz: MessageSchema = {
     validation: {
       name: 'Loyihaga nom bering.',
       summary: 'Karta uchun bir qatorli tavsif kerak.',
-      slugTaken: 'Bu havola allaqachon band.',
+      slug: 'Bu havola allaqachon band.',
+      coverUrl: 'Rasm manzili to‘liq bo‘lsin, masalan https://…',
+      liveUrl: 'Bunday sayt manzili bo‘lmaydi.',
+      repoUrl: 'Bunday havola bo‘lmaydi.',
     },
   },
   footer: {

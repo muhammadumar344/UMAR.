@@ -10,9 +10,11 @@ import VideoCover from './VideoCover.vue'
 interface Props {
   video: Video
   eager?: boolean
+  /** Right under the h1 on /videos (so h2), under a section heading on the home page (so h3). */
+  headingLevel?: 2 | 3
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { headingLevel: 2 })
 
 const { t } = useI18n()
 
@@ -48,7 +50,9 @@ const coverShape = { tall: 'aspect-[9/16]', wide: 'aspect-video grow', square: '
       </p>
 
       <div class="mt-2 flex items-baseline justify-between gap-3">
-        <h2 class="font-semibold text-ink sm:text-lg">{{ video.title }}</h2>
+        <component :is="`h${headingLevel}`" class="font-semibold text-ink sm:text-lg">
+          {{ video.title }}
+        </component>
         <span v-if="video.seconds" class="font-mono text-xs text-muted">
           {{ formatLength(video.seconds) }}
         </span>

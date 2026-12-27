@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+import { profile } from '@data/profile'
 import { useRequestStore, TOTAL_STEPS } from '../model/request.store'
 import { validateStep, hasErrors, type StepErrors } from '../model/validation'
 import { budgetValues, deadlineValues, projectTypeValues } from '@shared/config'
@@ -21,7 +22,7 @@ const requestStore = useRequestStore()
 const uiStore = useUiStore()
 const prefersReducedMotion = useReducedMotion()
 
-const { draft, step, isSubmitting, submitError } = storeToRefs(requestStore)
+const { draft, step, isSubmitting, hasFailed } = storeToRefs(requestStore)
 
 const errors = ref<StepErrors>({})
 /** 1 when moving forward, -1 when going back — drives the slide direction. */
@@ -97,9 +98,24 @@ const goNext = async (): Promise<void> => {
   if (success) {
     uiStore.notify(t('request.success.toast'), 'success')
   } else {
-    uiStore.notify(submitError.value ?? t('request.genericError'), 'error')
+    uiStore.notify(t('request.failedToast'), 'error')
   }
 }
+
+/** The way out when sending fails: an email with everything that was typed. */
+const emailInstead = computed(() => {
+  const { projectType, budget, deadline, ...typed } = draft.value
+  const text = [
+    projectType && t(`request.projectType.${projectType}.label`),
+    budget && t(`request.budget.${budget}`),
+    deadline && t(`request.deadline.${deadline}`),
+    typed.description,
+    typed.referenceUrl,
+    typed.additionalRequirements,
+    [typed.name, typed.company, typed.messenger].filter(Boolean).join(', '),
+  ]
+  return `mailto:${profile.email}?body=${encodeURIComponent(text.filter(Boolean).join('\n\n'))}`
+})
 
 const goBack = (): void => {
   direction.value = -1
@@ -290,7 +306,12 @@ const selectDeadline = (value: string): void => {
         </BaseButton>
       </div>
 
-      <p v-if="submitError" class="mt-5 text-sm text-danger">{{ submitError }}</p>
+      <p v-if="hasFailed && step === TOTAL_STEPS" role="alert" class="mt-5 text-sm text-danger">
+        {{ t('request.failed') }}
+        <a :href="emailInstead" class="text-ink underline underline-offset-4">{{
+          profile.email
+        }}</a>
+      </p>
     </form>
   </div>
 </template>

@@ -1,5 +1,5 @@
 import type { ApiResult, ContactDraft, ContactMessage } from '@shared/types'
-import { callContentApi } from './contentApi'
+import { callApi } from './callApi'
 
 /**
  * Messages from the contact form (netlify/functions/messages.mts).
@@ -9,13 +9,13 @@ import { callContentApi } from './contentApi'
  */
 export const contactService = {
   sendMessage: (draft: ContactDraft): Promise<ApiResult<ContactMessage>> =>
-    callContentApi<ContactMessage>('/api/messages', { method: 'POST', body: draft }),
+    callApi<ContactMessage>('/api/messages', { method: 'POST', body: draft }),
 
   getMessages: (): Promise<ApiResult<ContactMessage[]>> =>
-    callContentApi<ContactMessage[]>('/api/messages', { admin: true }),
+    callApi<ContactMessage[]>('/api/messages', { admin: true }),
 
   removeMessage: (id: string): Promise<ApiResult<string>> =>
-    callContentApi<string>(`/api/messages?id=${encodeURIComponent(id)}`, {
+    callApi<string>(`/api/messages?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
       admin: true,
     }),

@@ -9,7 +9,7 @@ import {
   type MediaFile,
 } from '../lib/media.mts'
 import { readRange } from '../lib/range.mts'
-import { fail, ok } from './_shared.mts'
+import { fail, ok } from '../lib/shared.mts'
 
 /**
  * Films and pictures uploaded in the admin panel.

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import type { ProjectRequest, ProjectRequestDraft, RequestStatus } from '@shared/types'
+import type { ApiResult, ProjectRequest, ProjectRequestDraft, RequestStatus } from '@shared/types'
 import { requestService } from '@shared/api/requestService'
 
 export const TOTAL_STEPS = 5
@@ -23,7 +23,7 @@ export const useRequestStore = defineStore('request', () => {
   const draft = ref<ProjectRequestDraft>(requestService.readDraft() ?? emptyDraft())
   const step = ref(1)
   const isSubmitting = ref(false)
-  const submitError = ref<string | null>(null)
+  const hasFailed = ref(false)
   const submittedRequest = ref<ProjectRequest | null>(null)
 
   const items = ref<ProjectRequest[]>([])
@@ -64,14 +64,15 @@ export const useRequestStore = defineStore('request', () => {
 
   const submit = async (): Promise<boolean> => {
     isSubmitting.value = true
-    submitError.value = null
+    hasFailed.value = false
 
     const result = await requestService.createRequest(draft.value)
 
     isSubmitting.value = false
 
+    // What was typed stays in the draft, so it can be sent again.
     if (!result.ok) {
-      submitError.value = result.error.message
+      hasFailed.value = true
       return false
     }
 
@@ -85,7 +86,7 @@ export const useRequestStore = defineStore('request', () => {
   const reset = (): void => {
     draft.value = emptyDraft()
     step.value = 1
-    submitError.value = null
+    hasFailed.value = false
     submittedRequest.value = null
     requestService.clearDraft()
   }
@@ -97,18 +98,22 @@ export const useRequestStore = defineStore('request', () => {
     isLoading.value = false
   }
 
-  const updateStatus = async (id: string, status: RequestStatus): Promise<void> => {
+  const updateStatus = async (
+    id: string,
+    status: RequestStatus,
+  ): Promise<ApiResult<ProjectRequest>> => {
     const result = await requestService.updateRequestStatus(id, status)
-    if (!result.ok) return
-
-    items.value = items.value.map((request) => (request.id === id ? result.data : request))
+    if (result.ok) {
+      items.value = items.value.map((request) => (request.id === id ? result.data : request))
+    }
+    return result
   }
 
   return {
     draft,
     step,
     isSubmitting,
-    submitError,
+    hasFailed,
     submittedRequest,
     items,
     isLoading,

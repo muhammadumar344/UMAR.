@@ -63,6 +63,7 @@ export const en = {
     downloadCv: 'Download CV',
     email: 'Email',
     viewAllWork: 'View all work',
+    viewResume: 'View my resume',
     cursorView: 'View',
     cursorOpen: 'Open',
     cursorNext: 'Next',
@@ -345,6 +346,8 @@ export const en = {
     description:
       'Resume of Muhammadumar Sirojiddinov, full-stack developer: skills, works, certificates and a PDF to download.',
     download: 'Download PDF',
+    homeTitle: 'Certificates I have earned.',
+    homeSubtitle: 'What I learned, and who confirms it.',
     sections: {
       works: 'Work',
       videos: 'AI videos',
@@ -483,7 +486,9 @@ export const en = {
       timeline: 'Timeline',
       replyTo: 'Reply to',
     },
-    genericError: 'Something went wrong.',
+    failed:
+      'Your request was not sent, but everything you wrote is still here. Try again in a moment, or write to me directly:',
+    failedToast: 'Your request was not sent.',
   },
 
   admin: {
@@ -502,6 +507,8 @@ export const en = {
       submit: 'Unlock',
       wrong: 'Incorrect password.',
       offline: 'Could not reach the server.',
+      notConfigured:
+        'No password has been set yet. Add ADMIN_PASSWORD in Netlify and deploy the site again.',
       lock: 'Lock',
     },
     tabs: {
@@ -544,7 +551,8 @@ export const en = {
     },
     videos: {
       title: 'Videos',
-      subtitle: 'They stand on the Videos page. Add a new one here.',
+      subtitle:
+        'They stand on the Videos page, the newest on the home page too. Add a new one here.',
       add: 'Add a video',
       edit: 'Edit video',
       pick: 'Choose a video file',
@@ -579,7 +587,7 @@ export const en = {
     },
     certificates: {
       title: 'Certificates',
-      subtitle: 'They stand on the Resume page, the newest first.',
+      subtitle: 'They stand on the Resume page and on the home page, the newest first.',
       add: 'Add a certificate',
       edit: 'Edit certificate',
       name: 'Course',
@@ -636,7 +644,6 @@ export const en = {
     published: 'Published to your portfolio.',
     alreadyPublished: 'Already in your portfolio',
     unpublish: 'Remove from portfolio',
-    unpublished: 'Removed from your portfolio.',
     localeNote: 'Written in {language}. It shows as typed in every language.',
     sections: { basics: 'Basics', story: 'Case study', links: 'Links' },
     fields: {
@@ -671,7 +678,10 @@ export const en = {
     validation: {
       name: 'Give the project a name.',
       summary: 'A one-line summary is needed for the card.',
-      slugTaken: 'A published project already uses that link.',
+      slug: 'A project already uses that link.',
+      coverUrl: 'Give the full address of the picture, e.g. https://…',
+      liveUrl: 'That is not a website address.',
+      repoUrl: 'That is not a link.',
     },
   },
   footer: {

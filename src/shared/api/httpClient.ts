@@ -3,7 +3,7 @@ import { env } from '@shared/config'
 
 /**
  * Pre-configured axios instance for the future Node/Express API (spec 54).
- * Unused while `env.useRemoteApi` is false — services fall back to localStorage.
+ * Unused so far: the services talk to the Netlify Functions through callApi.ts.
  * Auth headers and error normalisation get added here alongside the backend.
  */
 export const httpClient: AxiosInstance = axios.create({

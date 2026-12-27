@@ -185,7 +185,12 @@ const links = computed(() => {
       <!-- Hero visual -->
       <div class="container-page">
         <div class="aspect-[16/9] overflow-hidden rounded-2xl border border-line">
-          <ProjectCover :image="project.cover" :seed="project.id" eager />
+          <ProjectCover
+            :image="project.cover"
+            :seed="project.id"
+            eager
+            sizes="(width < 1344px) 96vw, 1280px"
+          />
         </div>
       </div>
 

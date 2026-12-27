@@ -9,6 +9,7 @@ useStorage('content', 'media')
 interface Content {
   videos: { id: string; title: string; poster: string }[]
   certificates: { id: string; title: string }[]
+  projects: { id: string; slug: string; name: string; requestId?: string }[]
   hidden: string[]
 }
 
@@ -65,6 +66,7 @@ void test('an empty site answers with empty lists', async () => {
   assert.deepEqual((await read<Content>(response)).data, {
     videos: [],
     certificates: [],
+    projects: [],
     hidden: [],
   })
 })
@@ -76,8 +78,8 @@ void test('only the admin can change the site, and nobody can when there is no p
   assert.equal((await saveContent('videos', video, 'boshqa-parol')).status, 401)
 
   delete process.env['ADMIN_PASSWORD']
-  assert.equal((await saveContent('videos', video)).status, 401)
-  assert.equal((await saveContent('videos', video, false)).status, 401)
+  assert.equal((await saveContent('videos', video)).status, 503)
+  assert.equal((await saveContent('videos', video, false)).status, 503)
   assert.deepEqual((await content()).videos, [])
 })
 
@@ -117,6 +119,35 @@ void test('what cannot be saved names the field', async () => {
   assert.equal(error.code, 'validation')
   assert.equal(error.message, 'date')
   assert.equal((await saveContent('passwords', video)).status, 400)
+})
+
+void test('a published project is there for everybody, and its address belongs to it alone', async () => {
+  const project = { name: 'Gul bozori', summary: 'Gul doʻkoni uchun sahifa.', locale: 'uz' }
+  assert.equal((await saveContent('projects', project, false)).status, 401)
+  assert.equal(
+    (await saveContent('projects', { ...project, requestId: 'req_birinchi' })).status,
+    200,
+  )
+  await new Promise((resolve) => setTimeout(resolve, 5))
+
+  const taken = await saveContent('projects', { ...project, name: 'Gul  Bozori!' })
+  assert.equal(taken.status, 409)
+  const { error } = await read(taken)
+  assert.deepEqual([error.code, error.message], ['validation', 'slug'])
+
+  await saveContent('projects', { ...project, name: 'Nonvoyxona' })
+  const { projects } = await content()
+  assert.deepEqual(
+    projects.map(({ slug }) => slug),
+    ['nonvoyxona', 'gul-bozori'],
+  )
+  assert.equal(projects[1]?.requestId, 'req_birinchi')
+
+  await removeContent('projects', projects[1].id)
+  assert.deepEqual(
+    (await content()).projects.map(({ name }) => name),
+    ['Nonvoyxona'],
+  )
 })
 
 void test('a built-in entry can be hidden and shown again', async () => {

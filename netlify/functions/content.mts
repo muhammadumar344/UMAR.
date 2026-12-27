@@ -2,25 +2,28 @@ import { getStore } from '@netlify/blobs'
 import type { Config, Context } from '@netlify/functions'
 import {
   cleanCertificate,
+  cleanProject,
   cleanVideo,
   isHideable,
   mediaIds,
   type Cleaned,
 } from '../../src/shared/lib/content-rules.ts'
 import type { Certificate, SiteContent, Video } from '../../src/shared/types/content.ts'
+import type { Project } from '../../src/shared/types/project.ts'
 import { readBody, refuseStranger } from '../lib/admin.mts'
 import { sweepMedia } from '../lib/media.mts'
-import { fail, ok } from './_shared.mts'
+import { fail, ok } from '../lib/shared.mts'
 
 /**
- * Videos and certificates the admin panel adds to the site without a new deploy.
+ * What the admin panel adds to the site without a new deploy: videos,
+ * certificates, and projects made of finished orders.
  *
  *   GET     /api/content             public. Everything, in one answer.
  *   POST    /api/content/:kind       admin. Adds an entry, or saves a changed one.
  *   DELETE  /api/content/:kind?id=   admin. Removes an entry and the files only it used.
  *
- * Kinds are videos, certificates and hidden. The last one names the built-in
- * entries (the ones in src/data) that the site should not show.
+ * Kinds are videos, certificates, projects and hidden. The last one names the
+ * built-in entries (the ones in src/data) that the site should not show.
  *
  * Every entry is kept under a key of its own, `videos/vid_…`. There is no shared
  * list to rewrite, so two tabs of the admin panel cannot undo each other.
@@ -28,7 +31,10 @@ import { fail, ok } from './_shared.mts'
 
 const store = () => getStore({ name: 'content', consistency: 'strong' })
 
-type Entry = Video | Certificate
+type Entry = Video | Certificate | Project
+
+const addedAt = (entry: Entry): string =>
+  ('createdAt' in entry ? entry.createdAt : entry.publishedAt) ?? ''
 
 const readAll = async (): Promise<SiteContent> => {
   const { blobs } = await store().list()
@@ -46,11 +52,12 @@ const readAll = async (): Promise<SiteContent> => {
     entries
       .filter((item) => item.kind === kind && item.entry !== null)
       .map((item) => item.entry as T)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .sort((a, b) => addedAt(b).localeCompare(addedAt(a)))
 
   return {
     videos: newestFirst<Video>('videos'),
     certificates: newestFirst<Certificate>('certificates'),
+    projects: newestFirst<Project>('projects'),
     hidden: blobs
       .filter(({ key }) => key.startsWith('hidden/'))
       .map(({ key }) => key.slice('hidden/'.length)),
@@ -65,6 +72,8 @@ const clean = (kind: string, payload: unknown): Cleaned<{ id: string }> => {
       return cleanVideo(payload, now)
     case 'certificates':
       return cleanCertificate(payload, now)
+    case 'projects':
+      return cleanProject(payload, now)
     case 'hidden': {
       const id = (payload as { id?: unknown } | null)?.id
       return isHideable(id) ? { ok: true, value: { id } } : { ok: false, field: 'id' }
@@ -73,6 +82,10 @@ const clean = (kind: string, payload: unknown): Cleaned<{ id: string }> => {
       return { ok: false, field: 'kind' }
   }
 }
+
+/** Two projects under one address: only the first could be opened. */
+const isTaken = (content: SiteContent, { id, slug }: Project): boolean =>
+  content.projects.some((project) => project.slug === slug && project.id !== id)
 
 /** Whoever asks gets the state of this moment, never a kept copy. */
 const answer = (content: SiteContent): Response => {
@@ -108,13 +121,17 @@ export default async (request: Request, context: Context): Promise<Response> => 
     if (!cleaned.ok) return fail(400, 'validation', cleaned.field)
 
     const before = await readAll()
+    if (kind === 'projects' && isTaken(before, cleaned.value as Project)) {
+      return fail(409, 'validation', 'slug')
+    }
+
     await store().setJSON(`${kind}/${cleaned.value.id}`, cleaned.value)
     return finish(before)
   }
 
   if (request.method === 'DELETE') {
     const id = new URL(request.url).searchParams.get('id') ?? ''
-    if (!/^(videos|certificates|hidden)$/.test(kind) || !id) {
+    if (!/^(videos|certificates|projects|hidden)$/.test(kind) || !id) {
       return fail(400, 'validation', 'id')
     }
 

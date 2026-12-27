@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Video } from '../types/content.ts'
-import { formatLength, groupVideos, neighbours } from './video-groups.ts'
+import { fillRow, formatLength, groupVideos, neighbours } from './video-groups.ts'
 
 const video = (id: string, title: string, series: string, day: number, note = ''): Video => ({
   id,
@@ -79,4 +79,21 @@ void test('length is written the way players write it', () => {
   assert.equal(formatLength(51), '0:51')
   assert.equal(formatLength(65.4), '1:05')
   assert.equal(formatLength(3671), '1:01:11')
+})
+
+void test('one row takes as many videos as it has places, and a wide one takes two', () => {
+  const videos = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => video(id, id, '', 1))
+  const row = (places: number, shapes: Record<string, Video['shape']> = {}): string =>
+    fillRow(
+      videos.map((entry) => ({ ...entry, shape: shapes[entry.id] ?? 'tall' })),
+      places,
+    )
+      .map(({ id }) => id)
+      .join('')
+
+  assert.equal(row(5), 'abcde')
+  assert.equal(row(5, { b: 'wide' }), 'abcd')
+  // The wide one does not fit into the last place, the next one does.
+  assert.equal(row(4, { d: 'wide' }), 'abce')
+  assert.equal(fillRow([], 5).length, 0)
 })

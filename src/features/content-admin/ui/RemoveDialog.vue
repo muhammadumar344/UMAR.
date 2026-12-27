@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ApiResult } from '@shared/types'
 import { BaseButton, BaseModal } from '@shared/ui'
-import { useSaving } from '../lib/useSaving'
+import { useSaving } from '@shared/lib/useSaving'
 
 /** Asks once more before an entry is gone for good. Open while there is one. */
 interface Props {

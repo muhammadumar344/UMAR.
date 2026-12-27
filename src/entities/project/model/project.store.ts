@@ -6,8 +6,6 @@ import { projectService } from '@shared/api/projectService'
 /** Projects plus the work-page filter state (spec 42). */
 export const useProjectStore = defineStore('project', () => {
   const items = ref<Project[]>([])
-  const isLoading = ref(false)
-  const error = ref<string | null>(null)
   const hasLoaded = ref(false)
 
   const categoryFilter = ref<ProjectCategory | 'all'>('all')
@@ -41,19 +39,12 @@ export const useProjectStore = defineStore('project', () => {
   const loadProjects = async (force = false): Promise<void> => {
     if (hasLoaded.value && !force) return
 
-    isLoading.value = true
-    error.value = null
+    // Shown at once. Only what was published from the panel comes from the server.
+    items.value = projectService.getKnownProjects()
+    hasLoaded.value = true
 
     const result = await projectService.getProjects()
-
-    if (result.ok) {
-      items.value = result.data
-      hasLoaded.value = true
-    } else {
-      error.value = result.error.message
-    }
-
-    isLoading.value = false
+    if (result.ok) items.value = result.data
   }
 
   const getBySlug = (slug: string): Project | undefined =>
@@ -74,8 +65,6 @@ export const useProjectStore = defineStore('project', () => {
 
   return {
     items,
-    isLoading,
-    error,
     hasLoaded,
     isEmpty,
     featured,

@@ -8,7 +8,7 @@ import { parseVideoLink, type VideoShape } from '@shared/lib/video-link.ts'
 import { BaseButton, BaseInput, BaseModal, BaseTextarea } from '@shared/ui'
 import { findSharpest, packFrame, packPicture } from '../lib/pictures'
 import { useFileUrl } from '../lib/useFileUrl'
-import { useSaving } from '../lib/useSaving'
+import { useSaving } from '@shared/lib/useSaving'
 import FilePick from './FilePick.vue'
 
 /**

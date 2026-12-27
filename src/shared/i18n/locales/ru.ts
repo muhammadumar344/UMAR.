@@ -60,6 +60,7 @@ export const ru: MessageSchema = {
     downloadCv: 'Скачать CV',
     email: 'Email',
     viewAllWork: 'Все работы',
+    viewResume: 'Смотреть резюме',
     cursorView: 'Смотреть',
     cursorOpen: 'Открыть',
     cursorNext: 'Далее',
@@ -358,6 +359,8 @@ export const ru: MessageSchema = {
     description:
       'Резюме, Muhammadumar Sirojiddinov, full-stack разработчик: навыки, работы, сертификаты и PDF.',
     download: 'Скачать PDF',
+    homeTitle: 'Мои сертификаты.',
+    homeSubtitle: 'Что изучено и кем подтверждено.',
     sections: {
       works: 'Работы',
       videos: 'AI-видео',
@@ -499,7 +502,9 @@ export const ru: MessageSchema = {
       timeline: 'Сроки',
       replyTo: 'Ответить на',
     },
-    genericError: 'Что-то пошло не так.',
+    failed:
+      'Заявка не отправлена, но всё написанное осталось на месте. Попробуйте ещё раз чуть позже или напишите напрямую:',
+    failedToast: 'Заявка не отправлена.',
   },
 
   admin: {
@@ -518,6 +523,8 @@ export const ru: MessageSchema = {
       submit: 'Войти',
       wrong: 'Неверный пароль.',
       offline: 'Не удалось связаться с сервером.',
+      notConfigured:
+        'Пароль ещё не задан. Добавьте переменную ADMIN_PASSWORD в Netlify и опубликуйте сайт заново.',
       lock: 'Выйти',
     },
     tabs: {
@@ -560,7 +567,8 @@ export const ru: MessageSchema = {
     },
     videos: {
       title: 'Видео',
-      subtitle: 'Они стоят на странице «Видео». Новое добавляется здесь.',
+      subtitle:
+        'Они стоят на странице «Видео», самые новые ещё и на главной. Новое добавляется здесь.',
       add: 'Добавить видео',
       edit: 'Изменить видео',
       pick: 'Выберите видеофайл',
@@ -595,7 +603,7 @@ export const ru: MessageSchema = {
     },
     certificates: {
       title: 'Сертификаты',
-      subtitle: 'Они стоят на странице «Резюме», новые первыми.',
+      subtitle: 'Они стоят на странице «Резюме» и на главной, новые первыми.',
       add: 'Добавить сертификат',
       edit: 'Изменить сертификат',
       name: 'Название курса',
@@ -652,7 +660,6 @@ export const ru: MessageSchema = {
     published: 'Опубликовано в портфолио.',
     alreadyPublished: 'Уже в портфолио',
     unpublish: 'Убрать из портфолио',
-    unpublished: 'Убрано из портфолио.',
     localeNote: 'Написано на языке: {language}. Показывается так же на всех языках.',
     sections: { basics: 'Основное', story: 'Описание', links: 'Ссылки' },
     fields: {
@@ -687,7 +694,10 @@ export const ru: MessageSchema = {
     validation: {
       name: 'Дайте проекту название.',
       summary: 'Для карточки нужно однострочное описание.',
-      slugTaken: 'Эта ссылка уже занята.',
+      slug: 'Эта ссылка уже занята.',
+      coverUrl: 'Нужен полный адрес картинки, например https://…',
+      liveUrl: 'Такого адреса сайта не бывает.',
+      repoUrl: 'Такой ссылки не бывает.',
     },
   },
   footer: {

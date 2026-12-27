@@ -7,7 +7,7 @@ import { cleanCertificate } from '@shared/lib/content-rules.ts'
 import { BaseButton, BaseInput, BaseModal } from '@shared/ui'
 import { packPicture } from '../lib/pictures'
 import { useFileUrl } from '../lib/useFileUrl'
-import { useSaving } from '../lib/useSaving'
+import { useSaving } from '@shared/lib/useSaving'
 import FilePick from './FilePick.vue'
 
 /** Adds a certificate to the resume, or changes one that was added here. */

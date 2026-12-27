@@ -1,18 +1,29 @@
 import type { ApiResult, ContentKind, SiteContent } from '@shared/types'
 import { StorageKeys } from '@shared/config'
-import { callContentApi } from './contentApi'
+import { callApi } from './callApi'
 import { storageService } from './storageService'
 
 /**
- * What the admin panel adds to the site: videos, certificates, and the list of
- * built-in entries to leave out. Every change answers with the whole new state,
- * so there is nothing to reload afterwards.
+ * What the admin panel adds to the site: videos, certificates, published
+ * projects, and the list of built-in entries to leave out. Every change answers
+ * with the whole new state, so there is nothing to reload afterwards.
  */
 
-const emptyContent = (): SiteContent => ({ videos: [], certificates: [], hidden: [] })
+const emptyContent = (): SiteContent => ({
+  videos: [],
+  certificates: [],
+  projects: [],
+  hidden: [],
+})
+
+/** The answer of this visit, shared by everything on the page that needs it. */
+let answer: Promise<ApiResult<SiteContent>> | null = null
 
 const remember = (result: ApiResult<SiteContent>): ApiResult<SiteContent> => {
-  if (result.ok) storageService.write(StorageKeys.content, result.data)
+  if (result.ok) {
+    storageService.write(StorageKeys.content, result.data)
+    answer = Promise.resolve(result)
+  }
   return result
 }
 
@@ -26,14 +37,20 @@ export const contentService = {
     return { ...emptyContent(), ...(stored.ok ? stored.data : {}) }
   },
 
-  async load(): Promise<ApiResult<SiteContent>> {
-    return remember(await callContentApi<SiteContent>('/api/content'))
+  /** Asks the server once per visit, whoever needs it first. */
+  load(): Promise<ApiResult<SiteContent>> {
+    answer ??= callApi<SiteContent>('/api/content').then((result) => {
+      // After a failure the next page tries again.
+      if (!result.ok) answer = null
+      return remember(result)
+    })
+    return answer
   },
 
   /** Adds an entry, or saves a changed one when its id is already there. */
   async save(kind: ContentKind, entry: object): Promise<ApiResult<SiteContent>> {
     return remember(
-      await callContentApi<SiteContent>(`/api/content/${kind}`, {
+      await callApi<SiteContent>(`/api/content/${kind}`, {
         method: 'POST',
         body: entry,
         admin: true,
@@ -43,7 +60,7 @@ export const contentService = {
 
   async remove(kind: ContentKind, id: string): Promise<ApiResult<SiteContent>> {
     return remember(
-      await callContentApi<SiteContent>(`/api/content/${kind}?id=${encodeURIComponent(id)}`, {
+      await callApi<SiteContent>(`/api/content/${kind}?id=${encodeURIComponent(id)}`, {
         method: 'DELETE',
         admin: true,
       }),

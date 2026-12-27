@@ -17,15 +17,10 @@ export const useContentStore = defineStore('content', () => {
   /** The server has answered, or did not. Until then something may be missing. */
   const isLoaded = ref(false)
 
-  let loading: Promise<void> | null = null
-
-  /** Asks the server once per visit, whichever page needs it first. */
-  const load = (): Promise<void> => {
-    loading ??= contentService.load().then((result) => {
-      if (result.ok) added.value = result.data
-      isLoaded.value = true
-    })
-    return loading
+  const load = async (): Promise<void> => {
+    const result = await contentService.load()
+    if (result.ok) added.value = result.data
+    isLoaded.value = true
   }
 
   const isHidden = (kind: ContentKind, id: string): boolean =>
@@ -77,7 +72,7 @@ export const useContentStore = defineStore('content', () => {
     keep(await contentService.remove(kind, id))
 
   const setHidden = (
-    kind: Exclude<ContentKind, 'hidden'>,
+    kind: 'videos' | 'certificates',
     id: string,
     hidden: boolean,
   ): Promise<ApiResult<SiteContent>> => {

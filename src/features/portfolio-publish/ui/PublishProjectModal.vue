@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { PortfolioDraft, ProjectCategory, ProjectRequest } from '@shared/types'
-import { portfolioService, toSlug } from '@shared/api'
+import { portfolioService } from '@shared/api'
 import { localeMeta, type Locale } from '@shared/i18n'
-import { useUiStore } from '@shared/model/ui.store'
+import { projectCategories, toSlug } from '@shared/lib/content-rules.ts'
+import { useSaving } from '@shared/lib/useSaving'
 import { BaseButton, BaseInput, BaseModal, BaseSelect, BaseTextarea } from '@shared/ui'
 
 /**
@@ -25,20 +26,17 @@ const emit = defineEmits<{ published: [] }>()
 const isOpen = defineModel<boolean>('open', { default: false })
 
 const { t, locale } = useI18n()
-const uiStore = useUiStore()
+const { attempt, must } = useSaving()
 
 const isSaving = ref(false)
-const errors = reactive<{ name?: string; summary?: string }>({})
 
-const categories: ProjectCategory[] = [
-  'Web Application',
-  'Website',
-  'Landing Page',
-  'Backend',
-  'AI Integration',
-  '3D / Interactive',
-  'UI/UX Design',
-]
+/** The fields that can be refused. What is wrong stands under the field itself. */
+const FIELDS = ['name', 'summary', 'slug', 'coverUrl', 'liveUrl', 'repoUrl'] as const
+type Field = (typeof FIELDS)[number]
+const wrong = ref<Field | null>(null)
+
+const errorOf = (field: Field): string | undefined =>
+  wrong.value === field ? t(`publish.validation.${field}`) : undefined
 
 /** Request project types map onto portfolio categories. */
 const categoryFromRequest = (request: ProjectRequest | null): ProjectCategory => {
@@ -87,6 +85,7 @@ const draft = reactive<PortfolioDraft>(emptyDraft())
 watch(isOpen, (open) => {
   if (!open) return
 
+  wrong.value = null
   Object.assign(draft, emptyDraft())
 
   const request = props.request
@@ -97,12 +96,13 @@ watch(isOpen, (open) => {
   // The client's own brief is the best starting point for the overview.
   draft.overview = request.description.trim()
   draft.problem = request.description.trim()
-
-  Object.assign(errors, { name: undefined, summary: undefined })
 })
 
 const categoryOptions = computed(() =>
-  categories.map((category) => ({ value: category, label: t(`project.category.${category}`) })),
+  projectCategories.map((category) => ({
+    value: category,
+    label: t(`project.category.${category}`),
+  })),
 )
 
 const slugPreview = computed(() => toSlug(draft.slug || draft.name))
@@ -111,34 +111,29 @@ const languageNote = computed(() =>
   t('publish.localeNote', { language: localeMeta[locale.value as Locale].label }),
 )
 
-const validate = (): boolean => {
-  errors.name = draft.name.trim().length < 2 ? t('publish.validation.name') : undefined
-  errors.summary = draft.summary.trim().length < 5 ? t('publish.validation.summary') : undefined
-
-  return !errors.name && !errors.summary
-}
+const form = ref<HTMLFormElement | null>(null)
 
 const submit = async (): Promise<void> => {
-  if (!validate()) return
-
   isSaving.value = true
-
   const result = await portfolioService.publish(draft, {
     requestId: props.request?.id,
     locale: locale.value,
   })
-
   isSaving.value = false
 
-  if (!result.ok) {
-    uiStore.notify(
-      result.error.code === 'validation' ? t('publish.validation.slugTaken') : result.error.message,
-      'error',
-    )
+  const refused = result.ok ? undefined : FIELDS.find((field) => field === result.error.message)
+  wrong.value = refused ?? null
+
+  if (refused) {
+    // The form is longer than the screen, the field may be out of sight.
+    await nextTick()
+    form.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     return
   }
 
-  uiStore.notify(t('publish.published'), 'success')
+  const isDone = await attempt(() => Promise.resolve(void must(result)), t('publish.published'))
+  if (!isDone) return
+
   isOpen.value = false
   emit('published')
 }
@@ -146,7 +141,7 @@ const submit = async (): Promise<void> => {
 
 <template>
   <BaseModal v-model:open="isOpen" :title="t('publish.title')" size="lg" :close-on-backdrop="false">
-    <form class="flex flex-col gap-8" novalidate @submit.prevent="submit">
+    <form ref="form" class="flex flex-col gap-8" novalidate @submit.prevent="submit">
       <p class="text-sm text-muted">{{ t('publish.subtitle') }}</p>
 
       <!-- Basics -->
@@ -161,13 +156,14 @@ const submit = async (): Promise<void> => {
             :label="t('publish.fields.name')"
             :placeholder="t('publish.fields.namePlaceholder')"
             required
-            :error="errors.name"
+            :error="errorOf('name')"
           />
           <BaseInput
             v-model="draft.slug"
             :label="t('publish.fields.slug')"
             :placeholder="slugPreview"
             :hint="t('publish.fields.slugHint')"
+            :error="errorOf('slug')"
           />
           <BaseSelect
             v-model="draft.category"
@@ -191,7 +187,7 @@ const submit = async (): Promise<void> => {
           :rows="2"
           :maxlength="160"
           required
-          :error="errors.summary"
+          :error="errorOf('summary')"
         />
 
         <label class="flex items-center gap-3 text-sm text-muted">
@@ -258,10 +254,21 @@ const submit = async (): Promise<void> => {
           :label="t('publish.fields.cover')"
           type="url"
           :hint="t('publish.fields.coverHint')"
+          :error="errorOf('coverUrl')"
         />
         <div class="grid gap-5 sm:grid-cols-2">
-          <BaseInput v-model="draft.liveUrl" :label="t('publish.fields.live')" type="url" />
-          <BaseInput v-model="draft.repoUrl" :label="t('publish.fields.repo')" type="url" />
+          <BaseInput
+            v-model="draft.liveUrl"
+            :label="t('publish.fields.live')"
+            type="url"
+            :error="errorOf('liveUrl')"
+          />
+          <BaseInput
+            v-model="draft.repoUrl"
+            :label="t('publish.fields.repo')"
+            type="url"
+            :error="errorOf('repoUrl')"
+          />
         </div>
       </fieldset>
 

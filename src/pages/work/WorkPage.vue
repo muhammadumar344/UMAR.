@@ -8,7 +8,7 @@ import { BaseButton, ScrollReveal, SectionHeading } from '@shared/ui'
 
 const { t } = useI18n()
 const projectStore = useProjectStore()
-const { items, filtered, categories, categoryFilter, isLoading, error } = storeToRefs(projectStore)
+const { items, filtered, categories, categoryFilter } = storeToRefs(projectStore)
 
 onMounted(() => {
   void projectStore.loadProjects()
@@ -50,18 +50,8 @@ const counts = computed<Record<string, number>>(() => {
         </div>
       </ScrollReveal>
 
-      <p v-if="error" class="mt-12 text-sm text-danger">{{ error }}</p>
-
-      <div v-else-if="isLoading" class="mt-12 grid gap-6 md:grid-cols-2">
-        <div
-          v-for="n in 4"
-          :key="n"
-          class="h-96 animate-pulse rounded-2xl border border-line bg-surface"
-        />
-      </div>
-
       <!-- No projects at all vs. none matching the filter are different states -->
-      <div v-else-if="items.length === 0" class="mt-16 text-muted">{{ t('work.preparing') }}</div>
+      <div v-if="items.length === 0" class="mt-16 text-muted">{{ t('work.preparing') }}</div>
 
       <div v-else-if="filtered.length === 0" class="mt-16 flex flex-col items-start gap-5">
         <p class="text-muted">{{ t('work.emptyCategory') }}</p>

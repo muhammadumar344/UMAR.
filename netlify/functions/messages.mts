@@ -3,7 +3,7 @@ import type { Config, Context } from '@netlify/functions'
 import { cleanDraft, wrongFields } from '../../src/shared/lib/contact-rules.ts'
 import type { ContactMessage } from '../../src/shared/types/request.ts'
 import { readBody, refuseStranger } from '../lib/admin.mts'
-import { fail, notifyMessage, ok } from './_shared.mts'
+import { fail, notifyMessage, ok } from '../lib/shared.mts'
 
 /**
  * Messages from the contact form.

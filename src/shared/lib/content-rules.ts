@@ -1,6 +1,7 @@
 import { line, text } from './clean-text.ts'
 import { parseVideoLink, type VideoShape } from './video-link.ts'
 import type { Certificate, Video } from '../types/content.ts'
+import type { Project, ProjectCategory, ProjectMetric } from '../types/project.ts'
 
 /**
  * The rules for everything the admin panel saves. The form checks itself with
@@ -109,6 +110,119 @@ export const cleanCertificate = (payload: unknown, now: Date): Cleaned<Certifica
       image: file(payload['image']),
       link: web(payload['link']),
       createdAt: moment(payload['createdAt'], now),
+    },
+  }
+}
+
+export const projectCategories: ProjectCategory[] = [
+  'Web Application',
+  'Website',
+  'Landing Page',
+  'Backend',
+  'AI Integration',
+  '3D / Interactive',
+  'UI/UX Design',
+]
+
+/** Lowercase, dashed, and safe to put in a URL. */
+export const toSlug = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[\s-]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+/** One entry per line, as it is typed into a text field. */
+const lines = (value: unknown): string[] =>
+  text(value, 6000)
+    .split('\n')
+    .map((entry) => line(entry, 600))
+    .filter(Boolean)
+
+/** "Speed of input | Fast" per line -> { label, value }. */
+const metrics = (value: unknown): ProjectMetric[] =>
+  lines(value)
+    .map((entry) => {
+      const [label = '', result = ''] = entry.split('|').map((part) => part.trim())
+      return { label, value: result }
+    })
+    .filter(({ label }) => label !== '')
+
+/** An address the way people type it: "usta-mebel.uz" is as good as the full one. */
+const typed = (value: unknown): { url: string; isWrong: boolean } => {
+  const given = line(value, 600)
+  if (!given) return { url: '', isWrong: false }
+
+  const url = web(/^[a-z][a-z0-9+.-]*:/i.test(given) ? given : `https://${given}`)
+  const isReal = url !== '' && !/\s/.test(url) && new URL(url).hostname.includes('.')
+  return { url: isReal ? url : '', isWrong: !isReal }
+}
+
+/**
+ * A finished order as a project of the portfolio. What comes in is the form of
+ * the admin panel (PortfolioDraft), with the order and the language it is about.
+ */
+export const cleanProject = (payload: unknown, now: Date): Cleaned<Project> => {
+  if (!isRaw(payload)) return { ok: false, field: 'name' }
+
+  const name = line(payload['name'], 120)
+  if (name.length < 2) return { ok: false, field: 'name' }
+
+  const summary = line(payload['summary'], 200)
+  if (summary.length < 5) return { ok: false, field: 'summary' }
+
+  const cover = file(payload['coverUrl'])
+    ? { url: file(payload['coverUrl']), isWrong: false }
+    : typed(payload['coverUrl'])
+  const live = typed(payload['liveUrl'])
+  const repo = typed(payload['repoUrl'])
+  if (cover.isWrong) return { ok: false, field: 'coverUrl' }
+  if (live.isWrong) return { ok: false, field: 'liveUrl' }
+  if (repo.isWrong) return { ok: false, field: 'repoUrl' }
+
+  const entryId = id(payload['id'], 'proj')
+  const overview = text(payload['overview'], 6000)
+  const requestId = /^req_[a-z0-9-]{8,60}$/.exec(line(payload['requestId'], 80))?.[0]
+
+  return {
+    ok: true,
+    value: {
+      id: entryId,
+      // A name in Cyrillic leaves nothing to make an address of.
+      slug: toSlug(line(payload['slug'], 80)) || toSlug(name) || `loyiha-${entryId.slice(5, 13)}`,
+      name,
+      category:
+        projectCategories.find((known) => known === payload['category']) ?? 'Web Application',
+      year: line(payload['year'], 20) || String(now.getFullYear()),
+      status: 'completed',
+      technologies: line(payload['technologies'], 600)
+        .split(',')
+        .map((entry) => entry.trim())
+        .filter(Boolean),
+      featured: payload['featured'] === true,
+      hasCaseStudy: overview !== '',
+      cover: { src: cover.url, alt: name },
+      gallery: [],
+      // Left out rather than empty, so that the buttons for them stay hidden.
+      ...(live.url && { liveUrl: live.url }),
+      ...(repo.url && { repoUrl: repo.url }),
+      source: 'published',
+      content: {
+        summary,
+        statement: line(payload['statement'], 400) || summary,
+        overview,
+        problem: text(payload['problem'], 6000),
+        solution: text(payload['solution'], 6000),
+        role: line(payload['role'], 400),
+        challenges: lines(payload['challenges']),
+        process: lines(payload['process']),
+        features: lines(payload['features']),
+        results: metrics(payload['results']),
+        architecture: text(payload['architecture'], 6000),
+      },
+      contentLocale: line(payload['locale'], 5),
+      ...(requestId && { requestId }),
+      publishedAt: moment(payload['publishedAt'], now),
     },
   }
 }

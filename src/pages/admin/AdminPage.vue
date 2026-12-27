@@ -2,14 +2,20 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
+import { useProjectStore } from '@entities/project'
 import { useRequestStore } from '@features/project-request'
-import { requestService } from '@shared/api'
-import { CertificatesPanel, MessagesPanel, VideosPanel } from '@features/content-admin'
+import {
+  CertificatesPanel,
+  MessagesPanel,
+  RemoveDialog,
+  VideosPanel,
+} from '@features/content-admin'
 import { PublishProjectModal } from '@features/portfolio-publish'
-import { isApiMissing, portfolioService, setAdminPassword } from '@shared/api'
-import type { ProjectRequest, RequestStatus } from '@shared/types'
+import { hasAdminPassword, portfolioService, requestService, setAdminPassword } from '@shared/api'
+import type { ApiError, Project, ProjectRequest, RequestStatus } from '@shared/types'
 
 import { formatDate } from '@shared/lib/format'
+import { useSaving } from '@shared/lib/useSaving'
 import type { BadgeTone } from '@shared/ui'
 import { BaseBadge, BaseButton, BaseInput, BaseModal, BaseSelect, SectionHeading } from '@shared/ui'
 
@@ -25,6 +31,8 @@ import { BaseBadge, BaseButton, BaseInput, BaseModal, BaseSelect, SectionHeading
  * and reads from localStorage.
  */
 const { t } = useI18n()
+const { attempt, must } = useSaving()
+const projectStore = useProjectStore()
 const requestStore = useRequestStore()
 const { items, isLoading, countByStatus } = storeToRefs(requestStore)
 
@@ -70,18 +78,34 @@ const openDetail = (request: ProjectRequest): void => {
 }
 
 /** Requests already turned into portfolio entries, so we don't ask twice. */
-const publishedRequestIds = ref<Set<string>>(new Set())
+const published = ref<Project[]>([])
 
 const refreshPublished = async (): Promise<void> => {
   const result = await portfolioService.getPublished()
-  if (!result.ok) return
-
-  publishedRequestIds.value = new Set(
-    result.data.map((project) => project.requestId).filter((id): id is string => Boolean(id)),
-  )
+  if (result.ok) published.value = result.data
 }
 
-const isPublished = (request: ProjectRequest): boolean => publishedRequestIds.value.has(request.id)
+const publishedAs = (request: ProjectRequest): Project | undefined =>
+  published.value.find((project) => project.requestId === request.id)
+
+const isPublished = (request: ProjectRequest): boolean => publishedAs(request) !== undefined
+
+/** The project about to leave the portfolio, while the dialog asks once more. */
+const leaving = ref<{ id: string; title: string } | null>(null)
+
+const askUnpublish = (request: ProjectRequest): void => {
+  const project = publishedAs(request)
+  if (!project) return
+
+  isDetailOpen.value = false
+  leaving.value = { id: project.id, title: project.name }
+}
+
+const unpublish = async (id: string): ReturnType<typeof portfolioService.unpublish> => {
+  const result = await portfolioService.unpublish(id)
+  await onPublished()
+  return result
+}
 
 // Publish flow state
 const publishTarget = ref<ProjectRequest | null>(null)
@@ -94,14 +118,26 @@ const openPublish = (request: ProjectRequest): void => {
   isPublishOpen.value = true
 }
 
+/** The panel and the pages of the site show the change without a reload. */
 const onPublished = async (): Promise<void> => {
   await refreshPublished()
+  await projectStore.loadProjects(true)
   publishTarget.value = null
 }
 
+/** Counts refused changes, to draw the list of statuses anew with the one that is stored. */
+const refusals = ref(0)
+
 const changeStatus = async (id: string, status: string): Promise<void> => {
   const next = status as RequestStatus
-  await requestStore.updateStatus(id, next)
+  const isSaved = await attempt(
+    async () => void must(await requestStore.updateStatus(id, next)),
+    t('admin.content.saved'),
+  )
+  if (!isSaved) {
+    refusals.value += 1
+    return
+  }
 
   const updated = items.value.find((request) => request.id === id)
   if (updated && selected.value?.id === id) selected.value = updated
@@ -116,9 +152,10 @@ const changeStatus = async (id: string, status: string): Promise<void> => {
 // --- unlock ----------------------------------------------------------------
 
 /**
- * Starts locked. A probe decides whether this origin actually has an API: plain
- * `vite dev` does not, so the panel opens straight onto the localStorage data
- * rather than asking for a password no server could check.
+ * Starts locked. A probe without a password tells what is there: a server
+ * refuses it, or says that no password has been set yet. Only plain `vite dev`
+ * lets it through, so the panel opens straight onto the localStorage data rather
+ * than asking for a password no server could check.
  */
 const isUnlocked = ref(false)
 const needsPassword = ref(true)
@@ -129,6 +166,12 @@ const isUnlocking = ref(false)
 const load = async (): Promise<void> => {
   await requestStore.loadRequests()
   await refreshPublished()
+}
+
+const refusalText = ({ code }: ApiError): string => {
+  if (code === 'unauthorized') return t('admin.unlock.wrong')
+  if (code === 'not_configured') return t('admin.unlock.notConfigured')
+  return t('admin.unlock.offline')
 }
 
 const unlock = async (): Promise<void> => {
@@ -144,8 +187,7 @@ const unlock = async (): Promise<void> => {
 
   if (!result.ok) {
     setAdminPassword('')
-    unlockError.value =
-      result.error.code === 'network' ? t('admin.unlock.offline') : t('admin.unlock.wrong')
+    unlockError.value = refusalText(result.error)
     return
   }
 
@@ -161,13 +203,17 @@ const lock = (): void => {
 }
 
 onMounted(async () => {
-  // An unauthenticated GET tells us whether a function is there at all.
-  await requestService.getRequests()
+  // Back on this page during one visit: the password is asked for again.
+  if (hasAdminPassword()) return
 
-  if (isApiMissing()) {
+  const probe = await requestService.getRequests()
+
+  if (probe.ok) {
     needsPassword.value = false
     isUnlocked.value = true
     await load()
+  } else if (probe.error.code === 'not_configured') {
+    unlockError.value = refusalText(probe.error)
   }
 })
 </script>
@@ -374,6 +420,7 @@ onMounted(async () => {
         </div>
 
         <BaseSelect
+          :key="refusals"
           :model-value="selected.status"
           :label="t('admin.fields.status')"
           :options="statusOptions"
@@ -392,7 +439,12 @@ onMounted(async () => {
             {{ t('publish.start') }}
           </BaseButton>
 
-          <p v-else class="text-sm text-positive">{{ t('publish.alreadyPublished') }}</p>
+          <div v-else class="flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm text-positive">{{ t('publish.alreadyPublished') }}</p>
+            <BaseButton variant="ghost" size="sm" icon-left="trash" @click="askUnpublish(selected)">
+              {{ t('publish.unpublish') }}
+            </BaseButton>
+          </div>
         </div>
       </div>
     </BaseModal>
@@ -419,5 +471,7 @@ onMounted(async () => {
       :request="publishTarget"
       @published="onPublished"
     />
+
+    <RemoveDialog v-model:entry="leaving" :remove="unpublish" />
   </section>
 </template>

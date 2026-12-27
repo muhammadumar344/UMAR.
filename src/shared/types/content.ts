@@ -1,4 +1,5 @@
 import type { VideoShape } from '../lib/video-link.ts'
+import type { Project } from './project.ts'
 
 /** A video Umar made, shown on /videos. */
 export interface Video {
@@ -48,6 +49,8 @@ export interface VideoGroup {
 export interface SiteContent {
   videos: Video[]
   certificates: Certificate[]
+  /** Finished orders that were published, the newest first. */
+  projects: Project[]
   /** Built-in entries that are not shown, e.g. "videos/nasiya-1". */
   hidden: string[]
 }
